@@ -476,8 +476,14 @@
     SEED.push({ id:"bordeaux", name:"Crépuscule de Zinder", price:42000, accent:"#7a2e3a", wash:"#F2EAE8",
       family:"Bordeaux", arrival:"Nouveau", sizes:["S","M","L","XL"], stock:{S:2,M:4,L:3,XL:1},
       img:"assets/img/bordeaux.webp", video:"assets/vid/bordeaux.mp4" });
+    SEED.push({ id:"ocre", name:"Sable de Maradi", price:36000, accent:"#BC7F1C", wash:"#FBF1DD",
+      family:"Ocre", arrival:"Classique", sizes:["M","L","XL","XXL"], stock:{M:4,L:5,XL:3,XXL:2},
+      img:"assets/img/ocre.webp" });
+    SEED.push({ id:"canard", name:"Rivière du Niger", price:40000, accent:"#2b6b6b", wash:"#E7F1EF",
+      family:"Canard", arrival:"Classique", sizes:["XS","S","M","L"], stock:{XS:2,S:4,M:3,L:2},
+      img:"assets/img/canard.webp" });
   })();
-  var PKEY="naya_products_v2", CKEY="naya_cart_v1";
+  var PKEY="naya_products_v3", CKEY="naya_cart_v1";
   function load(){ try{ var r=JSON.parse(localStorage.getItem(PKEY)); if(Array.isArray(r)&&r.length) return r; }catch(e){} return SEED.slice(); }
   function save(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); }catch(e){} }
   var products = load();
