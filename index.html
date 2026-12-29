@@ -21,10 +21,17 @@
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
   body{
-    font-family:var(--body-font); color:var(--ink); background:var(--wash);
+    font-family:var(--body-font); color:var(--ink);
+    background:
+      radial-gradient(130% 72% at 50% -8%, color-mix(in srgb,var(--accent) 9%, transparent), transparent 55%),
+      var(--wash);
+    background-attachment:fixed;
     -webkit-font-smoothing:antialiased; overflow-x:hidden;
     transition:background .9s var(--ease);
   }
+  .page.is-active .wrap, .page.is-active .runway{animation:rise .6s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:8px}
   a{color:inherit}
   button{font-family:inherit}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -75,7 +82,8 @@
   .page.is-active{display:block}
   .wrap{max-width:1100px; margin:0 auto}
   .kicker{font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
-  .h-sec{font-family:var(--logo-font); font-weight:600; font-size:clamp(30px,6vw,52px); line-height:1; margin:0 0 4px; color:var(--ink)}
+  .h-sec{font-family:var(--logo-font); font-weight:600; font-size:clamp(30px,6vw,52px); line-height:1; margin:0 0 4px; color:var(--ink); letter-spacing:-.01em}
+  .h-sec::after{content:""; display:block; width:48px; height:3px; border-radius:2px; background:var(--accent); margin:14px 0 2px; transition:background .9s var(--ease)}
   .lead{color:var(--muted); font-size:15px; max-width:46ch; margin:10px 0 0}
 
   /* watermark réutilisable */
@@ -105,6 +113,8 @@
 
   /* ---------- Défilé ---------- */
   .runway{position:relative; min-height:100svh; margin:-92px -18px 0; padding:96px 0 26px; display:flex; flex-direction:column; overflow:hidden}
+  .runway::before{content:""; position:absolute; z-index:1; left:50%; top:45%; width:min(82vw,520px); height:min(68vh,560px); transform:translate(-50%,-50%); background:radial-gradient(closest-side, color-mix(in srgb,var(--accent) 15%, transparent), transparent 70%); filter:blur(8px); pointer-events:none; transition:background .9s var(--ease)}
+  .look.is-front::after{content:""; position:absolute; bottom:5%; left:50%; transform:translateX(-50%); width:58%; height:22px; background:radial-gradient(closest-side, rgba(40,25,15,.22), transparent 72%); filter:blur(3px); z-index:-1}
   .stage{position:relative; z-index:2; flex:1; min-height:clamp(360px,54svh,600px); touch-action:pan-y; cursor:grab}
   .stage:active{cursor:grabbing}
   .look{position:absolute; top:50%; left:50%; width:min(62vw,300px); height:100%;
@@ -164,7 +174,9 @@
   .card .tag{position:absolute; top:10px; left:10px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.85); border:1px solid var(--line); padding:4px 9px; border-radius:999px}
   .card .cap{padding:12px 14px 14px}
   .card .cap .n{font-family:var(--logo-font); font-size:20px; font-weight:600; line-height:1.05}
-  .card .cap .p{font-size:13px; color:var(--muted); margin-top:3px}
+  .card .cap .row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:5px}
+  .card .cap .p{font-size:13px; color:var(--muted)}
+  .tag2{font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); border:1px solid color-mix(in srgb,var(--accent) 35%,transparent); padding:3px 8px; border-radius:999px; white-space:nowrap}
   .empty{color:var(--muted); padding:30px 0; text-align:center}
 
   /* ---------- Accorder ---------- */
@@ -441,6 +453,7 @@
   "use strict";
   var WHATSAPP = "22790000000"; // Niger +227 — à remplacer
   var ADMIN_PASS = "naya2025";  // démo — à sécuriser côté serveur en production
+  var BRAND = { accent:"#B4572F", wash:"#FBF2EC" }; // couleur de marque (pages hors Défilé/Produit)
   var REDUCED = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
   /* ---------- Store ---------- */
@@ -582,11 +595,12 @@
     });
   }
   function cardHTML(p){
+    var tall = ((p.name.length + p.price) % 2) === 0;
     return '<div class="card" data-id="'+p.id+'">'+
-      '<div class="ph" style="--cwash:'+p.wash+';aspect-ratio:'+(Math.random()>.5?'3/4':'4/5')+'">'+
-      '<span class="tag">'+p.arrival+'</span>'+
+      '<div class="ph" style="--cwash:'+p.wash+';aspect-ratio:'+(tall?'3/4':'4/5')+'">'+
       '<img loading="lazy" src="'+p.img+'" alt="'+p.name+'"></div>'+
-      '<div class="cap"><div class="n">'+p.name+'</div><div class="p">'+fcfa(p.price)+'</div></div></div>';
+      '<div class="cap"><div class="n">'+p.name+'</div>'+
+      '<div class="row"><span class="p">'+fcfa(p.price)+'</span><span class="tag2">'+p.arrival+'</span></div></div></div>';
   }
   function buildGrid(){
     var g=document.getElementById('grid'); var list=products.filter(function(p){
@@ -830,8 +844,8 @@
     if(route==='produit') renderPDP(param);
     else if(route==='admin') renderAdmin();
     else if(route==='accorder'){ /* already built */ }
-    // thème par défaut quand pas produit/défilé
-    if(route==='nouveautes'||route==='collection'||route==='boutique'){ /* garde l'accent courant */ }
+    // couleur de marque stable hors Défilé/Produit
+    if(route==='nouveautes'||route==='collection'||route==='boutique'||route==='accorder'){ setTheme(BRAND.accent,BRAND.wash); }
     window.scrollTo(0,0);
     if(route==='defile') rwRender();
   }
