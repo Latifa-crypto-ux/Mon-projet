@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIETTE — Petit par nature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EDE1;
+    --cream-2:#EDE4D3;
+    --ink:#1E1A15;
+    --ink-soft:#4A433A;
+    --blush:#E6C7BE;
+    --cocoa:#3A2A20;
+    --line:rgba(30,26,21,.14);
+    --r:999px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:"Fraunces",serif}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,5vw,64px);
+    mix-blend-mode:difference;color:#fff;
+    transition:.3s;
+  }
+  header.solid{mix-blend-mode:normal;color:var(--ink);background:rgba(243,237,225,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .logo{font-family:"Fraunces",serif;font-weight:600;font-size:26px;letter-spacing:.5px}
+  nav.links{display:flex;gap:34px;font-size:14px;font-weight:500;letter-spacing:.3px}
+  nav.links a{opacity:.85;transition:.2s}
+  nav.links a:hover{opacity:1}
+  .nav-right{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:500}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:24px;height:2px;background:currentColor;display:block}
+
+  /* ---------- HERO CAROUSEL ---------- */
+  .hero{height:100vh;min-height:620px;position:relative}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;display:grid}
+  .slide.active{opacity:1}
+  .slide-bg{position:absolute;inset:0;z-index:0}
+  .slide-bg img{width:100%;height:100%;object-fit:cover}
+  .slide-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,90px)}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .hero h1{font-family:"Fraunces",serif;font-weight:500;line-height:.92;font-size:clamp(56px,11vw,150px);letter-spacing:-2px}
+  .hero p.lede{max-width:360px;margin-top:22px;font-size:15px;line-height:1.6;opacity:.85}
+  .hero-cta{display:flex;gap:14px;margin-top:34px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:var(--r);font-size:14px;font-weight:600;transition:.25s;cursor:pointer;border:1px solid transparent}
+  .btn-dark{background:var(--ink);color:var(--cream)}
+  .btn-dark:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border-color:currentColor}
+  .btn-ghost:hover{gap:14px}
+
+  /* slide color themes */
+  .slide.s1{background:var(--cream-2)}
+  .slide.s1 .slide-inner{color:var(--ink)}
+  .slide.s2{background:var(--blush)}
+  .slide.s2 .slide-inner{color:var(--cocoa)}
+  .slide.s3{background:var(--cocoa)}
+  .slide.s3 .slide-inner{color:var(--cream)}
+  .slide-bg::after{content:"";position:absolute;inset:0}
+  .s1 .slide-bg::after{background:linear-gradient(90deg,rgba(237,228,211,.92) 0%,rgba(237,228,211,.4) 55%,transparent 100%)}
+  .s2 .slide-bg::after{background:linear-gradient(90deg,rgba(230,199,190,.92) 0%,rgba(230,199,190,.35) 55%,transparent 100%)}
+  .s3 .slide-bg::after{background:linear-gradient(90deg,rgba(58,42,32,.94) 0%,rgba(58,42,32,.45) 55%,transparent 100%)}
+
+  .dots{position:absolute;bottom:40px;left:clamp(20px,6vw,90px);z-index:5;display:flex;gap:10px}
+  .dots button{width:30px;height:3px;border:none;background:currentColor;opacity:.3;cursor:pointer;border-radius:2px;transition:.3s}
+  .dots button.on{opacity:1;width:48px}
+  .dots{color:var(--ink)}
+  .scrollcue{position:absolute;bottom:38px;right:clamp(20px,6vw,90px);z-index:5;font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.6;writing-mode:vertical-rl;color:var(--ink)}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .marquee span{display:inline-block;font-family:"Fraunces",serif;font-size:22px;padding:0 28px;font-style:italic;animation:scroll 22s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION base ---------- */
+  section.pad{padding:clamp(70px,10vw,140px) clamp(20px,6vw,90px)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:54px}
+  .sec-head h2{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(32px,5vw,58px);line-height:1;letter-spacing:-1px}
+  .sec-head p{max-width:340px;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+
+  /* ---------- PRODUCTS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--cream-2);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:.35s;cursor:pointer}
+  .card:hover{transform:translateY(-6px)}
+  .card-img{aspect-ratio:4/5;position:relative;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+  .card:hover .card-img img{transform:scale(1.06)}
+  .tag{position:absolute;top:14px;left:14px;background:var(--cream);font-size:11px;font-weight:600;letter-spacing:.5px;padding:6px 12px;border-radius:var(--r)}
+  .card-body{padding:20px 22px 24px;display:flex;justify-content:space-between;align-items:center}
+  .card-body h3{font-family:"Fraunces",serif;font-weight:500;font-size:22px}
+  .card-body .sub{font-size:13px;color:var(--ink-soft);margin-top:3px}
+  .price{font-family:"Fraunces",serif;font-size:20px}
+
+  /* ---------- SPLIT / CRAFT ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+  .split-media{aspect-ratio:1/1;border-radius:24px;overflow:hidden;position:relative;background:var(--blush)}
+  .split-media img{width:100%;height:100%;object-fit:cover}
+  .split h2{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(30px,4.5vw,52px);line-height:1.02;letter-spacing:-1px;margin-bottom:22px}
+  .split p{font-size:15px;line-height:1.75;color:var(--ink-soft);margin-bottom:16px;max-width:480px}
+  .steps{margin-top:34px;display:flex;flex-direction:column;gap:2px}
+  .step{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+  .step .n{font-family:"Fraunces",serif;font-size:14px;opacity:.5;min-width:30px}
+  .step h4{font-size:15px;font-weight:600;margin-bottom:4px}
+  .step p{font-size:13.5px;margin:0}
+
+  /* ---------- QUOTE ---------- */
+  .quote{background:var(--cocoa);color:var(--cream);text-align:center}
+  .quote blockquote{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(26px,4.2vw,50px);line-height:1.2;max-width:920px;margin:0 auto;letter-spacing:-.5px}
+  .quote cite{display:block;margin-top:30px;font-style:normal;font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.7}
+
+  /* ---------- CTA band ---------- */
+  .band{background:var(--blush);text-align:center}
+  .band h2{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(36px,7vw,92px);line-height:.95;letter-spacing:-2px;color:var(--cocoa)}
+  .band p{margin:22px auto 34px;max-width:440px;color:var(--cocoa);opacity:.85;font-size:15px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--cream);padding:clamp(60px,8vw,100px) clamp(20px,6vw,90px) 40px}
+  .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(243,237,225,.15)}
+  .foot-top .logo{font-size:40px;margin-bottom:16px;display:block}
+  .foot-top p{font-size:14px;opacity:.7;line-height:1.6;max-width:260px}
+  .fcol h5{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.5;margin-bottom:18px}
+  .fcol a{display:block;font-size:14px;opacity:.85;margin-bottom:12px;transition:.2s}
+  .fcol a:hover{opacity:1;padding-left:4px}
+  .news{display:flex;border:1px solid rgba(243,237,225,.3);border-radius:var(--r);overflow:hidden;margin-top:16px}
+  .news input{flex:1;background:none;border:none;padding:13px 18px;color:var(--cream);font-size:13px;outline:none}
+  .news button{background:var(--cream);color:var(--ink);border:none;padding:0 20px;font-size:13px;font-weight:600;cursor:pointer}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:28px;font-size:12px;opacity:.55}
+
+  @media(max-width:860px){
+    nav.links,.nav-right .lnk{display:none}
+    .burger{display:flex}
+    .grid{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .hero p.lede{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="logo">MIETTE.</div>
+  <nav class="links">
+    <a href="#collection">Gâteaux</a>
+    <a href="#craft">L'Atelier</a>
+    <a href="#story">Maison</a>
+    <a href="#">Journal</a>
+  </nav>
+  <div class="nav-right">
+    <a class="lnk" href="#">Connexion</a>
+    <a class="lnk" href="#">Panier (0)</a>
+    <div class="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- HERO CAROUSEL -->
+<section class="hero">
+  <div class="slide s1 active">
+    <div class="slide-bg"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1400&q=80" onerror="this.style.display='none'" alt=""></div>
+    <div class="slide-inner">
+      <div class="eyebrow">Édition Premium · Un seul geste</div>
+      <h1 class="serif">PETIT<br>PAR NATURE</h1>
+      <p class="lede">Des gâteaux individuels pensés comme des bijoux. Une pâtisserie, une bouchée, une émotion.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#collection">Commander</a>
+        <a class="btn btn-ghost" href="#craft">Découvrir →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide s2">
+    <div class="slide-bg"><img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=1400&q=80" onerror="this.style.display='none'" alt=""></div>
+    <div class="slide-inner">
+      <div class="eyebrow">Signature · Vanille de Madagascar</div>
+      <h1 class="serif">FONDANT<br>AU CŒUR</h1>
+      <p class="lede">Un cœur coulant, une génoise aérienne. La douceur, concentrée dans huit centimètres.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#collection">Commander</a>
+        <a class="btn btn-ghost" href="#craft">Découvrir →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide s3">
+    <div class="slide-bg"><img src="https://images.unsplash.com/photo-1606890658317-7d14490b76fd?w=1400&q=80" onerror="this.style.display='none'" alt=""></div>
+    <div class="slide-inner">
+      <div class="eyebrow">Édition limitée · Grand cru 70%</div>
+      <h1 class="serif">FAIT POUR<br>CRAQUER</h1>
+      <p class="lede">Une coque de chocolat noir à briser. Dessous, un praliné noisette qui se dérobe.</p>
+      <div class="hero-cta">
+        <a class="btn btn-dark" href="#collection">Commander</a>
+        <a class="btn btn-ghost" href="#craft">Découvrir →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="scrollcue">Faites défiler</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <span>Fait maison, chaque matin · Sans conservateur · Livraison à vélo · Édition du jour · Fait maison, chaque matin · Sans conservateur · Livraison à vélo · Édition du jour ·&nbsp;</span>
+</div>
+
+<!-- COLLECTION -->
+<section class="pad" id="collection">
+  <div class="sec-head">
+    <h2 class="serif">La collection</h2>
+    <p>Six créations, une par saison. Produites en petite série, numérotées, et jamais tout à fait les mêmes.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-img"><span class="tag">Signature</span><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">Le Fondant</h3><div class="sub">Cœur vanille coulant</div></div><div class="price serif">9€</div></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><span class="tag">Grand cru</span><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">La Coque</h3><div class="sub">Chocolat noir 70% · praliné</div></div><div class="price serif">11€</div></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><span class="tag">Saison</span><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">Le Pétale</h3><div class="sub">Rose · framboise · litchi</div></div><div class="price serif">10€</div></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><span class="tag">Nouveauté</span><img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">Le Nuage</h3><div class="sub">Yuzu · meringue · thé matcha</div></div><div class="price serif">10€</div></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><span class="tag">Classique</span><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">La Noisette</h3><div class="sub">Gianduja · caramel beurre salé</div></div><div class="price serif">11€</div></div>
+    </article>
+    <article class="card">
+      <div class="card-img"><span class="tag">Coffret</span><img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=700&q=80" onerror="this.style.display='none'" alt=""></div>
+      <div class="card-body"><div><h3 class="serif">Le Carré de 6</h3><div class="sub">La maison au complet</div></div><div class="price serif">54€</div></div>
+    </article>
+  </div>
+</section>
+
+<!-- CRAFT -->
+<section class="pad" id="craft" style="background:var(--cream-2)">
+  <div class="split">
+    <div class="split-media"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80" onerror="this.style.display='none'" alt=""></div>
+    <div>
+      <div class="eyebrow" style="color:var(--ink-soft)">L'Atelier</div>
+      <h2 class="serif">Petit, mais<br>jamais simple.</h2>
+      <p>Chaque gâteau passe par onze mains et quatre jours. On pèse au gramme, on tempère au degré, on glace à la seconde. Le reste, c'est de la patience.</p>
+      <div class="steps">
+        <div class="step"><span class="n serif">01</span><div><h4>La base</h4><p>Une génoise battue à froid, cuite en moule individuel.</p></div></div>
+        <div class="step"><span class="n serif">02</span><div><h4>Le cœur</h4><p>Insert coulant coulé à -18°C puis enrobé.</p></div></div>
+        <div class="step"><span class="n serif">03</span><div><h4>La finition</h4><p>Glaçage miroir, feuille d'or, main levée.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="pad quote" id="story">
+  <blockquote class="serif">« On ne fait pas de grands gâteaux. On fait de tout petits chefs-d'œuvre, un par un, et on les livre encore tièdes. »</blockquote>
+  <cite>Camille Roche — Chef pâtissière & fondatrice</cite>
+</section>
+
+<!-- CTA BAND -->
+<section class="pad band">
+  <h2 class="serif">Offrez une<br>bouchée rare.</h2>
+  <p>Commandez avant 11h, livré le jour même dans Paris intra-muros. Emballage signature inclus.</p>
+  <a class="btn btn-dark" href="#collection">Composer mon coffret</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <span class="logo serif">MIETTE.</span>
+      <p>Pâtisserie individuelle de création. Paris, depuis 2021. Fait à la main, livré à vélo.</p>
+    </div>
+    <div class="fcol">
+      <h5>Maison</h5>
+      <a href="#">La collection</a><a href="#">L'Atelier</a><a href="#">Le Journal</a><a href="#">Nous trouver</a>
+    </div>
+    <div class="fcol">
+      <h5>Aide</h5>
+      <a href="#">Livraison</a><a href="#">Allergènes</a><a href="#">Contact</a><a href="#">CGV</a>
+    </div>
+    <div class="fcol">
+      <h5>La lettre du dimanche</h5>
+      <p style="opacity:.7;font-size:13.5px">L'édition du jour, avant tout le monde.</p>
+      <div class="news"><input type="email" placeholder="Votre e-mail"><button>S'inscrire</button></div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Miette — Exemple de design. Tous droits réservés.</span>
+    <span>Instagram · TikTok · Pinterest</span>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const hd=document.getElementById('hd');
+  addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>window.innerHeight-90));
+
+  // Carousel
+  const slides=[...document.querySelectorAll('.slide')];
+  const dotsWrap=document.getElementById('dots');
+  let i=0,timer;
+  slides.forEach((_,k)=>{const b=document.createElement('button');if(!k)b.classList.add('on');b.onclick=()=>go(k);dotsWrap.appendChild(b)});
+  const dots=[...dotsWrap.children];
+  function go(n){slides[i].classList.remove('active');dots[i].classList.remove('on');i=n;slides[i].classList.add('active');dots[i].classList.add('on');restart()}
+  function next(){go((i+1)%slides.length)}
+  function restart(){clearInterval(timer);timer=setInterval(next,4500)}
+  restart();
+</script>
+</body>
+</html>
