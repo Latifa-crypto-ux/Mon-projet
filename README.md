@@ -15,7 +15,7 @@ Chaque étude existe en **deux variantes** :
 | `zee-dev-spline.html` | Tailleur **Zee_dev** — version **3D Spline** | Vraie scène Spline dans le hero + fallback SVG |
 | `dot.html` | Mini-gâteaux **DOT.** — version SVG | Gâteaux vectoriels, artifact-safe |
 | `dot-photos.html` | Mini-gâteaux **DOT.** — version **photos** | Vraies photos (`assets/dot/`) |
-| `assets/dot/*.jpg` | Photos de desserts | Source : [TheMealDB](https://www.themealdb.com) (base ouverte) |
+| `assets/dot/*.webp` | Photos de desserts | Source : [TheMealDB](https://www.themealdb.com) (base ouverte) |
 
 ## Comment c'est fait (même moteur que les originaux)
 
