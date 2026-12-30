@@ -39,6 +39,10 @@
   .cap .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
   .cap .tags span{font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
   .cap .go{margin-top:18px;display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .variants{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding:0 2px}
+  .variants a{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s}
+  .variants a:hover{color:var(--gold);border-color:var(--gold)}
+  .variants b{color:var(--ink);font-weight:400}
   footer{margin-top:auto;border-top:1px solid var(--line);padding:26px 0;font-size:12px;letter-spacing:.1em;color:var(--muted)}
   .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -57,7 +61,7 @@
   </section>
 
   <section class="grid">
-    <a class="card" href="zee-dev.html">
+    <div><a class="card" href="zee-dev-spline.html">
       <div class="thumb dark">
         <svg viewBox="0 0 200 300" aria-hidden="true">
           <linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2622"/><stop offset=".5" stop-color="#17140f"/><stop offset="1" stop-color="#050403"/></linearGradient>
@@ -70,12 +74,16 @@
       <div class="cap">
         <div class="t">Zee_dev — Tailoring</div>
         <div class="d">Site sombre et cinématographique pour un tailleur de luxe. Révélations produit au scroll, lumière spot, typo Cormorant Garamond.</div>
-        <div class="tags"><span>Dark / cinematic</span><span>GSAP ScrollTrigger</span><span>Lenis</span><span>SVG garments</span></div>
+        <div class="tags"><span>Dark / cinematic</span><span>Spline 3D</span><span>GSAP ScrollTrigger</span><span>Lenis</span></div>
         <div class="go">Ouvrir l'étude →</div>
       </div>
     </a>
+    <div class="variants">
+      <a href="zee-dev-spline.html"><b>Version 3D Spline</b> (hébergée)</a>
+      <a href="zee-dev.html">Version SVG (artifact)</a>
+    </div></div>
 
-    <a class="card" href="dot.html">
+    <div><a class="card" href="dot-photos.html">
       <div class="thumb light">
         <svg viewBox="0 0 300 230" aria-hidden="true">
           <linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c585"/><stop offset=".5" stop-color="#e0a95e"/><stop offset="1" stop-color="#c3843d"/></linearGradient>
@@ -89,10 +97,14 @@
       <div class="cap">
         <div class="t">DOT. — Mini cakes</div>
         <div class="d">Site clair et éditorial pour une marque de petits gâteaux. Storytelling au scroll, énorme typo Fraunces, palette crème & cacao.</div>
-        <div class="tags"><span>Light / editorial</span><span>GSAP ScrollTrigger</span><span>Lenis</span><span>SVG cakes</span></div>
+        <div class="tags"><span>Light / editorial</span><span>Vraies photos</span><span>GSAP ScrollTrigger</span><span>Lenis</span></div>
         <div class="go">Ouvrir l'étude →</div>
       </div>
     </a>
+    <div class="variants">
+      <a href="dot-photos.html"><b>Version photos</b> (hébergée)</a>
+      <a href="dot.html">Version SVG (artifact)</a>
+    </div></div>
   </section>
 </main>
 
