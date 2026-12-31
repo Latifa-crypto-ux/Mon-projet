@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mira Solenne — Collected Novels</title>
+<title>The Commons Library — Public-Domain Classics</title>
 <style>
 :root{
-  --paper:#E7E1D2; --sheet:#F0EBDE; --ink:#1C1813; --muted:#6E685C; --cobalt:#2F5D50; --rule:rgba(28,24,19,.85);
+  --paper:#E6DECB; --sheet:#F0E9D9; --ink:#2A2016; --muted:#766C59; --cobalt:#7E2531; --rule:rgba(42,32,22,.85);
   --sans:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text",Georgia,serif;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -132,12 +132,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="grain"></div>
 
 <header class="top">
-  <a class="brand lbl" href="#" aria-label="Mira Solenne collected novels"><span>Mira Solenne</span><i></i><span>Collected Novels</span></a>
-  <nav class="nav lbl" aria-label="Main"><a href="#">Novels</a><a href="#">The Author</a><a href="#">Notes</a><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
+  <a class="brand lbl" href="#" aria-label="The Commons Library, public-domain classics"><span>The Commons Library</span><i></i><span>Public-Domain Classics</span></a>
+  <nav class="nav lbl" aria-label="Main"><a href="#">Shelf</a><a href="#">About</a><a href="#">Index</a><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
 </header>
 
-<div class="ghost l" aria-hidden="true">Solenne</div>
-<div class="ghost r" aria-hidden="true">Novels</div>
+<div class="ghost l" aria-hidden="true">Classics</div>
+<div class="ghost r" aria-hidden="true">Library</div>
 
 <div class="floor" aria-hidden="true"></div>
 <section class="shelf" id="shelf" aria-label="Bibliography shelf"><div class="stage" id="stage"></div></section>
@@ -156,20 +156,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="time" id="time" aria-label="Timeline"><span class="line"></span><span class="dot" id="tdot"></span><span class="hit" id="thit"></span></div>
 
 <footer class="foot">
-  <span class="lbl">© The Estate of Mira Solenne</span>
-  <span class="lbl"><a href="#">Harrow</a> &amp; <a href="#">Veine</a></span>
+  <span class="lbl">Public domain — free to read &amp; share</span>
+  <span class="lbl"><a href="#">The Commons</a> / <a href="#">Library</a></span>
 </footer>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Book detail">
   <button class="close box lbl" id="close">Close</button>
-  <div class="dbrand brand lbl"><span>Harrow</span><i></i><span>Veine</span></div>
+  <div class="dbrand brand lbl"><span>Commons</span><i></i><span>Library</span></div>
   <div class="txtcol">
     <span class="ln s lbl"><span id="dS"></span></span>
     <h2><span class="ln"><span id="dT"></span></span></h2>
     <span class="ln meta lbl"><span id="dM"></span></span>
     <p class="syn"><span class="ln"><span id="dP"></span></span></p>
-    <span class="ln credit"><span>A novel by Mira Solenne. First published by Harrow &amp; Veine.</span></span>
-    <span class="ln"><span><button class="watch lbl" id="watch">Read an extract</button></span></span>
+    <span class="ln credit"><span id="dC">Public-domain text — free to read and share.</span></span>
+    <span class="ln"><span><button class="watch lbl" id="watch">Read the full text</button></span></span>
   </div>
   <div class="poster">
     <svg id="psvg" viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -186,26 +186,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 </div>
 
-<div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">OPEN</span></div>
+<div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">READ</span></div>
 
 <script>
 (() => {
 const BOOKS = [
-  {id:'salt',  t:'The Salt Houses',    g:'Debut novel', y:1951, m:214, a:'#6E7B5B', art:0, p:'In a drowned fishing town, a girl inherits her grandmother’s ledger of everyone the sea has taken, and begins to keep it.'},
-  {id:'weather',t:'A Minor Weather',   g:'Novel',       y:1954, m:198, a:'#3F5A6B', art:2, p:'Two translators share a flat and a single unfinished letter for eleven winters, neither willing to be the one who ends it.'},
-  {id:'paper', t:'The Paper Province',  g:'Novel',       y:1957, m:242, a:'#8A5A2B', art:4, p:'A census clerk falls in love with a town that appears on none of the maps he is sent out to count.'},
-  {id:'ash',   t:'River of Ash',        g:'Novel',       y:1960, m:268, a:'#7C2B2B', art:1, p:'A barge carries a cargo no one will name downstream to a city that has forgotten how to grieve.'},
-  {id:'field', t:'The Long Field',      g:'Novel',       y:1963, m:231, a:'#4C6B4E', art:3, p:'Three sisters divide a farm, a debt, and the memory of a brother who never came back from the harvest.'},
-  {id:'noon',  t:'Noon Country',        g:'Novella',     y:1966, m:152, a:'#B2843A', art:5, p:'A surveyor walks a white border for a government that keeps moving it quietly behind him.'},
-  {id:'glass', t:'The Glass Observer',  g:'Novel',       y:1969, m:205, a:'#2E4A5A', art:0, p:'A lighthouse keeper starts to record the ships that pass. In time, the ships begin to record him.'},
-  {id:'birds', t:'Fallen Birds',        g:'Stories',     y:1972, m:188, a:'#8C3B52', art:2, p:'When the birds abandon a frontier town, the postmaster’s daughter is the only one who asks where they have gone.'},
-  {id:'storm', t:'A Light in the Storm', g:'Novel',      y:1976, m:276, a:'#394A7A', art:1, p:'A widow and a stranger wait out a three-day flood in a house that is slowly leaving its foundations.'},
-  {id:'tide',  t:'The Long Tide',       g:'Novel',       y:1981, m:220, a:'#566B6E', art:3, p:'A fisherman’s wife counts the tides on the harbour wall through the winter her husband’s boat fails to return.'},
-  {id:'war',   t:'A Quiet War',         g:'Novella',     y:1988, m:160, a:'#7A4B2A', art:4, p:'Two neighbours wage a thirty-year war across a garden wall, and neither will admit how it first began.'},
-  {id:'door',  t:'The Red Door',        g:'Last novel',  y:1996, m:252, a:'#5A3A6B', art:5, p:'An archivist follows a single misfiled letter through the corridors of a library on the night it is to be closed.'},
+  {id:'pride', t:'Pride and Prejudice', au:'Jane Austen',            sur:'Austen',     g:'Novel',           y:1813, m:432, a:'#3C5A7A', art:4, feat:false, p:'Elizabeth Bennet matches wits with the proud Mr Darcy across the drawing rooms of Regency England, as five sisters are steered toward marriage.'},
+  {id:'frank', t:'Frankenstein',        au:'Mary Shelley',           sur:'Shelley',    g:'Gothic',          y:1818, m:280, a:'#2F5D4E', art:5, feat:true,  p:'Victor Frankenstein builds a living creature out of dead matter, then abandons it — and in time the creature comes looking for its maker.'},
+  {id:'eyre',  t:'Jane Eyre',           au:'Charlotte Brontë',       sur:'Brontë',     g:'Novel',           y:1847, m:532, a:'#7C2B38', art:3, feat:false, p:'An orphaned governess takes a post at Thornfield Hall and falls for its brooding master, who keeps a secret behind a locked door.'},
+  {id:'moby',  t:'Moby-Dick',           au:'Herman Melville',        sur:'Melville',   g:'Adventure',       y:1851, m:635, a:'#26415E', art:2, feat:true,  p:'Ishmael ships aboard the Pequod under Captain Ahab, whose hunt for the white whale that maimed him turns a voyage into a reckoning.'},
+  {id:'great', t:'Great Expectations',  au:'Charles Dickens',        sur:'Dickens',    g:'Novel',           y:1861, m:505, a:'#9A6B2E', art:0, feat:false, p:'A blacksmith’s boy named Pip is raised to be a gentleman by an unknown benefactor, and learns at last what his fortune truly cost.'},
+  {id:'crime', t:'Crime and Punishment',au:'Fyodor Dostoevsky',      sur:'Dostoevsky',g:'Novel',           y:1866, m:671, a:'#6E2230', art:5, feat:false, p:'A destitute former student murders a pawnbroker in St Petersburg, then is slowly unmade by the weight of his own conscience.'},
+  {id:'treas', t:'Treasure Island',     au:'Robert Louis Stevenson', sur:'Stevenson',  g:'Adventure',       y:1883, m:292, a:'#2E6B5E', art:2, feat:false, p:'Young Jim Hawkins finds a dead captain’s map and sails for buried gold, with the one-legged Long John Silver among the crew.'},
+  {id:'dorian',t:'The Picture of Dorian Gray', au:'Oscar Wilde',     sur:'Wilde',      g:'Gothic',          y:1890, m:254, a:'#5B3A63', art:4, feat:false, p:'A beautiful young man stays untouched by age and vice while his hidden portrait bears every mark of his corruption.'},
+  {id:'holmes',t:'The Adventures of Sherlock Holmes', au:'Arthur Conan Doyle', sur:'Doyle', g:'Stories',    y:1892, m:307, a:'#3A5560', art:1, feat:false, p:'Twelve cases from Baker Street, in which the detective reads a whole life from a hat, a thumb, or a smear of mud.'},
+  {id:'drac',  t:'Dracula',             au:'Bram Stoker',            sur:'Stoker',     g:'Gothic',          y:1897, m:418, a:'#7A1F26', art:5, feat:true,  p:'Told in letters and diaries, a Transylvanian count moves to England to spread his curse, and a small band sets out to stop him.'},
+  {id:'worlds',t:'The War of the Worlds', au:'H. G. Wells',          sur:'Wells',      g:'Science fiction', y:1898, m:287, a:'#9A4423', art:1, feat:false, p:'Cylinders fall on the Surrey hills, Martian machines rise from them, and England’s cities empty before an enemy no army can hold.'},
+  {id:'gatsby',t:'The Great Gatsby',    au:'F. Scott Fitzgerald',    sur:'Fitzgerald', g:'Novel',           y:1925, m:180, a:'#8A6A1E', art:0, feat:true,  p:'On Long Island, the mysterious Jay Gatsby throws vast parties in the hope of winning back Daisy — across the bay and just out of reach.'},
 ];
-const N = BOOKS.length, COPIES = 3, START = 5;
-const IMPRINT='HARROW & VEINE', AUTHOR='MIRA SOLENNE';
+const N = BOOKS.length, COPIES = 3, START = 3;
+const LIB='THE COMMONS LIBRARY', LIBSHORT='C·L';
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
@@ -217,7 +217,7 @@ const toHex = (r,g,b) => '#'+((1<<24)+(Math.round(r)<<16)+(Math.round(g)<<8)+Mat
 const mix = (h,[tr,tg,tb],t) => { const [r,g,b]=hx(h); return toHex(r+(tr-r)*t,g+(tg-g)*t,b+(tb-b)*t); };
 const shade = (h,t) => mix(h,[26,22,17],t);
 const tint  = (h,t) => mix(h,[237,225,208],t);
-const CREAM = '#EDE7D8', INK = '#211d17';
+const CREAM = '#ECE4D1', INK = '#2A2016';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* ---------- panel artwork (deterministic per book) ---------- */
@@ -258,42 +258,45 @@ function wrap(str, max){ const w=str.split(' '); const out=[]; let cur=''; for(c
 
 /* ---------- cover + spine SVG ---------- */
 function coverSVG(f){
-  const a=f.a, dk=shade(a,.3), gid='g_'+f.id, cid='c_'+f.id;
-  const lines = wrap(f.t.toUpperCase(), 13);
-  const fs = lines.length>=3?34:lines.length===2?42:50, lh=fs*1.04, top=572;
+  const a=f.a, dk=shade(a,.3), gid='g_'+f.id, cid='c_'+f.id, num=String(BOOKS.indexOf(f)+1).padStart(3,'0');
+  const lines = wrap(f.t.toUpperCase(), 14);
+  const fs = lines.length>=3?32:lines.length===2?42:48, lh=fs*1.05, top=lines.length>=3?556:574;
   const tspans = lines.map((l,i)=>`<tspan x="237" y="${top+i*lh}">${esc(l)}</tspan>`).join('');
-  const tb = top+(lines.length-1)*lh;
-  const rule = tb+34, meta = rule+34;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 900" preserveAspectRatio="none" font-family="Palatino, Georgia, serif">
+  const tb = top+(lines.length-1)*lh, rule = tb+34, meta = rule+34;
+  const au = esc(f.au.toUpperCase()), als = au.length>18?2.5:4;
+  const tag = f.feat
+    ? `<text x="237" y="62" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="${a}">— SELECTED EDITION —</text>`
+    : `<text x="237" y="62" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="10" letter-spacing="4" fill="${INK}" opacity=".45">${esc(LIB)}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 900" preserveAspectRatio="none">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
     <clipPath id="${cid}"><rect x="46" y="92" width="382" height="378"/></clipPath></defs>
     <rect width="474" height="900" fill="${CREAM}"/>
     <rect x="22" y="22" width="430" height="856" fill="none" stroke="${INK}" stroke-width="1" opacity=".45"/>
+    ${tag}
     <rect x="46" y="92" width="382" height="378" fill="url(#${gid})"/>
     <g clip-path="url(#${cid})">${artwork(f.art,a)}</g>
     <rect x="46" y="92" width="382" height="378" fill="none" stroke="${INK}" stroke-width="2.5"/>
-    <text x="237" y="520" text-anchor="middle" font-family="${esc('var')}" style="font-family:${'ui-sans-serif,system-ui,Arial,sans-serif'}" font-size="16" font-weight="600" letter-spacing="4" fill="${a}">${AUTHOR}</text>
-    <text text-anchor="middle" font-size="${fs}" font-weight="500" fill="${INK}" letter-spacing="1">${tspans}</text>
+    <text x="237" y="520" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="${als}" fill="${a}">${au}</text>
+    <text text-anchor="middle" font-size="${fs}" font-weight="500" fill="${INK}" letter-spacing="1" style="font-family:Palatino,Georgia,serif">${tspans}</text>
     <line x1="178" y1="${rule}" x2="296" y2="${rule}" stroke="${a}" stroke-width="1.5"/>
-    <text x="237" y="${meta}" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="13" letter-spacing="3" fill="${INK}" opacity=".7">${esc(f.g.toUpperCase())} · ${f.y}</text>
+    <text x="237" y="${meta}" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12.5" letter-spacing="3" fill="${INK}" opacity=".7">${esc(f.g.toUpperCase())} · ${f.y}</text>
     <line x1="46" y1="824" x2="428" y2="824" stroke="${INK}" stroke-width="1" opacity=".35"/>
-    <text x="46" y="858" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${INK}" opacity=".6">HV · ${String(BOOKS.indexOf(f)+1).padStart(3,'0')}</text>
-    <text x="428" y="858" text-anchor="end" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="${a}">${esc(IMPRINT)}</text>
+    <text x="46" y="858" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${INK}" opacity=".6">${LIBSHORT} · ${num}</text>
+    <text x="428" y="858" text-anchor="end" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5" fill="${a}">${esc(LIB)}</text>
   </svg>`;
 }
 function spineSVG(f){
-  const a=f.a, dk=shade(a,.3);
-  const len=f.t.length, fs=Math.max(22,Math.min(50,Math.floor(540/(len*0.62))));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 840" preserveAspectRatio="none" font-family="Palatino, Georgia, serif">
+  const a=f.a, len=f.t.length, fs=Math.max(21,Math.min(48,Math.floor(540/(len*0.62))));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 840" preserveAspectRatio="none">
     <rect width="142" height="840" fill="${CREAM}"/>
     <rect x="0" y="0" width="142" height="150" fill="${a}"/>
     <rect x="0" y="690" width="142" height="150" fill="${a}"/>
     <line x1="0" y1="150" x2="142" y2="150" stroke="${INK}" stroke-width="1.5" opacity=".4"/>
     <line x1="0" y1="690" x2="142" y2="690" stroke="${INK}" stroke-width="1.5" opacity=".4"/>
-    <text x="71" y="86" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="${CREAM}">H &amp; V</text>
-    <text x="71" y="116" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${CREAM}" opacity=".85">${ROMAN[BOOKS.indexOf(f)]}</text>
-    <text transform="rotate(-90 71 420)" x="71" y="420" text-anchor="middle" font-size="${fs}" font-weight="500" letter-spacing="1" fill="${INK}">${esc(f.t)}</text>
-    <text transform="rotate(-90 71 765)" x="71" y="765" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="15" letter-spacing="3" fill="${CREAM}">${AUTHOR}</text>
+    <text x="71" y="84" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="${CREAM}">${LIBSHORT}</text>
+    <text x="71" y="114" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${CREAM}" opacity=".85">${ROMAN[BOOKS.indexOf(f)]}</text>
+    <text transform="rotate(-90 71 420)" x="71" y="420" text-anchor="middle" font-size="${fs}" font-weight="500" letter-spacing="1" fill="${INK}" style="font-family:Palatino,Georgia,serif">${esc(f.t)}</text>
+    <text transform="rotate(-90 71 765)" x="71" y="765" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="14" letter-spacing="3" fill="${CREAM}">${esc(f.sur.toUpperCase())}</text>
   </svg>`;
 }
 
@@ -332,11 +335,12 @@ const F = r => r * (ws + gap) + (d - ws + gap * 1.4) * B(r);
 const ss = x => x * x * (3 - 2 * x);
 
 /* ---------- timeline ---------- */
-const Y0 = 1950, Y1 = 2000, time = $('time'), tdot = $('tdot');
+const Y0 = 1810, Y1 = 1930, time = $('time'), tdot = $('tdot');
 function buildTimeline() {
   time.querySelectorAll('.tk,.yr').forEach(e => e.remove());
   for (let y = Y0; y <= Y1; y++) {
-    const p = (y - Y0) / (Y1 - Y0) * 100, major = y % 5 === 0;
+    if (y % 10 !== 0) continue;
+    const p = (y - Y0) / (Y1 - Y0) * 100, major = (y - Y0) % 20 === 0;
     const t = document.createElement('span'); t.className = 'tk' + (major ? '' : ' mn'); t.style.left = p + '%'; time.appendChild(t);
     if (major) { const l = document.createElement('span'); l.className = 'yr'; l.textContent = y; l.style.left = p + '%';
       if (y === Y1) l.style.transform = 'translateX(-100%)'; time.appendChild(l); }
@@ -369,7 +373,7 @@ function swap(el, html, dir) {
 }
 function setActive(i, dir) {
   if (i === active) return; active = i; const f = BOOKS[i];
-  swap($('capT'), f.t, dir); swap($('capS'), `${f.g.toUpperCase()} · VOL. ${ROMAN[i]}`, dir); swap($('capY'), `${f.y} — FIRST EDITION`, dir);
+  swap($('capT'), f.t, dir); swap($('capS'), f.au.toUpperCase(), dir); swap($('capY'), `${f.y} · ${f.g.toUpperCase()}${f.feat ? ' · SELECTED' : ''}`, dir);
 }
 $('prev').onclick = () => go(Math.round(T) - 1);
 $('next').onclick = () => go(Math.round(T) + 1);
@@ -462,8 +466,9 @@ const clipFrom = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight 
 function openDetail() {
   if (isOpen) return; isOpen = true; T = Math.round(T);
   const f = BOOKS[active];
-  $('dT').textContent = f.t; $('dS').textContent = `${IMPRINT} · VOLUME ${ROMAN[active]}`;
+  $('dT').textContent = f.t; $('dS').textContent = f.au.toUpperCase();
   $('dM').textContent = `${f.y} · ${f.g} · ${f.m} pp`; $('dP').textContent = f.p;
+  $('dC').textContent = `First published ${f.y}. Public-domain text — free to read and share.`;
   pimg.setAttribute('href', 'data:image/svg+xml;utf8,' + encodeURIComponent(coverSVG(f)));
   blobs.innerHTML = BLOBS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0" fill="#fff"/>`).join('');
   const cr = coverBox();
