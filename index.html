@@ -114,29 +114,38 @@
   @keyframes subin{to{opacity:1}}
   .skip{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); background:none; border:none; color:var(--muted); font-size:12px; letter-spacing:.1em; cursor:pointer; text-decoration:underline; opacity:0; animation:subin .6s ease 2.8s forwards}
 
-  /* ---------- Défilé ---------- */
-  .runway{position:relative; min-height:100svh; margin:-92px -18px 0; padding:96px 0 26px; display:flex; flex-direction:column; overflow:hidden}
-  .runway::before{content:""; position:absolute; z-index:1; left:50%; top:45%; width:min(82vw,520px); height:min(68vh,560px); transform:translate(-50%,-50%); background:radial-gradient(closest-side, color-mix(in srgb,var(--accent) 15%, transparent), transparent 70%); filter:blur(8px); pointer-events:none; transition:background .9s var(--ease)}
-  .look.is-front::after{content:""; position:absolute; bottom:5%; left:50%; transform:translateX(-50%); width:58%; height:22px; background:radial-gradient(closest-side, rgba(40,25,15,.22), transparent 72%); filter:blur(3px); z-index:-1}
-  .stage{position:relative; z-index:2; flex:1; min-height:clamp(360px,54svh,600px); touch-action:pan-y; cursor:grab}
-  .stage:active{cursor:grabbing}
-  .look{position:absolute; top:50%; left:50%; width:min(62vw,300px); height:100%;
-    transform:translate(-50%,-50%) translateX(var(--x,0)) scale(var(--s,1));
-    opacity:var(--o,1); filter:blur(var(--b,0px)); z-index:var(--z,1);
-    transition:transform .7s var(--ease),opacity .7s var(--ease),filter .7s var(--ease);
-    display:flex; align-items:flex-end; justify-content:center; will-change:transform}
-  .look img{width:100%; height:92%; object-fit:contain; object-position:bottom center; filter:drop-shadow(0 26px 34px rgba(40,25,15,.18)); cursor:pointer}
-  .arrow{position:absolute; z-index:6; top:46%; width:46px; height:46px; border-radius:999px; border:1px solid var(--glass-brd); background:var(--glass); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--ink); font-size:20px; cursor:pointer; display:grid; place-items:center; box-shadow:0 8px 24px rgba(40,30,20,.12)}
-  .arrow:active{transform:scale(.92)}
-  .arrow.prev{left:max(8px,2vw)} .arrow.next{right:max(8px,2vw)}
-  .rw-info{position:relative; z-index:4; text-align:center; padding-top:4px; max-width:560px; margin:0 auto}
+  /* ---------- Défilé (profondeur) ---------- */
+  .runway{position:relative; min-height:100svh; margin:-92px -18px 0; overflow:hidden;
+    background:linear-gradient(180deg, var(--wash) 0%, #fff 72%); transition:background .9s var(--ease)}
+  .rw-glow{position:absolute; z-index:1; left:46%; top:46%; width:min(86vw,560px); height:min(70vh,620px); transform:translate(-50%,-50%); background:radial-gradient(closest-side, color-mix(in srgb,var(--accent) 16%, transparent), transparent 70%); filter:blur(10px); pointer-events:none; transition:background .9s var(--ease)}
+  .rw-stage{position:absolute; inset:0; z-index:2; touch-action:pan-y; cursor:grab; outline:none; user-select:none; -webkit-user-select:none}
+  .rw-stage:active{cursor:grabbing}
+  .rw-line{position:absolute; inset:0}
+  .rw-m{position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform,filter; cursor:pointer}
+  .rw-m img{display:block; width:100%; height:100%; object-fit:contain; object-position:bottom center; filter:drop-shadow(0 26px 34px rgba(40,25,15,.16)); pointer-events:none}
+  .rw-m::after{content:""; position:absolute; left:10%; right:10%; bottom:.5%; height:3.2%; border-radius:50%; background:radial-gradient(closest-side, rgba(40,25,15,.26), transparent 72%)}
+  .rw-info{position:absolute; z-index:4; left:0; right:0; bottom:22px; text-align:center; padding:0 18px; pointer-events:none}
+  .rw-info::before{content:""; position:absolute; left:0; right:0; bottom:-22px; height:250px; z-index:-1; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--wash) 88%, #fff) 60%); pointer-events:none}
+  .rw-look{display:inline-flex; align-items:center; gap:.42em; font-family:var(--logo-font); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 4px}
+  .rw-win{height:16px; overflow:hidden; display:inline-block}
+  .rw-roll{display:block; will-change:transform}
+  .rw-roll b{display:block; height:16px; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; transition:color .9s var(--ease)}
   .rw-name{font-family:var(--logo-font); font-weight:600; font-size:clamp(28px,7vw,44px); line-height:1.02; margin:0 0 6px; color:var(--accent); transition:color .9s var(--ease)}
-  .rw-price{font-size:15px; color:var(--muted); margin:0 0 16px}
+  .rw-price{font-size:15px; color:var(--muted); margin:0 0 14px}
   .rw-price b{color:var(--ink)}
-  .rw-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
-  .dots{display:flex; gap:9px; justify-content:center; margin:18px 0 0; position:relative; z-index:4}
-  .dots button{width:9px; height:9px; padding:0; border-radius:999px; border:none; cursor:pointer; background:rgba(0,0,0,.18); transition:all .3s}
-  .dots button.is-active{background:var(--accent); width:26px}
+  .rw-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; pointer-events:auto}
+  .rw-rail{display:none}
+  @media (min-width:900px){
+    .runway{margin:-92px 0 0}
+    .rw-stage{right:340px} .rw-info{right:340px} .rw-glow{left:calc((100% - 340px) * .46)}
+    .rw-rail{display:block; position:absolute; z-index:3; inset:0 0 0 auto; width:340px; overflow:hidden; background:color-mix(in srgb, var(--wash) 72%, #fff); border-left:1px solid var(--line)}
+    .rw-card{position:absolute; left:0; right:0; display:flex; flex-direction:column; padding:16px 20px; will-change:transform; cursor:pointer}
+    .rw-card .pic{flex:1; min-height:0; border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 10px 26px rgba(40,30,20,.08)}
+    .rw-card .pic img{width:100%; height:100%; object-fit:cover; object-position:center top}
+    .rw-card .cmeta{display:flex; justify-content:space-between; align-items:baseline; margin-top:10px}
+    .rw-card h4{font-family:var(--logo-font); font-weight:600; font-size:13px; letter-spacing:.05em; margin:0; color:var(--ink)}
+    .rw-card .cp{font-size:13px; color:var(--muted)}
+  }
   .hint{text-align:center; font-size:12px; letter-spacing:.06em; color:var(--muted); margin:12px 0 0; opacity:.8; position:relative; z-index:4}
 
   /* boutons */
@@ -288,8 +297,6 @@
   /* ---------- Version calme ---------- */
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
-    .look{filter:none !important}
-    .look:not(.is-front){opacity:0 !important}
     .draw text{fill:var(--accent)!important;stroke-dashoffset:0!important}
     .reel .subj img{animation:none!important}
     #wipe.run{animation:none!important}
@@ -327,12 +334,15 @@
   <!-- Défilé -->
   <section class="page" data-route="defile">
     <div class="runway">
+      <div class="rw-glow"></div>
       <div class="wm"><span>NÀYA</span></div>
       <p class="rw-tagline">Ici, on porte plus qu'un style.</p>
-      <button class="arrow prev" id="rwPrev" aria-label="Précédent">‹</button>
-      <button class="arrow next" id="rwNext" aria-label="Suivant">›</button>
-      <div class="stage" id="stage"></div>
+      <div class="rw-stage" id="stage" tabindex="0" role="group" aria-label="Défilé. Glissez, faites défiler ou utilisez les flèches pour changer de tenue.">
+        <div class="rw-line" id="rwLine"></div>
+      </div>
+      <aside class="rw-rail" id="rwRail" aria-label="Pièces du défilé"></aside>
       <div class="rw-info">
+        <div class="rw-look"><span>Look</span><span class="rw-win"><span class="rw-roll" id="rwRoll"></span></span></div>
         <h1 class="rw-name" id="rwName">—</h1>
         <p class="rw-price" id="rwPrice">—</p>
         <div class="rw-actions">
@@ -340,8 +350,6 @@
           <button class="btn ghost" id="rwDetails">Voir la fiche</button>
         </div>
       </div>
-      <div class="dots" id="rwDots"></div>
-      <p class="hint">Glissez &nbsp;·&nbsp; ou utilisez ‹ ›</p>
     </div>
   </section>
 
@@ -469,9 +477,11 @@
     { id:"rubis",   name:"Boubou Rubis",  price:48000, accent:"#9B1B30", wash:"#F7E9EC", family:"Rubis",   arrival:"Nouveau",   sizes:["S","M","L","XL","XXL"], stock:{S:2,M:4,L:4,XL:3,XXL:2}, img:"assets/img/rubis.webp",   shot:"assets/img/rubis_shot.webp",   video:"assets/vid/rubis.mp4" },
     { id:"fuchsia", name:"Robe Fuchsia",  price:45000, accent:"#C2185B", wash:"#FCE8F1", family:"Fuchsia", arrival:"Nouveau",   sizes:["XS","S","M","L","XL"], stock:{XS:1,S:3,M:4,L:3,XL:2}, img:"assets/img/fuchsia.webp", shot:"assets/img/fuchsia_shot.webp", video:"assets/vid/fuchsia.mp4" },
     { id:"menthe",  name:"Boubou Menthe", price:44000, accent:"#2FA98C", wash:"#E7F4EF", family:"Menthe",  arrival:"Nouveau",   sizes:["S","M","L","XL"], stock:{S:3,M:5,L:3,XL:2}, img:"assets/img/menthe.webp",  shot:"assets/img/menthe_shot.webp",  video:"assets/vid/menthe.mp4" },
-    { id:"soleil",  name:"Agbada Soleil", price:52000, accent:"#D99A16", wash:"#FBF1D9", family:"Soleil",  arrival:"Classique", sizes:["M","L","XL","XXL"], stock:{M:3,L:4,XL:3,XXL:2}, img:"assets/img/soleil.webp",  shot:"assets/img/soleil_shot.webp",  video:"assets/vid/soleil.mp4" }
+    { id:"soleil",  name:"Agbada Soleil", price:52000, accent:"#D99A16", wash:"#FBF1D9", family:"Soleil",  arrival:"Classique", sizes:["M","L","XL","XXL"], stock:{M:3,L:4,XL:3,XXL:2}, img:"assets/img/soleil.webp",  shot:"assets/img/soleil_shot.webp",  video:"assets/vid/soleil.mp4" },
+    { id:"lilas",   name:"Boubou Lilas",  price:46000, accent:"#8E7CC3", wash:"#F0ECF8", family:"Lilas",   arrival:"Nouveau",   sizes:["S","M","L","XL","XXL"], stock:{S:2,M:3,L:4,XL:3,XXL:1}, img:"assets/img/lilas.webp",   shot:"assets/img/lilas_shot.webp",   video:"assets/vid/lilas.mp4" },
+    { id:"ocean",   name:"Agbada Océan",  price:54000, accent:"#1C6E7D", wash:"#E6F1F3", family:"Océan",   arrival:"Classique", sizes:["M","L","XL","XXL"], stock:{M:2,L:4,XL:4,XXL:2}, img:"assets/img/ocean.webp",   shot:"assets/img/ocean_shot.webp",   video:"assets/vid/ocean.mp4" }
   ];
-  var PKEY="naya_products_v4", CKEY="naya_cart_v1";
+  var PKEY="naya_products_v5", CKEY="naya_cart_v1";
   function load(){ try{ var r=JSON.parse(localStorage.getItem(PKEY)); if(Array.isArray(r)&&r.length) return r; }catch(e){} return SEED.slice(); }
   function save(p){ try{ localStorage.setItem(PKEY, JSON.stringify(p)); }catch(e){} }
   var products = load();
@@ -512,57 +522,90 @@
     var m=document.querySelector('meta[name=theme-color]'); if(m) m.content=accent;
   }
 
-  /* ========== DÉFILÉ ========== */
-  var stage=document.getElementById('stage'), rwDots=document.getElementById('rwDots');
+  /* ========== DÉFILÉ (profondeur : un seul p pilote tout) ========== */
+  var stage=document.getElementById('stage'), rwLine=document.getElementById('rwLine'),
+      rwRail=document.getElementById('rwRail'), rwRoll=document.getElementById('rwRoll');
   var rwName=document.getElementById('rwName'), rwPrice=document.getElementById('rwPrice');
   var rwChoose=document.getElementById('rwChoose'), rwDetails=document.getElementById('rwDetails');
-  var rwActive=0, rwCards=[], rwList=[];
+  // paliers de profondeur : d = -1 (sort vers la droite) .. 5 (surgit du lointain, à gauche)
+  var KX=[1.18,.72,.49,.345,.238,.152,.086], KF=[1.12,.90,.80,.735,.688,.655,.63],
+      KH=[1.16,.86,.62,.475,.37,.29,.225],   KB=[0,0,1.4,3.6,7,11,16], KO=[1,1,1,1,.86,.5,0];
+  var rwList=[], rwMs=[], rwCards=[], N=0, p=0, target=0, baseH=0, W=0, H=0, cardH=0, lastT=0, raf=0, lastRound=-1;
+  var rwMoved=0;
+  var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))}, wrap=function(x,n){return ((x%n)+n)%n};
+  function mixAt(arr,k){var a=Math.floor(k),b=Math.min(arr.length-1,a+1),t=k-a;return arr[a]+(arr[b]-arr[a])*t;}
+
   function buildRunway(){
-    rwList=products.slice(0,8); stage.innerHTML=''; rwDots.innerHTML=''; rwCards=[];
+    rwList=products.slice(0,8); N=rwList.length; rwLine.innerHTML=''; rwRail.innerHTML=''; rwMs=[]; rwCards=[];
     rwList.forEach(function(lk,i){
-      var el=document.createElement('div'); el.className='look';
-      el.innerHTML='<img loading="lazy" decoding="async" alt="'+lk.name+'" src="'+lk.img+'">';
-      el.querySelector('img').addEventListener('click',function(){ i===rwActive?openProduct(lk.id):rwGo(i); });
-      stage.appendChild(el); rwCards.push(el);
-      var d=document.createElement('button'); d.setAttribute('aria-label',lk.name);
-      d.addEventListener('click',function(){rwGo(i)}); rwDots.appendChild(d);
+      var m=document.createElement('div'); m.className='rw-m';
+      m.innerHTML='<img decoding="async" alt="'+lk.name+'" src="'+lk.img+'">';
+      var img=m.querySelector('img'); var o={e:m,img:img,r:0.667,f:'',o:''};
+      img.addEventListener('load',function(){ if(img.naturalWidth){ o.r=img.naturalWidth/img.naturalHeight; sizeRunway(); paint(); } });
+      m.addEventListener('click',function(){
+        if(rwMoved>6) return;
+        var d=Math.round(wrap(i-target,N)); if(d>N-1)d-=N;
+        if(d===0) openProduct(lk.id); else { target=Math.round(target)+d; kick(); }
+      });
+      rwLine.appendChild(m); rwMs.push(o);
+      var c=document.createElement('article'); c.className='rw-card';
+      c.innerHTML='<div class="pic"><img loading="lazy" alt="'+lk.name+'" src="'+(lk.shot||lk.img)+'"></div><div class="cmeta"><h4>'+lk.name+'</h4><span class="cp">'+fcfa(lk.price)+'</span></div>';
+      c.addEventListener('click',function(){ openProduct(lk.id); });
+      rwRail.appendChild(c); rwCards.push(c);
     });
-    rwActive=Math.min(rwActive,rwList.length-1); rwRender();
+    rwRoll.innerHTML='';
+    for(var j=0;j<=N;j++){ var b=document.createElement('b'); b.textContent=('0'+((j%N)+1)).slice(-2); rwRoll.appendChild(b); }
+    if(target>N-1||target<0) target=0; p=target; lastRound=-1;
+    sizeRunway(); paint(); kick();
   }
-  function rwRender(){
-    rwCards.forEach(function(el,i){
-      var off=i-rwActive,x,s,o,b,z;
-      if(off===0){x=0;s=1;o=1;b=0;z=5;}
-      else if(Math.abs(off)===1){x=off*62+'%';s=.64;o=.5;b=5;z=3;}
-      else {x=off*95+'%';s=.42;o=0;b=9;z=1;}
-      el.style.setProperty('--x',typeof x==='number'?x+'px':x);
-      el.style.setProperty('--s',s); el.style.setProperty('--o',o);
-      el.style.setProperty('--b',b+'px'); el.style.setProperty('--z',z);
-      el.classList.toggle('is-front',off===0);
+  function sizeRunway(){
+    W=stage.clientWidth||window.innerWidth; H=stage.clientHeight||window.innerHeight; baseH=H*1.2;
+    rwMs.forEach(function(o){ o.e.style.height=baseH+'px'; o.e.style.width=(baseH*o.r)+'px'; });
+    cardH=rwRail.clientHeight?rwRail.clientHeight/3:0;
+    if(cardH) rwCards.forEach(function(c){ c.style.height=cardH+'px'; });
+  }
+  function paint(){
+    rwMs.forEach(function(o,i){
+      var d=wrap(i-p,N); if(d>N-1)d-=N;
+      var k=clamp(d+1,0,6);
+      var h=mixAt(KH,k)*H, s=h/(baseH||1), w=h*o.r, x=mixAt(KX,k)*W - w/2, y=mixAt(KF,k)*H - h;
+      o.e.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+      var f=mixAt(KB,k)/(s||1), fs=f<.2?'none':'blur('+f.toFixed(1)+'px)', op=mixAt(KO,k).toFixed(3);
+      if(fs!==o.f){ o.f=fs; o.e.style.filter=fs; }
+      if(op!==o.o){ o.o=op; o.e.style.opacity=op; }
+      o.e.style.zIndex=100-Math.round(d*10);
     });
-    Array.prototype.forEach.call(rwDots.children,function(d,i){d.classList.toggle('is-active',i===rwActive)});
-    var lk=rwList[rwActive]; if(!lk) return;
-    setTheme(lk.accent,lk.wash);
-    rwName.textContent=lk.name; rwPrice.innerHTML='<b>'+fcfa(lk.price)+'</b>';
+    if(cardH){ var all=cardH*N; rwCards.forEach(function(c,i){ var y=wrap(i*cardH - p*cardH, all); if(y>all-cardH)y-=all; c.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)'; }); }
+    if(rwRoll.firstChild){ var lh=rwRoll.firstChild.offsetHeight||16; rwRoll.style.transform='translate3d(0,'+(-wrap(p,N)*lh).toFixed(1)+'px,0)'; }
+    var r=Math.round(wrap(p,N))%N;
+    if(r!==lastRound){ lastRound=r; var lk=rwList[r]; if(lk){ setTheme(lk.accent,lk.wash); rwName.textContent=lk.name; rwPrice.innerHTML='<b>'+fcfa(lk.price)+'</b>'; } }
   }
-  function rwGo(i){ rwActive=(i+rwList.length)%rwList.length; rwRender(); }
-  document.getElementById('rwNext').addEventListener('click',function(){rwGo(rwActive+1)});
-  document.getElementById('rwPrev').addEventListener('click',function(){rwGo(rwActive-1)});
-  rwChoose.addEventListener('click',function(){ openProduct(rwList[rwActive].id); });
-  rwDetails.addEventListener('click',function(){ openProduct(rwList[rwActive].id); });
+  function frame(now){
+    var dt=Math.min(50, now-lastT)||16; lastT=now;
+    if(REDUCED) p=target; else p+=(target-p)*(1-Math.exp(-dt*0.0072));
+    if(Math.abs(target-p)<0.0004) p=target;
+    paint();
+    raf = (p!==target) ? requestAnimationFrame(frame) : 0;
+  }
+  function kick(){ lastT=(window.performance&&performance.now())||Date.now(); if(!raf) raf=requestAnimationFrame(frame); }
+  function rwRender(){ sizeRunway(); paint(); kick(); }           // appelé quand on affiche la page
+  function rwCurrent(){ return rwList[Math.round(wrap(target,N))%N]; }
+
+  rwChoose.addEventListener('click',function(){ var lk=rwCurrent(); if(lk) openProduct(lk.id); });
+  rwDetails.addEventListener('click',function(){ var lk=rwCurrent(); if(lk) openProduct(lk.id); });
+  window.addEventListener('resize',function(){ sizeRunway(); paint(); });
   window.addEventListener('keydown',function(e){
     if(!document.querySelector('[data-route=defile]').classList.contains('is-active'))return;
-    if(e.key==='ArrowRight')rwGo(rwActive+1); if(e.key==='ArrowLeft')rwGo(rwActive-1);
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); target=Math.round(target)+1; kick(); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); target=Math.round(target)-1; kick(); }
   });
-  (function(){var sx=null,dx=0,drag=false;
-    function dn(x){sx=x;dx=0;drag=true;} function mv(x){if(drag&&sx!=null)dx=x-sx;}
-    function up(){if(!drag)return;drag=false; if(dx<-45)rwGo(rwActive+1); else if(dx>45)rwGo(rwActive-1); sx=null;dx=0;}
-    stage.addEventListener('pointerdown',function(e){dn(e.clientX)});
-    window.addEventListener('pointermove',function(e){mv(e.clientX)});
-    window.addEventListener('pointerup',up);
-    stage.addEventListener('touchstart',function(e){dn(e.touches[0].clientX)},{passive:true});
-    stage.addEventListener('touchmove',function(e){mv(e.touches[0].clientX)},{passive:true});
-    stage.addEventListener('touchend',up);
+  (function(){
+    var down=false, sx=0, st=0, wT=0, pull=function(){ return Math.max(150, W*0.22); };
+    stage.addEventListener('pointerdown',function(e){ if(e.target.closest('.btn'))return; down=true; sx=e.clientX; st=target; rwMoved=0; try{stage.setPointerCapture(e.pointerId)}catch(_){} });
+    stage.addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-sx; rwMoved=Math.max(rwMoved,Math.abs(dx)); target=st+dx/pull(); kick(); });
+    function rel(){ if(!down)return; down=false; target=Math.round(target); kick(); setTimeout(function(){rwMoved=0;},40); }
+    stage.addEventListener('pointerup',rel); stage.addEventListener('pointercancel',rel);
+    stage.addEventListener('wheel',function(e){ e.preventDefault(); target+=clamp(e.deltaY+e.deltaX,-120,120)/440; kick(); clearTimeout(wT); wT=setTimeout(function(){ target=Math.round(target); kick(); },150); },{passive:false});
   })();
 
   /* ========== NOUVEAUTÉS ========== */
