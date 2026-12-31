@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira Solenne — Collected Novels</title>
+<style>
+:root{
+  --paper:#E7E1D2; --sheet:#F0EBDE; --ink:#1C1813; --muted:#6E685C; --cobalt:#2F5D50; --rule:rgba(28,24,19,.85);
+  --sans:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(47vh,33vw);
+  --cy:41%;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (pointer:fine){html,body,button,a{cursor:none}}
+
+.grain{position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:multiply;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .39  0 0 0 0 .34  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.lbl{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule)}
+
+.top{position:fixed;left:0;right:0;top:0;height:76px;padding:0 36px;display:flex;justify-content:space-between;align-items:center;z-index:20;color:var(--cobalt)}
+.brand{display:flex;align-items:center;gap:16px;color:inherit;text-decoration:none}
+.brand i{display:block;width:40px;height:1px;background:currentColor}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a{color:inherit;text-decoration:none}
+.burger{width:26px;height:12px;display:grid;align-content:space-between}
+.burger i{display:block;height:1.5px;background:currentColor}
+
+/* oversized ghost wordmarks */
+.ghost{position:fixed;top:12vh;z-index:1;pointer-events:none;writing-mode:vertical-rl;
+  font:italic 600 min(20vh,13vw)/1 var(--serif);letter-spacing:.04em;color:var(--ink);opacity:.055}
+.ghost.l{left:2.2vw}
+.ghost.r{right:2.2vw;top:8vh;font-style:normal;font-weight:700}
+
+.shelf{position:fixed;left:0;right:0;top:calc(var(--cy) - var(--H)/2 - 50px);height:calc(var(--H) + 100px);perspective:1400px;perspective-origin:50% 50%;z-index:10;touch-action:pan-y}
+.floor{position:fixed;left:50%;top:calc(var(--cy) + var(--H)*.47);width:min(96vw,calc(var(--H)*3.6));height:calc(var(--H)*.26);transform:translateX(-50%);z-index:9;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 40%,rgba(40,32,20,.30),rgba(40,32,20,.10) 55%,transparent 72%)}
+.stage{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:calc(var(--H)/-2);height:var(--H);backface-visibility:hidden;border-radius:2px;overflow:hidden}
+.face svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.face::after{content:"";position:absolute;inset:0;background:#0d0b08;opacity:var(--shade,0);border-radius:inherit;pointer-events:none}
+.face.sp{width:var(--ws);left:calc(var(--ws)/-2);transform:translateZ(calc(var(--d)/2))}
+.face.cv{width:var(--d);left:calc(var(--d)/-2);transform:rotateY(90deg) translateZ(calc(var(--ws)/2));box-shadow:0 34px 60px -30px rgba(20,16,10,.6)}
+
+.play{position:fixed;z-index:12;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1px solid var(--cobalt);color:var(--cobalt);display:grid;place-items:center;background:rgba(231,225,210,.8);transform:scale(0)}
+.play svg{width:13px;height:13px}
+
+.cap{position:fixed;left:0;right:0;top:calc(var(--cy) + var(--H)/2 + 4.2vh);display:grid;justify-items:center;gap:10px;z-index:20;pointer-events:none}
+.ln{display:block;overflow:hidden;position:relative}
+.ln>span{display:block}
+.ln>span+span{position:absolute;left:0;right:0;top:0}
+.cap .ln{width:min(80vw,640px);text-align:center}
+.cap .t{font:500 clamp(28px,3.6vw,48px)/1.08 var(--serif);letter-spacing:-.01em;color:var(--cobalt)}
+.cap .s{color:var(--cobalt);font-size:9.5px;letter-spacing:.24em}
+.cap .rule{width:18px;height:1px;background:var(--cobalt);margin:4px 0}
+.cap .y{font:500 10.5px/1 var(--sans);letter-spacing:.08em}
+
+.arrow{position:fixed;top:calc(var(--cy) + var(--H)/2 + 4.2vh + clamp(14px,1.7vw,23px) - 22px);width:44px;height:44px;display:grid;place-items:center;z-index:21;color:var(--cobalt)}
+.arrow svg{width:24px;height:12px}
+.arrow.l{left:calc(50% - min(19vw,250px) - 44px)}.arrow.r{left:calc(50% + min(19vw,250px))}
+
+.time{position:fixed;left:36px;right:36px;bottom:64px;height:40px;z-index:20}
+.time .line{position:absolute;left:0;right:0;top:12px;height:1px;background:var(--cobalt);opacity:.75}
+.time .tk{position:absolute;top:6px;width:1px;height:13px;background:var(--cobalt);opacity:.75}
+.time .tk.mn{top:9px;height:7px;opacity:.4}
+.time .yr{position:absolute;top:27px;transform:translateX(-50%);color:var(--cobalt);font:500 9.5px/1 var(--sans);letter-spacing:.06em}
+.time .yr:first-of-type{transform:none}
+.time .dot{position:absolute;top:12px;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--cobalt)}
+.time .hit{position:absolute;inset:-6px 0 0;}
+
+.foot{position:fixed;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;z-index:20;color:var(--cobalt)}
+.foot a{color:inherit;text-decoration:none}
+
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;width:58px;height:58px;margin:-29px 0 0 -29px;display:none}
+@media (pointer:fine){.cur{display:block}}
+.cur .ring{position:absolute;inset:0;border:1.5px solid var(--ink);border-radius:50%;transition:transform .5s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease)}
+.cur .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease)}
+.cur .txt{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 10px/1.25 var(--sans);letter-spacing:.12em;text-align:center;transform:scale(0);transition:transform .45s var(--ease)}
+.cur.open .ring{transform:scale(1.75);background:var(--cobalt);border-color:var(--cobalt)}
+.cur.open .dot{transform:scale(0)}
+.cur.open .txt{transform:scale(1)}
+.cur.spine .ring{transform:scale(.72)}
+.cur.btn .ring{transform:scale(.55)}
+.cur.btn .dot{transform:scale(0)}
+
+.detail{position:fixed;inset:0;z-index:60;background:var(--sheet);visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:110px 6vw 56px 7vw;overflow:hidden}
+.detail.show{visibility:visible}
+.detail .close{position:absolute;left:36px;top:28px}
+.detail .dbrand{position:absolute;right:36px;top:33px;color:var(--cobalt)}
+.detail .txtcol{align-self:center;display:grid;gap:18px;max-width:520px}
+.detail h2{font:500 clamp(42px,5.2vw,78px)/1 var(--serif);letter-spacing:-.02em;color:var(--cobalt)}
+.detail .s{color:var(--cobalt)}
+.detail .meta{color:var(--muted)}
+.detail p.syn{font:400 17px/1.55 var(--serif);max-width:42ch}
+.detail .credit{font:italic 400 15px/1.45 var(--serif);color:var(--muted)}
+.detail .watch{justify-self:start;margin-top:10px;height:44px;padding:0 20px;border:1px solid var(--cobalt);color:var(--cobalt)}
+.detail .poster{align-self:center;justify-self:center;height:min(100%,78vh);aspect-ratio:474/900;max-width:100%}
+.detail .poster svg{width:100%;height:100%;display:block;overflow:visible}
+.detail .ln>span{transform:translateY(110%)}
+
+@media (max-width:767px){
+  :root{--H:min(68vw,40svh);--cy:43%}
+  .top{height:60px;padding:0 16px}
+  .nav{gap:16px}.nav a{display:none}
+  .brand{gap:10px}.brand i{width:22px}
+  .lbl{font-size:9px}
+  .ghost{font-size:24vw;top:9vh;opacity:.06}
+  .ghost.r{top:7vh}
+  .cap .t{font-size:28px}
+  .arrow{top:auto;bottom:118px}
+  .arrow.l{left:12px}.arrow.r{left:auto;right:12px}
+  .time{left:16px;right:16px;bottom:54px}
+  .time .yr:nth-of-type(even){display:none}
+  .foot{left:16px;right:16px;bottom:18px}
+  .detail{grid-template-columns:1fr;grid-template-rows:auto auto;padding:84px 22px 40px;overflow-y:auto;gap:24px;align-content:start}
+  .detail .close{left:16px;top:21px}.detail .dbrand{right:16px;top:26px}
+  .detail .poster{order:-1;height:46svh}
+  .detail h2{font-size:42px}
+  .detail p.syn{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="top">
+  <a class="brand lbl" href="#" aria-label="Mira Solenne collected novels"><span>Mira Solenne</span><i></i><span>Collected Novels</span></a>
+  <nav class="nav lbl" aria-label="Main"><a href="#">Novels</a><a href="#">The Author</a><a href="#">Notes</a><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
+</header>
+
+<div class="ghost l" aria-hidden="true">Solenne</div>
+<div class="ghost r" aria-hidden="true">Novels</div>
+
+<div class="floor" aria-hidden="true"></div>
+<section class="shelf" id="shelf" aria-label="Bibliography shelf"><div class="stage" id="stage"></div></section>
+<button class="play" id="play" aria-label="Open book"><svg viewBox="0 0 13 13"><path d="M6.5 2C5 .9 2.8.6 1 1v10c1.8-.4 4-.1 5.5 1 1.5-1.1 3.7-1.4 5.5-1V1C10.2.6 8 .9 6.5 2V2z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6.5 2v10" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+
+<div class="cap" aria-live="polite">
+  <span class="ln t" id="capT"></span>
+  <span class="ln s lbl" id="capS"></span>
+  <span class="rule"></span>
+  <span class="ln y" id="capY"></span>
+</div>
+
+<button class="arrow l" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="arrow r" id="next" aria-label="Next book"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+
+<div class="time" id="time" aria-label="Timeline"><span class="line"></span><span class="dot" id="tdot"></span><span class="hit" id="thit"></span></div>
+
+<footer class="foot">
+  <span class="lbl">© The Estate of Mira Solenne</span>
+  <span class="lbl"><a href="#">Harrow</a> &amp; <a href="#">Veine</a></span>
+</footer>
+
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Book detail">
+  <button class="close box lbl" id="close">Close</button>
+  <div class="dbrand brand lbl"><span>Harrow</span><i></i><span>Veine</span></div>
+  <div class="txtcol">
+    <span class="ln s lbl"><span id="dS"></span></span>
+    <h2><span class="ln"><span id="dT"></span></span></h2>
+    <span class="ln meta lbl"><span id="dM"></span></span>
+    <p class="syn"><span class="ln"><span id="dP"></span></span></p>
+    <span class="ln credit"><span>A novel by Mira Solenne. First published by Harrow &amp; Veine.</span></span>
+    <span class="ln"><span><button class="watch lbl" id="watch">Read an extract</button></span></span>
+  </div>
+  <div class="poster">
+    <svg id="psvg" viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <filter id="inkf" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="inkm" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300"><g filter="url(#inkf)" id="blobs"></g></mask>
+      </defs>
+      <clipPath id="pclip"><rect width="474" height="900"/></clipPath>
+      <g clip-path="url(#pclip)"><image id="pimg" href="" x="0" y="0" width="474" height="900" preserveAspectRatio="none" mask="url(#inkm)"/></g>
+    </svg>
+  </div>
+</div>
+
+<div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">OPEN</span></div>
+
+<script>
+(() => {
+const BOOKS = [
+  {id:'salt',  t:'The Salt Houses',    g:'Debut novel', y:1951, m:214, a:'#6E7B5B', art:0, p:'In a drowned fishing town, a girl inherits her grandmother’s ledger of everyone the sea has taken, and begins to keep it.'},
+  {id:'weather',t:'A Minor Weather',   g:'Novel',       y:1954, m:198, a:'#3F5A6B', art:2, p:'Two translators share a flat and a single unfinished letter for eleven winters, neither willing to be the one who ends it.'},
+  {id:'paper', t:'The Paper Province',  g:'Novel',       y:1957, m:242, a:'#8A5A2B', art:4, p:'A census clerk falls in love with a town that appears on none of the maps he is sent out to count.'},
+  {id:'ash',   t:'River of Ash',        g:'Novel',       y:1960, m:268, a:'#7C2B2B', art:1, p:'A barge carries a cargo no one will name downstream to a city that has forgotten how to grieve.'},
+  {id:'field', t:'The Long Field',      g:'Novel',       y:1963, m:231, a:'#4C6B4E', art:3, p:'Three sisters divide a farm, a debt, and the memory of a brother who never came back from the harvest.'},
+  {id:'noon',  t:'Noon Country',        g:'Novella',     y:1966, m:152, a:'#B2843A', art:5, p:'A surveyor walks a white border for a government that keeps moving it quietly behind him.'},
+  {id:'glass', t:'The Glass Observer',  g:'Novel',       y:1969, m:205, a:'#2E4A5A', art:0, p:'A lighthouse keeper starts to record the ships that pass. In time, the ships begin to record him.'},
+  {id:'birds', t:'Fallen Birds',        g:'Stories',     y:1972, m:188, a:'#8C3B52', art:2, p:'When the birds abandon a frontier town, the postmaster’s daughter is the only one who asks where they have gone.'},
+  {id:'storm', t:'A Light in the Storm', g:'Novel',      y:1976, m:276, a:'#394A7A', art:1, p:'A widow and a stranger wait out a three-day flood in a house that is slowly leaving its foundations.'},
+  {id:'tide',  t:'The Long Tide',       g:'Novel',       y:1981, m:220, a:'#566B6E', art:3, p:'A fisherman’s wife counts the tides on the harbour wall through the winter her husband’s boat fails to return.'},
+  {id:'war',   t:'A Quiet War',         g:'Novella',     y:1988, m:160, a:'#7A4B2A', art:4, p:'Two neighbours wage a thirty-year war across a garden wall, and neither will admit how it first began.'},
+  {id:'door',  t:'The Red Door',        g:'Last novel',  y:1996, m:252, a:'#5A3A6B', art:5, p:'An archivist follows a single misfiled letter through the corridors of a library on the night it is to be closed.'},
+];
+const N = BOOKS.length, COPIES = 3, START = 5;
+const IMPRINT='HARROW & VEINE', AUTHOR='MIRA SOLENNE';
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), shelf = $('shelf'), play = $('play'), cur = $('cur');
+
+/* ---------- colour helpers ---------- */
+const hx = h => { const n = parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255]; };
+const toHex = (r,g,b) => '#'+((1<<24)+(Math.round(r)<<16)+(Math.round(g)<<8)+Math.round(b)).toString(16).slice(1);
+const mix = (h,[tr,tg,tb],t) => { const [r,g,b]=hx(h); return toHex(r+(tr-r)*t,g+(tg-g)*t,b+(tb-b)*t); };
+const shade = (h,t) => mix(h,[26,22,17],t);
+const tint  = (h,t) => mix(h,[237,225,208],t);
+const CREAM = '#EDE7D8', INK = '#211d17';
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ---------- panel artwork (deterministic per book) ---------- */
+// panel region on the cover: x 46, y 92, w 382, h 378
+function artwork(k, a){
+  const dk = shade(a,.42), lt = tint(a,.72), lt2 = tint(a,.45);
+  const X=46, Y=92, W=382, Hh=378, cx=X+W/2, cy=Y+Hh/2;
+  let s='';
+  if (k===0){ // sun + horizon
+    s+=`<rect x="${X}" y="${Y+Hh*.62}" width="${W}" height="${Hh*.38}" fill="${dk}"/>`;
+    s+=`<circle cx="${cx}" cy="${Y+Hh*.46}" r="86" fill="${lt}"/>`;
+    for(let i=1;i<=4;i++) s+=`<circle cx="${cx}" cy="${Y+Hh*.46}" r="${86+i*34}" fill="none" stroke="${lt2}" stroke-width="2" opacity="${.5-i*.08}"/>`;
+    s+=`<rect x="${X}" y="${Y+Hh*.62-1}" width="${W}" height="2" fill="${lt}"/>`;
+  } else if (k===1){ // diagonal rain
+    for(let i=-6;i<22;i++){ const gx=X+i*22; s+=`<line x1="${gx}" y1="${Y}" x2="${gx+120}" y2="${Y+Hh}" stroke="${lt}" stroke-width="2" opacity="${.22+(i%3)*.14}"/>`; }
+    s+=`<circle cx="${cx+70}" cy="${cy-70}" r="54" fill="none" stroke="${lt}" stroke-width="3"/>`;
+  } else if (k===2){ // waves
+    for(let i=0;i<7;i++){ const y=Y+40+i*52, amp=16+i*2; let d=`M ${X} ${y}`; for(let j=0;j<=6;j++){ d+=` Q ${X+(j+.5)*W/6} ${y+(j%2?amp:-amp)} ${X+(j+1)*W/6} ${y}`; } s+=`<path d="${d}" fill="none" stroke="${i%2?lt:lt2}" stroke-width="2.5"/>`; }
+  } else if (k===3){ // peaks
+    s+=`<rect x="${X}" y="${Y}" width="${W}" height="${Hh}" fill="${shade(a,.18)}"/>`;
+    s+=`<polygon points="${X},${Y+Hh} ${cx-40},${Y+90} ${X+W*.46},${Y+Hh}" fill="${dk}"/>`;
+    s+=`<polygon points="${X+W*.28},${Y+Hh} ${cx+60},${Y+140} ${X+W},${Y+Hh}" fill="${lt2}"/>`;
+    s+=`<circle cx="${X+W*.74}" cy="${Y+96}" r="40" fill="${lt}"/>`;
+  } else if (k===4){ // halftone grid
+    for(let r=0;r<10;r++)for(let c=0;c<9;c++){ const px=X+24+c*42, py=Y+28+r*38; const rad=2+((r+c)%5); s+=`<circle cx="${px}" cy="${py}" r="${rad}" fill="${lt}" opacity="${.4+((r*c)%4)*.15}"/>`; }
+    s+=`<rect x="${cx-62}" y="${cy-62}" width="124" height="124" fill="none" stroke="${lt}" stroke-width="3"/>`;
+  } else { // moon + field
+    s+=`<rect x="${X}" y="${Y}" width="${W}" height="${Hh}" fill="${dk}"/>`;
+    s+=`<circle cx="${X+W*.66}" cy="${Y+Hh*.34}" r="72" fill="${lt}"/>`;
+    s+=`<circle cx="${X+W*.58}" cy="${Y+Hh*.30}" r="72" fill="${dk}"/>`;
+    for(let i=0;i<5;i++) s+=`<line x1="${X}" y1="${Y+Hh*.62+i*22}" x2="${X+W}" y2="${Y+Hh*.62+i*22-14}" stroke="${lt2}" stroke-width="2" opacity=".6"/>`;
+  }
+  return s;
+}
+
+/* ---------- word wrap for SVG titles ---------- */
+function wrap(str, max){ const w=str.split(' '); const out=[]; let cur=''; for(const x of w){ if((cur+' '+x).trim().length<=max) cur=(cur+' '+x).trim(); else { if(cur)out.push(cur); cur=x; } } if(cur)out.push(cur); return out; }
+
+/* ---------- cover + spine SVG ---------- */
+function coverSVG(f){
+  const a=f.a, dk=shade(a,.3), gid='g_'+f.id, cid='c_'+f.id;
+  const lines = wrap(f.t.toUpperCase(), 13);
+  const fs = lines.length>=3?34:lines.length===2?42:50, lh=fs*1.04, top=572;
+  const tspans = lines.map((l,i)=>`<tspan x="237" y="${top+i*lh}">${esc(l)}</tspan>`).join('');
+  const tb = top+(lines.length-1)*lh;
+  const rule = tb+34, meta = rule+34;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 900" preserveAspectRatio="none" font-family="Palatino, Georgia, serif">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
+    <clipPath id="${cid}"><rect x="46" y="92" width="382" height="378"/></clipPath></defs>
+    <rect width="474" height="900" fill="${CREAM}"/>
+    <rect x="22" y="22" width="430" height="856" fill="none" stroke="${INK}" stroke-width="1" opacity=".45"/>
+    <rect x="46" y="92" width="382" height="378" fill="url(#${gid})"/>
+    <g clip-path="url(#${cid})">${artwork(f.art,a)}</g>
+    <rect x="46" y="92" width="382" height="378" fill="none" stroke="${INK}" stroke-width="2.5"/>
+    <text x="237" y="520" text-anchor="middle" font-family="${esc('var')}" style="font-family:${'ui-sans-serif,system-ui,Arial,sans-serif'}" font-size="16" font-weight="600" letter-spacing="4" fill="${a}">${AUTHOR}</text>
+    <text text-anchor="middle" font-size="${fs}" font-weight="500" fill="${INK}" letter-spacing="1">${tspans}</text>
+    <line x1="178" y1="${rule}" x2="296" y2="${rule}" stroke="${a}" stroke-width="1.5"/>
+    <text x="237" y="${meta}" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="13" letter-spacing="3" fill="${INK}" opacity=".7">${esc(f.g.toUpperCase())} · ${f.y}</text>
+    <line x1="46" y1="824" x2="428" y2="824" stroke="${INK}" stroke-width="1" opacity=".35"/>
+    <text x="46" y="858" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${INK}" opacity=".6">HV · ${String(BOOKS.indexOf(f)+1).padStart(3,'0')}</text>
+    <text x="428" y="858" text-anchor="end" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="${a}">${esc(IMPRINT)}</text>
+  </svg>`;
+}
+function spineSVG(f){
+  const a=f.a, dk=shade(a,.3);
+  const len=f.t.length, fs=Math.max(22,Math.min(50,Math.floor(540/(len*0.62))));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 840" preserveAspectRatio="none" font-family="Palatino, Georgia, serif">
+    <rect width="142" height="840" fill="${CREAM}"/>
+    <rect x="0" y="0" width="142" height="150" fill="${a}"/>
+    <rect x="0" y="690" width="142" height="150" fill="${a}"/>
+    <line x1="0" y1="150" x2="142" y2="150" stroke="${INK}" stroke-width="1.5" opacity=".4"/>
+    <line x1="0" y1="690" x2="142" y2="690" stroke="${INK}" stroke-width="1.5" opacity=".4"/>
+    <text x="71" y="86" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="${CREAM}">H &amp; V</text>
+    <text x="71" y="116" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="12" letter-spacing="2" fill="${CREAM}" opacity=".85">${ROMAN[BOOKS.indexOf(f)]}</text>
+    <text transform="rotate(-90 71 420)" x="71" y="420" text-anchor="middle" font-size="${fs}" font-weight="500" letter-spacing="1" fill="${INK}">${esc(f.t)}</text>
+    <text transform="rotate(-90 71 765)" x="71" y="765" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="15" letter-spacing="3" fill="${CREAM}">${AUTHOR}</text>
+  </svg>`;
+}
+
+/* ---------- build tapes (3 copies so wrapping happens off-screen) ---------- */
+const tapes = [];
+for (let c = 0; c < COPIES; c++) BOOKS.forEach((f, i) => {
+  const el = document.createElement('div'); el.className = 'tape';
+  el.innerHTML = `<div class="face sp">${spineSVG(f)}</div><div class="face cv">${coverSVG(f)}</div>`;
+  const v = c * N + i;
+  el.addEventListener('pointerenter', () => { hover = v; });
+  el.addEventListener('pointerleave', () => { if (hover === v) hover = -1; });
+  el.addEventListener('click', e => { if (dragMoved) return; const r = rel(v, s); if (Math.abs(r) < .5) openDetail(); else go(Math.round(T + r)); });
+  stage.appendChild(el);
+  tapes.push({el, sp: el.children[0], cv: el.children[1], v, lift: 0});
+});
+
+/* ---------- geometry ---------- */
+let H, ws, d, gap, W, cy, U; const XS = []; const P = 1400;
+const scl = u => 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+const xsc = u => { const i = Math.min(XS.length - 1, Math.abs(u) / 2 | 0); return Math.sign(u) * XS[i]; };
+function measure() {
+  const probe = document.createElement('div'); probe.style.cssText = 'position:absolute;height:var(--H)'; document.body.appendChild(probe);
+  H = probe.getBoundingClientRect().height; probe.remove();
+  ws = H * 142 / 840; d = H * 474 / 900; gap = H * .035; W = innerWidth;
+  U = H * (W < 768 ? 1.05 : 1.3);
+  XS.length = 0; let acc = 0; for (let u = 0; u <= U * 3; u += 2) { XS.push(acc); acc += 2 / (1 + Math.pow(u / U, 1.6)); }
+  stage.style.setProperty('--ws', ws + 'px'); stage.style.setProperty('--d', d + 'px');
+  const r = shelf.getBoundingClientRect(); cy = r.top + r.height / 2;
+  buildTimeline();
+}
+
+const TOT = N * COPIES;
+const rel = (v, s) => { let r = ((v - s) % TOT + TOT) % TOT; if (r >= TOT / 2) r -= TOT; return r; };
+const B = r => Math.abs(r) >= 1 ? Math.sign(r) * .5 : (r + Math.sin(Math.PI * r) / Math.PI) / 2;
+const F = r => r * (ws + gap) + (d - ws + gap * 1.4) * B(r);
+const ss = x => x * x * (3 - 2 * x);
+
+/* ---------- timeline ---------- */
+const Y0 = 1950, Y1 = 2000, time = $('time'), tdot = $('tdot');
+function buildTimeline() {
+  time.querySelectorAll('.tk,.yr').forEach(e => e.remove());
+  for (let y = Y0; y <= Y1; y++) {
+    const p = (y - Y0) / (Y1 - Y0) * 100, major = y % 5 === 0;
+    const t = document.createElement('span'); t.className = 'tk' + (major ? '' : ' mn'); t.style.left = p + '%'; time.appendChild(t);
+    if (major) { const l = document.createElement('span'); l.className = 'yr'; l.textContent = y; l.style.left = p + '%';
+      if (y === Y1) l.style.transform = 'translateX(-100%)'; time.appendChild(l); }
+  }
+}
+$('thit').addEventListener('click', e => {
+  const b = time.getBoundingClientRect(), yr = Y0 + (e.clientX - b.left) / b.width * (Y1 - Y0);
+  let best = 0; BOOKS.forEach((f, i) => { if (Math.abs(f.y - yr) < Math.abs(BOOKS[best].y - yr)) best = i; });
+  jumpTo(best);
+});
+function jumpTo(i) { const base = Math.round(T); let r = ((i - base) % N + N) % N; if (r > N / 2) r -= N; go(base + r); }
+
+/* ---------- state ---------- */
+let s = START + N, T = s, hover = -1, active = -1, dotYear = BOOKS[START].y;
+let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cyy = my, tiltX = 0, tiltY = 0, onCover = false, isOpen = false;
+const go = t => { T = t; };
+measure(); addEventListener('resize', measure);
+
+/* ---------- caption swaps ---------- */
+function swap(el, html, dir) {
+  const olds = [...el.children], nu = document.createElement('span'); nu.innerHTML = html; el.appendChild(nu);
+  if (!olds.length || reduce) { olds.forEach(o => o.remove()); return; }
+  const k = {duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'};
+  nu.animate([{transform: `translateY(${dir * 105}%)`}, {transform: 'translateY(0)'}], k);
+  olds.forEach(old => {
+    if (old.dataset.out) return; old.dataset.out = 1;
+    const from = getComputedStyle(old).transform; old.getAnimations().forEach(a => a.cancel());
+    old.animate([{transform: from === 'none' ? 'translateY(0)' : from}, {transform: `translateY(${-dir * 105}%)`}], k).onfinish = () => old.remove();
+  });
+}
+function setActive(i, dir) {
+  if (i === active) return; active = i; const f = BOOKS[i];
+  swap($('capT'), f.t, dir); swap($('capS'), `${f.g.toUpperCase()} · VOL. ${ROMAN[i]}`, dir); swap($('capY'), `${f.y} — FIRST EDITION`, dir);
+}
+$('prev').onclick = () => go(Math.round(T) - 1);
+$('next').onclick = () => go(Math.round(T) + 1);
+play.onclick = () => openDetail();
+
+/* ---------- drag + wheel ---------- */
+let dragging = false, dragMoved = false, dx0 = 0, T0 = 0, wheelTimer;
+shelf.addEventListener('pointerdown', e => { dragging = true; dragMoved = false; dx0 = e.clientX; T0 = T; });
+addEventListener('pointerup', () => { if (dragging) { dragging = false; T = Math.round(T); setTimeout(() => dragMoved = false); } });
+addEventListener('wheel', e => { if (isOpen) return; T += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / (ws + gap) * .5;
+  clearTimeout(wheelTimer); wheelTimer = setTimeout(() => T = Math.round(T), 160); }, {passive: true});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isOpen) closeDetail();
+  if (isOpen) return;
+  if (e.key === 'ArrowRight') go(Math.round(T) + 1);
+  if (e.key === 'ArrowLeft') go(Math.round(T) - 1);
+  if (e.key === 'Enter' && document.activeElement === document.body) openDetail();
+});
+
+/* ---------- pointer + cursor ---------- */
+addEventListener('pointermove', e => {
+  mx = e.clientX; my = e.clientY;
+  if (dragging) { const dx = e.clientX - dx0; if (Math.abs(dx) > 5) dragMoved = true; if (dragMoved) T = T0 - dx / (ws + gap); }
+  const t = e.target;
+  cur.classList.toggle('btn', !!t.closest('button,a,.hit') && !t.closest('.tape'));
+});
+
+/* ---------- loop ---------- */
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * (dragging ? 18 : 5.2));
+  s += (T - s) * k; if (Math.abs(T - s) < 1e-4) s = T;
+  if (s > TOT * 4 || s < -TOT * 4) { const sh = Math.round(s / TOT) * TOT; s -= sh; T -= sh; }
+
+  const ai = ((Math.round(s) % N) + N) % N;
+  if (ai !== active) setActive(ai, Math.sign(T - s) || 1);
+
+  const i0 = Math.floor(s), fr = s - i0, a = BOOKS[((i0 % N) + N) % N], b = BOOKS[(((i0 + 1) % N) + N) % N];
+  const ty = b.y > a.y ? a.y + (b.y - a.y) * fr : (fr < .5 ? a.y : b.y);
+  dotYear = Math.abs(ty - dotYear) > 6 ? ty : dotYear + (ty - dotYear) * (1 - Math.exp(-dt * 14));
+  tdot.style.left = ((dotYear - Y0) / (Y1 - Y0) * 100) + '%';
+
+  const ka = 1 - Math.exp(-dt * 7);
+  cx += (mx - cx) * (1 - Math.exp(-dt * 16)); cyy += (my - cyy) * (1 - Math.exp(-dt * 16));
+  const coverHalf = d * .55;
+  onCover = !isOpen && Math.abs(mx - W / 2) < coverHalf && Math.abs(my - cy) < H * .55 && Math.abs(T - s) < .3;
+  tiltY += ((onCover ? (mx - W / 2) / coverHalf * 8 : (mx - W / 2) / W * 4) - tiltY) * ka;
+  tiltX += ((onCover ? -(my - cy) / (H / 2) * 5 : 0) - tiltX) * ka;
+
+  for (const tp of tapes) {
+    const r = rel(tp.v, s), ar = Math.abs(r);
+    const o = ss(Math.max(0, 1 - ar));
+    const u = F(r);
+    if (Math.abs(u) > U * 1.95) { tp.el.style.visibility = 'hidden'; continue; }
+    tp.el.style.visibility = '';
+    const lift = tp.v === hover && ar > .5 && !isOpen ? 1 : 0;
+    tp.lift += (lift - tp.lift) * (reduce ? 1 : 1 - Math.exp(-dt * 12));
+    const sc = scl(u), kk = 1 / sc;
+    const z = P * (1 - kk) + o * H * .1;
+    const x = xsc(u) * kk, y = (H * .5 * (1 - sc) * .42 + o * H * .012 - tp.lift * H * .05) * kk;
+    const rotY = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o, rotX = tiltX * o;
+    tp.el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    tp.el.style.zIndex = Math.round(3000 + z);
+    tp.sp.style.setProperty('--shade', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
+    tp.cv.style.setProperty('--shade', ((1 - o) * .82).toFixed(3));
+  }
+
+  const settle = ss(Math.max(0, 1 - Math.abs(T - s) * 3));
+  play.style.left = (W / 2 - d * .5 - 6) + 'px'; play.style.top = (cy + H * .36) + 'px';
+  play.style.transform = `scale(${isOpen ? 0 : settle})`;
+
+  cur.style.transform = `translate3d(${cx}px,${cyy}px,0)`;
+  cur.classList.toggle('open', onCover);
+  cur.classList.toggle('spine', !onCover && hover >= 0);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- detail: paper grows from the cover, artwork bleeds in like ink ---------- */
+const detail = $('detail'), blobs = $('blobs'), pimg = $('pimg');
+const BLOBS = [[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+let inkStart = -1;
+function coverBox() {
+  const tp = tapes.reduce((a, b) => Math.abs(rel(b.v, s)) < Math.abs(rel(a.v, s)) ? b : a);
+  return tp.cv.getBoundingClientRect();
+}
+const clipFrom = r => `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+function openDetail() {
+  if (isOpen) return; isOpen = true; T = Math.round(T);
+  const f = BOOKS[active];
+  $('dT').textContent = f.t; $('dS').textContent = `${IMPRINT} · VOLUME ${ROMAN[active]}`;
+  $('dM').textContent = `${f.y} · ${f.g} · ${f.m} pp`; $('dP').textContent = f.p;
+  pimg.setAttribute('href', 'data:image/svg+xml;utf8,' + encodeURIComponent(coverSVG(f)));
+  blobs.innerHTML = BLOBS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0" fill="#fff"/>`).join('');
+  const cr = coverBox();
+  detail.classList.add('show');
+  detail.animate([{clipPath: clipFrom(cr)}, {clipPath: 'inset(0px 0px 0px 0px round 0px)'}],
+    {duration: reduce ? 1 : 1050, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  detail.querySelectorAll('.ln>span').forEach((el, i) => el.animate([{transform: 'translateY(110%)'}, {transform: 'translateY(0)'}],
+    {duration: reduce ? 1 : 900, delay: reduce ? 0 : 620 + i * 75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both'}));
+  inkStart = performance.now() + (reduce ? -5000 : 520);
+  requestAnimationFrame(ink);
+}
+function ink(now) {
+  const t = now - inkStart;
+  [...blobs.children].forEach((c, i) => {
+    const p = Math.min(1, Math.max(0, (t - BLOBS[i][2]) / 1250));
+    c.setAttribute('r', (720 * (1 - Math.pow(1 - p, 3))).toFixed(1));
+  });
+  if (isOpen && t < 2400) requestAnimationFrame(ink);
+}
+function closeDetail() {
+  if (!isOpen) return;
+  const a = detail.animate([{clipPath: 'inset(0px 0px 0px 0px round 0px)'}, {clipPath: clipFrom(coverBox())}],
+    {duration: reduce ? 1 : 850, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'both'});
+  a.onfinish = () => { detail.classList.remove('show'); detail.getAnimations().forEach(x => x.cancel());
+    detail.querySelectorAll('.ln>span').forEach(el => el.getAnimations().forEach(x => x.cancel())); };
+  isOpen = false;
+}
+$('close').onclick = closeDetail;
+detail.addEventListener('pointermove', () => cur.classList.remove('open', 'spine'));
+})();
+</script>
+</body>
+</html>
