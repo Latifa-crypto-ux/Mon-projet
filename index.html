@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VELUM, études en couleur</title>
-<meta name="claude:search" content="VELUM is an interactive WebGL photography portfolio where colour prints hang on a 3D ring you can turn, tilt, and open. Drag or use arrow keys to spin the carousel, open a print to read its notes and swap between related photos, and toggle a light/dark pine-green theme. Resembles an immersive gallery or rotating photo carousel; you can also load your own images.">
+<meta name="claude:search" content="VELUM is an interactive WebGL photography portfolio and print shop where colour photographs (landscapes, architecture, people, nature) hang on a 3D ring you can turn, tilt, and open. Drag or use arrow keys to spin the carousel; open a print to read its series notes, see the edition and price, view the full photo, or request a print; toggle a light/dark pine-green theme; and load your own images. Resembles an immersive gallery or rotating photo carousel.">
 <meta name="description" content="VELUM is a photographer's collection of colour studies, hung as prints on a ring you can turn, tilt and open.">
 <meta name="theme-color" content="#eef1ec">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3b31'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23eef1ec' stroke-width='3'/%3E%3C/svg%3E">
@@ -59,11 +59,16 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 .block { position: absolute; left: 56%; margin: 0; }
 .heading { top: 27%; }
 .facts { top: 43%; display: grid; grid-template-columns: 148px auto; column-gap: 24px; row-gap: 2px; }
-.note { top: 64%; max-width: 340px; text-transform: none; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.note { top: 63%; max-width: 340px; text-transform: none; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.buy { top: 81%; }
+.buy .mask { line-height: 19px; }
+.price { font-size: 1.1em; }
+.shoplink { text-decoration: none; }
+.shoplink:hover { text-decoration: underline; }
 .back { bottom: 28px; height: 24px; white-space: nowrap; }
-.line > span { transform: translateY(105%); transition: transform .28s var(--leave); }
-#project.shown .line > span { transform: none; transition: transform 1s var(--out); transition-delay: calc(var(--i) * .055s); }
-#project.shown .back { pointer-events: auto; }
+.line > span, .line > a { display: block; transform: translateY(105%); transition: transform .28s var(--leave); }
+#project.shown .line > span, #project.shown .line > a { transform: none; transition: transform 1s var(--out); transition-delay: calc(var(--i) * .055s); }
+#project.shown .back, #project.shown .shoplink { pointer-events: auto; }
 
 #thumbs { --w: 72px; --h: 54px; --gap: 12px; position: fixed; left: 0; top: 0; z-index: 2; display: flex; gap: var(--gap); pointer-events: none; will-change: transform; }
 #thumbs button {
@@ -158,9 +163,15 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
       <span class="mask line"><span class="muted">Série</span></span><span class="mask line"><span class="ink" data-project="series"></span></span>
       <span class="mask line"><span class="muted">Ton</span></span><span class="mask line"><span class="ink" data-project="mood"></span></span>
       <span class="mask line"><span class="muted">Prise</span></span><span class="mask line"><span class="ink" data-project="year"></span></span>
-      <span class="mask line"><span class="muted">Tirage</span></span><span class="mask line"><span class="ink" data-project="work"></span></span>
+      <span class="mask line"><span class="muted">Format</span></span><span class="mask line"><span class="ink" data-project="work"></span></span>
     </div>
     <p class="block note"><span class="mask line"><span class="ink" data-project="a"></span></span><span class="mask line"><span class="ink" data-project="b"></span></span><span class="mask line"><span class="ink" data-project="c"></span></span></p>
+    <div class="block buy">
+      <span class="mask line"><span class="muted" data-project="edition"></span></span>
+      <span class="mask line"><span class="ink price" data-project="price"></span></span>
+      <span class="mask line"><a class="ink shoplink" data-project="project" target="_blank" rel="noopener">Voir la photo ↗</a></span>
+      <span class="mask line"><a class="ink shoplink" data-project="buy">Acquérir — atelier@velum.example</a></span>
+    </div>
   </div>
   <button class="block back" id="back"><span class="mask line"><span class="ink">Revenir aux tirages</span></span></button>
 </section>
@@ -174,7 +185,7 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 </div>
 <div class="ui caption">
   <span class="count ink" id="count">03 / 14</span>
-  <span class="mask title" id="title"><span class="ink">Contre-jour</span></span>
+  <span class="mask title" id="title"><span class="ink">Marguerites</span></span>
 </div>
 <input class="sr" id="picker" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
 <p class="nogl" id="nogl" hidden>Ces tirages ont besoin de WebGL2. Ouvrez la page dans un navigateur récent.</p>
@@ -193,29 +204,29 @@ const THUMB = id => `https://picsum.photos/id/${id}/320/420`;
 /* w, h and gap are px in a 1440x900 frame. fx and fy say which part of the photo to
    keep when the print crops it. */
 const PRINTS = [
-  { title: 'Première neige', story: 3, id: 29, w: 197, h: 378, gap: 96, fx: .5, fy: .35, tone: '#2a2620' },
-  { title: 'Longue pose', story: 0, id: 227, w: 293, h: 438, gap: 62, fx: .5, fy: .5, tone: '#35302a' },
-  { title: 'Contre-jour', story: 1, id: 65, w: 222, h: 333, gap: 16, fx: .5, fy: .4, tone: '#3a342c' },
-  { title: 'Les pas', story: 0, id: 69, w: 216, h: 374, gap: 30, fx: .5, fy: .5, tone: '#4a443c', border: true },
-  { title: 'Silence', story: 3, id: 168, w: 233, h: 370, gap: 74, fx: .5, fy: .5, tone: '#2d2824' },
-  { title: 'Marée basse', story: 3, id: 199, w: 217, h: 404, gap: 48, fx: .5, fy: .5, tone: '#3c352e' },
-  { title: 'Pierre et sel', story: 5, id: 136, w: 384, h: 400, gap: 48, fx: .5, fy: .5, tone: '#332e28' },
-  { title: 'Dernier train', story: 1, id: 70, w: 336, h: 360, gap: 48, fx: .5, fy: .45, tone: '#37302a' },
-  { title: 'Brume', story: 0, id: 100, w: 376, h: 432, gap: 48, fx: .5, fy: .4, tone: '#4a443b' },
-  { title: 'Floraison', story: 3, id: 82, w: 344, h: 384, gap: 48, fx: .5, fy: .45, tone: '#322d28' },
-  { title: 'Nuit blanche', story: 2, id: 195, w: 392, h: 416, gap: 48, fx: .5, fy: .5, tone: '#443d35', border: true },
-  { title: 'Ciel partagé', story: 4, id: 110, w: 328, h: 372, gap: 48, fx: .5, fy: .45, tone: '#352f29' },
-  { title: 'Rive gauche', story: 4, id: 164, w: 368, h: 420, gap: 48, fx: .5, fy: .4, tone: '#302b25' },
-  { title: 'Portes closes', story: 1, id: 76, w: 373, h: 392, gap: 48, fx: .5, fy: .5, tone: '#3b332c' }
+  { title: 'Première neige', story: 0, id: 29, price: 160, w: 197, h: 378, gap: 96, fx: .5, fy: .35, tone: '#2a2620' },
+  { title: 'Pierre de Loire', story: 1, id: 142, price: 220, w: 293, h: 438, gap: 62, fx: .5, fy: .4, tone: '#35302a' },
+  { title: 'Marguerites', story: 2, id: 64, price: 180, w: 222, h: 333, gap: 16, fx: .5, fy: .3, tone: '#3a342c' },
+  { title: 'Les quais', story: 5, id: 164, price: 190, w: 216, h: 374, gap: 30, fx: .5, fy: .4, tone: '#4a443c', border: true },
+  { title: 'Déclencheur', story: 2, id: 823, price: 170, w: 233, h: 370, gap: 74, fx: .5, fy: .3, tone: '#2d2824' },
+  { title: 'Bord de mer', story: 0, id: 37, price: 150, w: 217, h: 404, gap: 48, fx: .5, fy: .5, tone: '#3c352e' },
+  { title: 'Le guetteur', story: 3, id: 219, price: 240, w: 384, h: 400, gap: 48, fx: .5, fy: .5, tone: '#332e28' },
+  { title: 'Étincelle', story: 4, id: 669, price: 160, w: 336, h: 360, gap: 48, fx: .5, fy: .4, tone: '#37302a' },
+  { title: 'Champ d\u2019or', story: 4, id: 110, price: 200, w: 376, h: 432, gap: 48, fx: .5, fy: .5, tone: '#4a443b' },
+  { title: 'Lignes de fuite', story: 1, id: 737, price: 210, w: 344, h: 384, gap: 48, fx: .5, fy: .4, tone: '#322d28' },
+  { title: 'Souffle', story: 3, id: 239, price: 140, w: 392, h: 416, gap: 48, fx: .5, fy: .5, tone: '#443d35', border: true },
+  { title: 'Seul au bord', story: 0, id: 447, price: 180, w: 328, h: 372, gap: 48, fx: .5, fy: .5, tone: '#352f29' },
+  { title: 'Le tigre', story: 3, id: 593, price: 260, w: 368, h: 420, gap: 48, fx: .5, fy: .5, tone: '#302b25' },
+  { title: 'Crépuscule', story: 0, id: 866, price: 230, w: 373, h: 392, gap: 48, fx: .5, fy: .45, tone: '#3b332c' }
 ];
 
 const STORIES = [
-  { series: 'Pleine lumière', mood: 'Nocturne', note: ['Tirage pigmentaire sur papier chiffon,', 'calé sur les tons froids du soir,', 'séché à plat une nuit entière.'] },
-  { series: 'Longues poses', mood: 'Brume', note: ['Pose de plusieurs minutes au trépied,', "le temps que la lumière s'inscrive", 'et que le monde devienne immobile.'] },
-  { series: 'Heures creuses', mood: 'Contre-jour', note: ['Prise à l\u2019heure où la ville respire,', 'entre le dernier et le premier train,', 'quand les ombres portent plus loin.'] },
-  { series: 'Draps et plis', mood: 'Intérieurs', note: ['Étude de matière et de lumière douce,', 'le tissu lu comme un paysage,', 'grain fin et noirs profonds.'] },
-  { series: 'Bord de fleuve', mood: 'Cinéma', note: ['Sur pellicule poussée de deux diaphragmes,', 'le long du fleuve après l\u2019orage,', 'tirée doucement sur papier chiffon.'] },
-  { series: 'Routes vides', mood: 'Rue mouillée', note: ['La ville une fois chacun rentré,', 'rien que ce que l\u2019on a laissé dehors', 'sous la lampe qui veille encore.'] }
+  { series: 'Paysages', mood: 'Grand air', note: ['Photographié au lever ou au couchant,', 'quand la lumière rase le relief', 'et redessine chaque crête.'] },
+  { series: 'Architecture', mood: 'Lignes & pierre', note: ['Façades, perspectives et matières,', 'lues comme des portraits de bâtiments,', 'entre géométrie et patine.'] },
+  { series: 'Portraits', mood: 'Regards', note: ['Un instant pris à la lumière du jour,', 'le sujet laissé libre de son geste,', 'au plus près de la peau.'] },
+  { series: 'Nature', mood: 'Le vivant', note: ['Au plus près du vivant,', 'le temps d\u2019une respiration partagée', 'avant que tout ne reparte.'] },
+  { series: 'Lumière', mood: 'Heure dorée', note: ['Faite pour la seule lumière,', 'celle qui ne dure que quelques minutes', 'et change tout ce qu\u2019elle touche.'] },
+  { series: 'Voyage', mood: 'Ailleurs', note: ['Rapportée d\u2019un lieu de passage,', 'entre deux trains et deux rues,', 'comme une carte postale tenue en main.'] }
 ];
 const START = 2;
 
@@ -801,7 +812,11 @@ function fillProject(i) {
   f.series.textContent = own ? 'Vos photos' : story.series;
   f.mood.textContent = own ? 'Importées' : story.mood;
   f.year.textContent = own ? String(new Date().getFullYear()) : String(2026 - i % 3);
-  f.work.textContent = own ? 'Sur cet appareil' : 'Tirage pigmentaire';
+  f.work.textContent = own ? 'Sur cet appareil' : '50 × 70 cm';
+  f.edition.textContent = own ? 'Votre photographie' : 'Tirage pigmentaire · édition de 12';
+  f.price.textContent = own ? 'Sur cet appareil' : `${item.price} €`;
+  f.project.href = own ? (item.thumb || '#') : `https://picsum.photos/id/${item.id}/1600/2000`;
+  f.buy.href = own ? '#' : `mailto:atelier@velum.example?subject=${encodeURIComponent('Tirage — ' + item.title + ' · ' + item.price + ' \u20ac')}`;
   const note = own ? ['Votre photographie, suspendue au cercle.', "Elle n'a été envoyée nulle part", 'et disparaît à la fermeture de la page.'] : story.note;
   [f.a.textContent, f.b.textContent, f.c.textContent] = note;
 }
