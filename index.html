@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VELUM, études monochromes</title>
-<meta name="description" content="VELUM is a photographer's collection of monochrome studies, hung as prints on a ring you can turn, tilt and open.">
-<meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23211c17'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23f4f1ea' stroke-width='3'/%3E%3C/svg%3E">
+<title>VELUM, études en couleur</title>
+<meta name="description" content="VELUM is a photographer's collection of colour studies, hung as prints on a ring you can turn, tilt and open.">
+<meta name="theme-color" content="#eef1ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3b31'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23eef1ec' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,11 +14,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Arvo:wght@700&family=Roboto:wght@100..900&display=block" rel="stylesheet">
 <style>
 :root {
-  --bg: #f4f1ea; --ink: #211c17; --muted: #938a7c;
+  --bg: #eef1ec; --ink: #1d3b31; --muted: #7c9086;
   --out: cubic-bezier(.22, 1, .36, 1);
   --leave: cubic-bezier(.4, 0, 1, 1);
 }
-:root[data-theme="dark"] { --bg: #211c17; --ink: #f4f1ea; --muted: #8f857a; }
+:root[data-theme="dark"] { --bg: #16302a; --ink: #eef1ec; --muted: #8aa89c; }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -184,10 +184,10 @@ button { margin: 0; padding: 0; border: 0; background: none; color: inherit; fon
 
 /* ---------- Content ---------- */
 
-/* Photographs come from Lorem Picsum, in grayscale, so the collection reads as one
-   body of silver-gelatin work. Swap `id` for your own CORS-enabled image URLs. */
-const SRC = id => `https://picsum.photos/id/${id}/1200/1600?grayscale`;
-const THUMB = id => `https://picsum.photos/id/${id}/320/420?grayscale`;
+/* Photographs come from Lorem Picsum, in colour, as one body of work.
+   Swap `id` for your own CORS-enabled image URLs. */
+const SRC = id => `https://picsum.photos/id/${id}/1200/1600`;
+const THUMB = id => `https://picsum.photos/id/${id}/320/420`;
 
 /* w, h and gap are px in a 1440x900 frame. fx and fy say which part of the photo to
    keep when the print crops it. */
@@ -209,7 +209,7 @@ const PRINTS = [
 ];
 
 const STORIES = [
-  { series: "Sels d'argent", mood: 'Nocturne', note: ['Tirage argentique sur papier baryté,', 'révélé à la main en chambre noire,', 'séché à plat une nuit entière.'] },
+  { series: 'Pleine lumière', mood: 'Nocturne', note: ['Tirage pigmentaire sur papier chiffon,', 'calé sur les tons froids du soir,', 'séché à plat une nuit entière.'] },
   { series: 'Longues poses', mood: 'Brume', note: ['Pose de plusieurs minutes au trépied,', "le temps que la lumière s'inscrive", 'et que le monde devienne immobile.'] },
   { series: 'Heures creuses', mood: 'Contre-jour', note: ['Prise à l\u2019heure où la ville respire,', 'entre le dernier et le premier train,', 'quand les ombres portent plus loin.'] },
   { series: 'Draps et plis', mood: 'Intérieurs', note: ['Étude de matière et de lumière douce,', 'le tissu lu comme un paysage,', 'grain fin et noirs profonds.'] },
@@ -235,8 +235,8 @@ const T = {
 const FOV = 30 * Math.PI / 180;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const THEMES = {
-  light: { bg: '#f4f1ea', ink: '#211c17', muted: '#938a7c', dots: '#d8cfbf' },
-  dark: { bg: '#211c17', ink: '#f4f1ea', muted: '#8f857a', dots: '#4a433a' }
+  light: { bg: '#eef1ec', ink: '#1d3b31', muted: '#7c9086', dots: '#cdd6ca' },
+  dark: { bg: '#16302a', ink: '#eef1ec', muted: '#8aa89c', dots: '#3a5349' }
 };
 
 /* ---------- Maths ---------- */
@@ -800,7 +800,7 @@ function fillProject(i) {
   f.series.textContent = own ? 'Vos photos' : story.series;
   f.mood.textContent = own ? 'Importées' : story.mood;
   f.year.textContent = own ? String(new Date().getFullYear()) : String(2026 - i % 3);
-  f.work.textContent = own ? 'Sur cet appareil' : 'Tirage argentique';
+  f.work.textContent = own ? 'Sur cet appareil' : 'Tirage pigmentaire';
   const note = own ? ['Votre photographie, suspendue au cercle.', "Elle n'a été envoyée nulle part", 'et disparaît à la fermeture de la page.'] : story.note;
   [f.a.textContent, f.b.textContent, f.c.textContent] = note;
 }
@@ -1108,7 +1108,7 @@ function buildRail(centre) {
 /* ---------- Drawing ---------- */
 
 const paletteRgb = Object.fromEntries(Object.entries(THEMES).map(([k, v]) => [k, { bg: hex(v.bg), ink: hex(v.ink), dots: hex(v.dots) }]));
-const PAPER = hex('#e8e3d8');
+const PAPER = hex('#f3f4ee');
 
 function coverCrop(photo, aspect) {
   const own = photo.iw / photo.ih;
