@@ -1,6 +1,6 @@
 import './base.css';
 import './tailleur.css';
-import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, reduce } from './smooth.js';
+import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, reduce } from './smooth.js';
 
 /* ===== REAL SPLINE SCENE =====
    Remplace par TA scène exportée depuis Spline :
@@ -10,35 +10,33 @@ import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee
 const SPLINE_SCENE_URL = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode';
 const VIEWER_SRC = 'https://unpkg.com/@splinetool/viewer@2.0.75/build/spline-viewer.js';
 
-/* ---- parallax hints must be set BEFORE the smoother is created ---- */
-gsap.utils.toArray('.story .figure').forEach((f) => f.setAttribute('data-speed', '0.88'));
-
 const smoother = initSmoother();
+initCursor();
 
-/* ---- hero headline via SplitText ---- */
-riseHeading(document.getElementById('heroTitle'), { delay: 0.15 });
+/* hero text hidden until the preloader lifts */
+gsap.set('#heroTitle', { autoAlpha: reduce ? 1 : 0 });
 
-/* ---- reveals (hero immediate, rest on scroll) ---- */
-if (!reduce) {
-  gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.35 });
-}
+/* ---- reveals (hero handled separately) ---- */
 revealOnScroll('.reveal', { skip: '.hero' });
-
-/* ---- marquee ---- */
 marquee('.marquee .track', 26);
 
 if (!reduce) {
-  /* continuous float on garments (rotation only -> no conflict with data-speed parallax) */
+  /* continuous float on garments */
   document.querySelectorAll('[data-float]').forEach((el, i) => {
     gsap.to(el, { rotation: i % 2 ? 2 : -2, duration: 6 + i, repeat: -1, yoyo: true, ease: 'sine.inOut', transformOrigin: '50% 30%' });
   });
 
-  /* spotlight fade per panel */
+  /* ---- PINNED full-screen garment panels: each piece holds the screen then transforms ---- */
   gsap.utils.toArray('.story .panel').forEach((panel) => {
-    gsap.fromTo(panel.querySelector('.spotlight'), { opacity: 0 }, {
-      opacity: 1,
-      scrollTrigger: { trigger: panel, start: 'top 70%', end: 'center center', scrub: true },
+    const pin = panel.querySelector('.pin');
+    const g = panel.querySelector('.garment');
+    const spot = panel.querySelector('.spotlight');
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: pin, start: 'top top', end: '+=120%', pin: true, scrub: true, anticipatePin: 1 },
     });
+    tl.fromTo(g, { scale: 0.78, yPercent: 12, opacity: 0.25 }, { scale: 1.06, yPercent: -8, opacity: 1, ease: 'none' }, 0)
+      .fromTo(spot, { opacity: 0 }, { opacity: 1, ease: 'none' }, 0)
+      .to(g, { rotationY: 6, ease: 'none' }, 0);
   });
 
   /* hero fades/parallax out */
@@ -47,26 +45,23 @@ if (!reduce) {
   gsap.to('.hero .content', { yPercent: 28, opacity: 0.15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-  /* collection cards + fabric swatches stagger */
+  /* collection cards + fabric swatches */
   gsap.from('.coll-grid .card', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1,
     scrollTrigger: { trigger: '.coll-grid', start: 'top 82%' } });
   gsap.from('.swatch-grid .swatch', { scale: 0.92, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08,
     scrollTrigger: { trigger: '.swatch-grid', start: 'top 85%' } });
 }
 
-/* ---- real Spline hero with graceful SVG fallback ---- */
+/* ---- real Spline hero (starts loading immediately, behind the preloader) ---- */
 (function spline() {
-  const reduceMotion = reduce;
   const smallOrTouch = window.matchMedia('(max-width: 820px)').matches ||
     (navigator.maxTouchPoints > 0 && window.matchMedia('(pointer: coarse)').matches);
   const hero = document.querySelector('.hero');
   const wrap = document.getElementById('splineWrap');
-  if (!SPLINE_SCENE_URL || reduceMotion || smallOrTouch || !wrap) return;
+  if (!SPLINE_SCENE_URL || reduce || smallOrTouch || !wrap) return;
 
-  const sc = document.createElement('script');
-  sc.type = 'module'; sc.src = VIEWER_SRC;
+  const sc = document.createElement('script'); sc.type = 'module'; sc.src = VIEWER_SRC;
   document.head.appendChild(sc);
-
   const v = document.createElement('spline-viewer');
   v.setAttribute('url', SPLINE_SCENE_URL);
   v.setAttribute('loading-anim-type', 'spinner-small-light');
@@ -80,14 +75,21 @@ if (!reduce) {
   setTimeout(() => { if (!done) fail(); }, 15000);
 })();
 
-/* ---- booking form (no backend) ---- */
+/* ---- booking form ---- */
 const form = document.getElementById('bookForm');
-if (form) {
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const ok = document.getElementById('formOk');
-    const name = document.getElementById('name').value.trim();
-    ok.textContent = name ? `Thank you, ${name} — we will confirm by email.` : 'Please add your name so we can confirm.';
-    if (name) form.reset();
-  });
+if (form) form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ok = document.getElementById('formOk');
+  const name = document.getElementById('name').value.trim();
+  ok.textContent = name ? `Thank you, ${name} — we will confirm by email.` : 'Please add your name so we can confirm.';
+  if (name) form.reset();
+});
+
+/* ---- preloader → then play the hero ---- */
+function startHero() {
+  gsap.set('#heroTitle', { autoAlpha: 1 });
+  riseHeading(document.getElementById('heroTitle'), { delay: 0 });
+  if (!reduce) gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08 });
+  ScrollTrigger.refresh();
 }
+runPreloader({ bg: '#070503', fg: '#f3ede3', accent: '#c9a86a', brand: 'ZEE_DEV', brandFont: "'Cormorant Garamond', serif" }, startHero);

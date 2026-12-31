@@ -76,4 +76,44 @@ export function marquee(selector, duration = 26) {
   gsap.to(selector, { xPercent: -50, repeat: -1, duration, ease: 'none' });
 }
 
+/** Intro preloader: count 0→100, then lift a curtain. Calls onDone when finished. */
+export function runPreloader({ bg = '#070503', fg = '#f3ede3', accent = '#c9a86a', brand = '', brandFont = 'serif' } = {}, onDone = () => {}) {
+  if (reduce) { onDone(); return; }
+  const el = document.createElement('div');
+  el.className = 'preloader';
+  el.style.background = bg;
+  el.style.color = fg;
+  el.innerHTML = `<div class="pl-inner" style="font-family:${brandFont}">
+    <div class="pl-brand">${brand}</div>
+    <div class="pl-bar"><span style="background:${accent}"></span></div>
+    <div class="pl-num">0</div></div>`;
+  document.body.appendChild(el);
+  const num = el.querySelector('.pl-num');
+  const bar = el.querySelector('.pl-bar span');
+  const o = { v: 0 };
+  gsap.timeline({ onComplete: () => { el.remove(); onDone(); } })
+    .to(o, { v: 100, duration: 1.5, ease: 'power1.inOut',
+      onUpdate: () => { num.textContent = Math.round(o.v); bar.style.transform = `scaleX(${o.v / 100})`; } })
+    .to(el.querySelector('.pl-inner'), { opacity: 0, y: -20, duration: 0.45, ease: 'power2.in' }, '+=0.15')
+    .to(el, { yPercent: -100, duration: 0.8, ease: 'power4.inOut' }, '-=0.1');
+}
+
+/** Custom cursor (dot + ring) on fine-pointer devices; white + difference blend works on any bg. */
+export function initCursor() {
+  if (reduce || !window.matchMedia('(pointer: fine)').matches) return;
+  const ring = document.createElement('div'); ring.className = 'cursor-ring';
+  const dot = document.createElement('div'); dot.className = 'cursor-dot';
+  document.body.append(ring, dot);
+  document.body.classList.add('has-cursor');
+  gsap.set([ring, dot], { xPercent: -50, yPercent: -50 });
+  const xr = gsap.quickTo(ring, 'x', { duration: 0.4, ease: 'power3' });
+  const yr = gsap.quickTo(ring, 'y', { duration: 0.4, ease: 'power3' });
+  const xd = gsap.quickTo(dot, 'x', { duration: 0.12, ease: 'power3' });
+  const yd = gsap.quickTo(dot, 'y', { duration: 0.12, ease: 'power3' });
+  window.addEventListener('pointermove', (e) => { xr(e.clientX); yr(e.clientY); xd(e.clientX); yd(e.clientY); });
+  const sel = 'a,button,.card,.prod,input,select,[data-cursor]';
+  document.addEventListener('pointerover', (e) => { if (e.target.closest(sel)) ring.classList.add('hover'); });
+  document.addEventListener('pointerout', (e) => { if (e.target.closest(sel)) ring.classList.remove('hover'); });
+}
+
 export { gsap, ScrollTrigger, ScrollSmoother, SplitText };

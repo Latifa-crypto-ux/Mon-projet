@@ -1,8 +1,8 @@
 import './base.css';
 import './gateaux.css';
-import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, reduce } from './smooth.js';
+import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, reduce } from './smooth.js';
 
-/* ---- images: imported so Vite hashes & bundles them (portable paths) ---- */
+/* ---- images: imported so Vite hashes & bundles them ---- */
 import applecake from './assets/gateaux/applecake.webp';
 import carrot from './assets/gateaux/carrot.webp';
 import cheesecake from './assets/gateaux/cheesecake.webp';
@@ -12,52 +12,44 @@ import souffle from './assets/gateaux/souffle.webp';
 import brownie from './assets/gateaux/brownie.webp';
 
 const IMG = { applecake, carrot, cheesecake, 'choc-gateau': chocGateau, battenberg, souffle, brownie };
-document.querySelectorAll('img[data-img]').forEach((el) => {
-  const src = IMG[el.dataset.img];
-  if (src) el.src = src;
-});
+document.querySelectorAll('img[data-img]').forEach((el) => { const s = IMG[el.dataset.img]; if (s) el.src = s; });
 
-/* ---- parallax hints before smoother ---- */
-gsap.utils.toArray('.scene .art').forEach((a) => a.setAttribute('data-speed', '0.9'));
+/* hero parallax hint before smoother */
 gsap.utils.toArray('.hero-art').forEach((a) => a.setAttribute('data-speed', '0.94'));
 
 const smoother = initSmoother();
+initCursor();
 
-/* ---- header solidifies on scroll ---- */
+/* hero heading hidden until preloader lifts */
+gsap.set('.hero h1', { autoAlpha: reduce ? 1 : 0 });
+
+/* header solidifies on scroll */
 const hdr = document.getElementById('hdr');
 ScrollTrigger.create({ start: 'top -60', onUpdate: (self) => hdr.classList.toggle('solid', self.scroll() > 60) });
 
-/* ---- hero headline via SplitText ---- */
-riseHeading(document.querySelector('.hero h1'), { delay: 0.15 });
-if (!reduce) gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.1, delay: 0.5 });
-
-/* ---- scene headlines rise on scroll ---- */
-if (!reduce) {
-  gsap.utils.toArray('.scene .big').forEach((h) => riseHeading(h, { scroll: true }));
-}
-
-/* ---- reveals ---- */
 revealOnScroll('.reveal', { skip: '.hero' });
-
-/* ---- strip marquee ---- */
 marquee('.strip .track', 24);
 
 if (!reduce) {
-  /* gentle float on photos (y bob; parallax translate handled by smoother on .art wrapper) */
+  gsap.utils.toArray('.scene .big').forEach((h) => riseHeading(h, { scroll: true }));
+
+  /* ---- PINNED editorial scenes: cake holds the screen and transforms ---- */
+  gsap.utils.toArray('.scene').forEach((scene) => {
+    const cake = scene.querySelector('.cake');
+    if (!cake) return;
+    gsap.timeline({ scrollTrigger: { trigger: scene, start: 'top top', end: '+=80%', pin: true, scrub: true, anticipatePin: 1 } })
+      .fromTo(cake, { scale: 0.86, yPercent: 10, rotate: -3 }, { scale: 1.1, yPercent: -10, rotate: 3, ease: 'none' }, 0);
+  });
+
   document.querySelectorAll('[data-float]').forEach((el, i) => {
     gsap.to(el, { y: i % 2 ? -14 : -10, duration: 4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   });
-  /* subtle tilt of scene photos as they pass */
-  gsap.utils.toArray('.scene .art .cake').forEach((cake) => {
-    gsap.fromTo(cake, { rotate: -2.5 }, { rotate: 2.5, ease: 'none',
-      scrollTrigger: { trigger: cake, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-  /* collection cards */
+
   gsap.from('.rail .prod', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08,
     scrollTrigger: { trigger: '.rail', start: 'top 85%' } });
 }
 
-/* ---- collection rail arrows ---- */
+/* collection rail arrows */
 const rail = document.getElementById('rail');
 document.querySelectorAll('.rail-nav button').forEach((b) => {
   b.addEventListener('click', () => {
@@ -67,7 +59,7 @@ document.querySelectorAll('.rail-nav button').forEach((b) => {
   });
 });
 
-/* ---- newsletter (no backend) ---- */
+/* newsletter */
 const nf = document.getElementById('nlForm');
 if (nf) nf.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -76,3 +68,12 @@ if (nf) nf.addEventListener('submit', (e) => {
   ok.textContent = /@/.test(val) ? 'You’re on the list — watch your inbox for the next drop.' : 'Please enter a valid email.';
   if (/@/.test(val)) nf.reset();
 });
+
+/* preloader → then play hero */
+function startHero() {
+  gsap.set('.hero h1', { autoAlpha: 1 });
+  riseHeading(document.querySelector('.hero h1'), { delay: 0 });
+  if (!reduce) gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.1 });
+  ScrollTrigger.refresh();
+}
+runPreloader({ bg: '#f3ece0', fg: '#201a14', accent: '#43291b', brand: 'DOT.', brandFont: "'Fraunces', serif" }, startHero);

@@ -22,3 +22,21 @@ img,svg{display:block;max-width:100%}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1 !important;transform:none !important}
 }
+
+/* ============ Preloader ============ */
+.preloader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden}
+.preloader .pl-inner{text-align:center;padding:0 24px}
+.preloader .pl-brand{font-size:clamp(28px,6vw,64px);letter-spacing:.06em;line-height:1;margin-bottom:26px}
+.preloader .pl-bar{width:min(220px,60vw);height:1px;background:rgba(128,128,128,.3);margin:0 auto 14px;overflow:hidden}
+.preloader .pl-bar span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left}
+.preloader .pl-num{font-size:12px;letter-spacing:.3em;opacity:.7}
+
+/* ============ Custom cursor ============ */
+.cursor-ring,.cursor-dot{position:fixed;top:0;left:0;z-index:10001;pointer-events:none;border-radius:50%;
+  mix-blend-mode:difference}
+.cursor-ring{width:34px;height:34px;border:1px solid #fff}
+.cursor-dot{width:6px;height:6px;background:#fff}
+.cursor-ring.hover{width:58px;height:58px;background:rgba(255,255,255,.12)}
+body.has-cursor{cursor:none}
+body.has-cursor a,body.has-cursor button,body.has-cursor input,body.has-cursor select{cursor:none}
+@media (pointer:coarse){.cursor-ring,.cursor-dot{display:none}}

@@ -9,8 +9,11 @@ d'animation que les sites originaux** — **GSAP** (ScrollSmoother + SplitText +
 | Route | Site | Techniques |
 |---|---|---|
 | `/` | Accueil | — |
-| `/tailleur/` | **Zee_dev** (tailleur, sombre) | Hero **3D Spline** + fallback SVG, ScrollSmoother, SplitText, parallax `data-speed` |
-| `/gateaux/` | **DOT.** (mini-gâteaux, éditorial) | Vraies photos, ScrollSmoother, SplitText, storytelling au scroll |
+| `/tailleur/` | **Zee_dev** (tailleur, sombre) | Hero **3D Spline** + fallback SVG, **sections plein écran épinglées**, ScrollSmoother, SplitText |
+| `/gateaux/` | **DOT.** (mini-gâteaux, éditorial) | Vraies photos, **scènes épinglées**, ScrollSmoother, SplitText, storytelling au scroll |
+
+**Mises en scène partagées** (dans `src/smooth.js`) : **préchargeur** (compteur + rideau),
+**curseur personnalisé** (anneau réactif, auto-désactivé sur tactile), révélations et parallax au scroll.
 
 ## Prérequis
 
