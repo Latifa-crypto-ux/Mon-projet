@@ -124,8 +124,8 @@
   .rw-m{position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform,filter; cursor:pointer}
   .rw-m img{display:block; width:100%; height:100%; object-fit:contain; object-position:bottom center; filter:drop-shadow(0 26px 34px rgba(40,25,15,.16)); pointer-events:none}
   .rw-m::after{content:""; position:absolute; left:10%; right:10%; bottom:.5%; height:3.2%; border-radius:50%; background:radial-gradient(closest-side, rgba(40,25,15,.26), transparent 72%)}
-  .rw-info{position:absolute; z-index:4; left:0; right:0; bottom:22px; text-align:center; padding:0 18px; pointer-events:none}
-  .rw-info::before{content:""; position:absolute; left:0; right:0; bottom:-22px; height:250px; z-index:-1; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--wash) 88%, #fff) 60%); pointer-events:none}
+  .rw-info{position:absolute; z-index:4; left:0; right:0; bottom:30px; text-align:center; padding:0 18px; pointer-events:none}
+  .rw-info::before{content:""; position:absolute; left:0; right:0; bottom:-30px; height:300px; z-index:-1; background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--wash) 92%, #fff) 55%); pointer-events:none}
   .rw-look{display:inline-flex; align-items:center; gap:.42em; font-family:var(--logo-font); font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin:0 0 4px}
   .rw-win{height:16px; overflow:hidden; display:inline-block}
   .rw-roll{display:block; will-change:transform}
@@ -199,6 +199,8 @@
   .accord{display:grid; gap:26px; grid-template-columns:1fr}
   @media(min-width:860px){.accord{grid-template-columns:320px 1fr}}
   .panel{background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px}
+  .accord .panel strong{display:block; margin:18px 0 2px; font-size:14px}
+  .accord .panel strong:first-child{margin-top:0}
   .swatches{display:flex; gap:10px; flex-wrap:wrap; margin:12px 0}
   .swatches button{width:38px; height:38px; border-radius:999px; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer}
   .swatches button.sel{box-shadow:0 0 0 2px var(--ink); transform:scale(1.08)}
@@ -207,7 +209,14 @@
   .toggle{display:inline-flex; background:#f1ece6; border-radius:999px; padding:4px; margin-top:6px}
   .toggle button{border:none; background:none; padding:9px 16px; border-radius:999px; font-size:13px; cursor:pointer; color:var(--muted)}
   .toggle button.on{background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  .filebtn{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--ink); border:1px dashed var(--line); background:#faf7f3; padding:12px 16px; border-radius:12px; cursor:pointer; width:100%; justify-content:center; margin-top:8px}
+  .filebtn{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--ink); border:1px dashed var(--line); background:#faf7f3; padding:14px 16px; border-radius:12px; cursor:pointer; width:100%; justify-content:center; margin-top:8px; transition:border-color .2s,background .2s}
+  .filebtn:hover{border-color:var(--accent); background:#fff}
+  .chosen{position:relative}
+  .chosen img{width:46px; height:46px; border-radius:12px; object-fit:cover; border:1px solid var(--line)}
+  .chosen-x{position:absolute; right:0; top:50%; transform:translateY(-50%); background:none; border:none; font-size:20px; line-height:1; color:var(--muted); cursor:pointer; padding:4px}
+  .accord-sugg{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .accord-sugg .card{break-inside:auto; margin:0}
+  @media(max-width:560px){ .accord-sugg{grid-template-columns:1fr 1fr} }
 
   /* ---------- Boutique ---------- */
   .shop{display:grid; gap:26px; grid-template-columns:1fr}
@@ -251,7 +260,25 @@
   .drawer header{display:flex; align-items:center; justify-content:space-between; padding:20px; border-bottom:1px solid var(--line)}
   .drawer header h3{font-family:var(--logo-font); font-size:24px; margin:0}
   .drawer .x{background:none; border:none; font-size:24px; cursor:pointer; color:var(--muted)}
-  .drawer .items{flex:1; overflow:auto; padding:12px 20px}
+  .drawer .cart-scroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch}
+  .drawer .items{padding:12px 20px 0}
+  .co{padding:6px 20px 18px}
+  .co h4{font-family:var(--logo-font); font-size:16px; margin:18px 0 8px; font-weight:600}
+  .co .fld{display:block; font-size:12.5px; color:var(--muted); margin-bottom:10px}
+  .co .fld input, .co .fld textarea, .co .fld select{display:block; width:100%; margin-top:4px; font:inherit; font-size:14px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; -webkit-appearance:none; appearance:none}
+  .co .fld textarea{resize:vertical}
+  .co .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:34px}
+  .co .fld input:focus, .co .fld textarea:focus, .co .fld select:focus{outline:none; border-color:var(--accent)}
+  .co .co-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .co .promo{display:flex; gap:8px; margin-top:4px}
+  .co .promo input{flex:1; text-transform:uppercase}
+  .co .promo button{flex:0 0 auto; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:12px; padding:0 16px; font-size:13px; font-weight:600; cursor:pointer}
+  .promo-msg{display:block; margin-top:6px; font-size:12.5px}
+  .promo-msg.ok{color:#1f8a5b} .promo-msg.no{color:#c0392b}
+  .drawer .sum{margin-bottom:10px}
+  .drawer .srow{display:flex; justify-content:space-between; font-size:13.5px; color:var(--muted); margin-bottom:5px}
+  .drawer .srow b{color:var(--ink); font-weight:600}
+  .drawer .srow.disc b{color:#1f8a5b}
   .ci{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
   .ci .ph{width:56px; height:72px; border-radius:10px; overflow:hidden; background:#fff; display:flex; align-items:flex-end; justify-content:center; flex:0 0 auto}
   .ci .ph img{width:100%; object-fit:contain; object-position:bottom center}
@@ -392,19 +419,24 @@
           <div class="swatches" id="bagSw"></div>
           <label class="filebtn">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
-            Prendre / importer une photo de l'accessoire
+            <span>Photographier ou importer votre sac</span>
             <input type="file" accept="image/*" id="bagPhoto" hidden>
           </label>
-          <div class="chosen" id="chosen" style="display:none"><span class="dot" id="chosenDot"></span><span id="chosenTxt"></span></div>
-          <strong>2. Style d'accord</strong><br>
+          <div class="chosen" id="chosen" style="display:none">
+            <img id="chosenImg" alt="Votre accessoire" style="display:none">
+            <span class="dot" id="chosenDot"></span>
+            <span id="chosenTxt"></span>
+            <button class="chosen-x" id="chosenClear" aria-label="Effacer" type="button">×</button>
+          </div>
+          <strong>2. Style d'accord</strong>
           <div class="toggle" id="matchMode">
             <button class="on" data-m="ton">Même ton</button>
             <button data-m="contraste">Contraste</button>
           </div>
         </div>
         <div>
-          <strong style="display:block;margin-bottom:12px">Nos 3 suggestions</strong>
-          <div class="grid" id="accordGrid" style="columns:3"></div>
+          <strong style="display:block;margin-bottom:12px">Nos suggestions pour cet accessoire</strong>
+          <div class="accord-sugg" id="accordGrid"></div>
         </div>
       </div>
     </div>
@@ -454,9 +486,53 @@
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Panier">
   <header><h3>Votre panier</h3><button class="x" id="closeCart">×</button></header>
-  <div class="items" id="cartItems"></div>
+  <div class="cart-scroll">
+    <div class="items" id="cartItems"></div>
+    <div class="co" id="coForm">
+      <h4>Vos informations</h4>
+      <label class="fld">Nom complet<input id="coName" type="text" placeholder="Ex. Aïcha Moussa" autocomplete="name"></label>
+      <label class="fld">Téléphone (WhatsApp)<input id="coPhone" type="tel" inputmode="tel" placeholder="Ex. 90 00 00 00" autocomplete="tel"></label>
+      <h4>Livraison</h4>
+      <label class="fld">Quartier (Niamey)
+        <select id="coZone">
+          <option value="" data-fee="">Choisir votre quartier…</option>
+          <option value="Plateau" data-fee="1000">Plateau — 1 000 FCFA</option>
+          <option value="Terminus" data-fee="1000">Terminus — 1 000 FCFA</option>
+          <option value="Lacouroussou" data-fee="1000">Lacouroussou — 1 000 FCFA</option>
+          <option value="Yantala" data-fee="1500">Yantala — 1 500 FCFA</option>
+          <option value="Gamkallé" data-fee="1500">Gamkallé — 1 500 FCFA</option>
+          <option value="Koira Kano" data-fee="1500">Koira Kano — 1 500 FCFA</option>
+          <option value="Lazaret" data-fee="1500">Lazaret — 1 500 FCFA</option>
+          <option value="Banifandou" data-fee="2000">Banifandou — 2 000 FCFA</option>
+          <option value="Niamey 2000" data-fee="2000">Niamey 2000 — 2 000 FCFA</option>
+          <option value="Aéroport" data-fee="2500">Zone Aéroport — 2 500 FCFA</option>
+          <option value="Autre quartier" data-fee="2500">Autre quartier — 2 500 FCFA</option>
+        </select>
+      </label>
+      <label class="fld">Adresse / point de repère<textarea id="coAddr" rows="2" placeholder="Rue, n° de porte, à côté de…"></textarea></label>
+      <div class="co-row">
+        <label class="fld">Date souhaitée<input id="coDate" type="date"></label>
+        <label class="fld">Créneau
+          <select id="coSlot">
+            <option>Matin (9h–13h)</option>
+            <option>Après-midi (13h–18h)</option>
+            <option>Soir (18h–20h)</option>
+          </select>
+        </label>
+      </div>
+      <label class="fld">Code promo
+        <div class="promo"><input id="coPromo" type="text" placeholder="Ex. NAYA10" autocapitalize="characters"><button type="button" id="coPromoBtn">Appliquer</button></div>
+      </label>
+      <small id="coPromoMsg" class="promo-msg"></small>
+    </div>
+  </div>
   <footer>
-    <div class="tot"><span>Total</span><b id="cartTotal">0 FCFA</b></div>
+    <div class="sum">
+      <div class="srow"><span>Sous-total</span><b id="sumSub">0 FCFA</b></div>
+      <div class="srow disc" id="sumDiscRow" style="display:none"><span id="sumDiscLbl">Remise</span><b id="sumDisc">0 FCFA</b></div>
+      <div class="srow"><span>Livraison</span><b id="sumShip">—</b></div>
+    </div>
+    <div class="tot"><span>Total à payer</span><b id="cartTotal">0 FCFA</b></div>
     <button class="btn" id="checkout"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.519 5.26l-.999 3.648 3.729-.967zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg> Commander sur WhatsApp</button>
   </footer>
 </aside>
@@ -528,8 +604,8 @@
   var rwName=document.getElementById('rwName'), rwPrice=document.getElementById('rwPrice');
   var rwChoose=document.getElementById('rwChoose'), rwDetails=document.getElementById('rwDetails');
   // paliers de profondeur : d = -1 (sort vers la droite) .. 5 (surgit du lointain, à gauche)
-  var KX=[1.18,.72,.49,.345,.238,.152,.086], KF=[1.12,.90,.80,.735,.688,.655,.63],
-      KH=[1.16,.86,.62,.475,.37,.29,.225],   KB=[0,0,1.4,3.6,7,11,16], KO=[1,1,1,1,.86,.5,0];
+  var KX=[1.18,.72,.49,.345,.238,.152,.086], KF=[1.12,.895,.80,.74,.695,.66,.635],
+      KH=[1.12,.82,.60,.46,.36,.28,.22],     KB=[0,0,1.1,2.8,5.2,8.5,12], KO=[1,1,1,1,.88,.52,0];
   var rwList=[], rwMs=[], rwCards=[], N=0, p=0, target=0, baseH=0, W=0, H=0, cardH=0, lastT=0, raf=0, lastRound=-1;
   var rwMoved=0;
   var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))}, wrap=function(x,n){return ((x%n)+n)%n};
@@ -582,7 +658,7 @@
   }
   function frame(now){
     var dt=Math.min(50, now-lastT)||16; lastT=now;
-    if(REDUCED) p=target; else p+=(target-p)*(1-Math.exp(-dt*0.0072));
+    if(REDUCED) p=target; else p+=(target-p)*(1-Math.exp(-dt*0.0082));
     if(Math.abs(target-p)<0.0004) p=target;
     paint();
     raf = (p!==target) ? requestAnimationFrame(frame) : 0;
@@ -600,7 +676,7 @@
     if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); target=Math.round(target)-1; kick(); }
   });
   (function(){
-    var down=false, sx=0, st=0, wT=0, pull=function(){ return Math.max(150, W*0.22); };
+    var down=false, sx=0, st=0, wT=0, pull=function(){ return Math.max(170, W*0.26); };
     stage.addEventListener('pointerdown',function(e){ if(e.target.closest('.btn'))return; down=true; sx=e.clientX; st=target; rwMoved=0; try{stage.setPointerCapture(e.pointerId)}catch(_){} });
     stage.addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-sx; rwMoved=Math.max(rwMoved,Math.abs(dx)); target=st+dx/pull(); kick(); });
     function rel(){ if(!down)return; down=false; target=Math.round(target); kick(); setTimeout(function(){rwMoved=0;},40); }
@@ -693,17 +769,28 @@
       });
     });
     document.getElementById('bagPhoto').addEventListener('change',onBagPhoto);
+    var clr=document.getElementById('chosenClear'); if(clr) clr.addEventListener('click',clearBag);
     renderAccord();
   }
-  function setBag(hex){
+  function setBag(hex,imgUrl){
     bagColor=hex;
     document.getElementById('chosen').style.display='flex';
+    var im=document.getElementById('chosenImg');
+    if(imgUrl){ im.src=imgUrl; im.style.display='block'; } else { im.style.display='none'; im.removeAttribute('src'); }
     document.getElementById('chosenDot').style.background=hex;
-    document.getElementById('chosenTxt').textContent='Couleur retenue : '+hex.toUpperCase();
+    document.getElementById('chosenTxt').textContent=imgUrl?'Votre accessoire est pris en compte':'Couleur retenue : '+hex.toUpperCase();
+    renderAccord();
+  }
+  function clearBag(){
+    bagColor=null;
+    document.getElementById('chosen').style.display='none';
+    document.getElementById('bagPhoto').value='';
+    Array.prototype.forEach.call(document.getElementById('bagSw').children,function(x){x.classList.remove('sel')});
     renderAccord();
   }
   function onBagPhoto(e){
     var f=e.target.files&&e.target.files[0]; if(!f)return;
+    var url=URL.createObjectURL(f);
     var img=new Image(); img.onload=function(){
       var c=document.createElement('canvas'); c.width=24;c.height=24;
       var x=c.getContext('2d'); x.drawImage(img,0,0,24,24);
@@ -712,10 +799,11 @@
       r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
       var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0')}).join('');
       Array.prototype.forEach.call(document.getElementById('bagSw').children,function(x){x.classList.remove('sel')});
-      setBag(hex);
-      toast('Couleur dominante extraite de la photo');
+      setBag(hex,url);
+      toast('Couleur dominante extraite de votre photo');
     };
-    img.src=URL.createObjectURL(f);
+    img.onerror=function(){ toast('Image illisible, réessayez'); };
+    img.src=url;
   }
   function renderAccord(){
     var g=document.getElementById('accordGrid');
@@ -802,6 +890,27 @@
   function addToCart(id,size){ cart.push({id:id,size:size}); saveCart(); renderCart(); toast('Ajouté au panier'); openCart(); }
   function removeFromCart(i){ cart.splice(i,1); saveCart(); renderCart(); }
   function cartTotal(){ return cart.reduce(function(t,c){var p=byId(c.id);return t+(p?p.price:0)},0); }
+  // Codes promo (démo — à adapter dans l'admin plus tard)
+  var PROMOS={
+    NAYA10:{type:'pct',val:10,label:'NAYA10 (−10%)'},
+    BIENVENUE:{type:'flat',val:5000,label:'BIENVENUE (−5 000 FCFA)'},
+    LIVRAISON:{type:'ship',label:'LIVRAISON (livraison offerte)'}
+  };
+  var promoCode=null;
+  function zoneFee(){ var s=document.getElementById('coZone'); var o=s&&s.options[s.selectedIndex]; var f=o?o.getAttribute('data-fee'):''; return (f===''||f==null)?null:parseInt(f,10); }
+  function discountOf(sub){ if(!promoCode)return 0; var pr=PROMOS[promoCode]; if(!pr)return 0; if(pr.type==='pct')return Math.round(sub*pr.val/100); if(pr.type==='flat')return Math.min(pr.val,sub); return 0; }
+  function shipFree(){ return !!(promoCode&&PROMOS[promoCode]&&PROMOS[promoCode].type==='ship'); }
+  function updateTotals(){
+    var sub=cartTotal(), disc=discountOf(sub), fee=zoneFee();
+    document.getElementById('sumSub').textContent=fcfa(sub);
+    var dr=document.getElementById('sumDiscRow');
+    if(disc>0){ dr.style.display='flex'; document.getElementById('sumDiscLbl').textContent='Remise ('+promoCode+')'; document.getElementById('sumDisc').textContent='− '+fcfa(disc); }
+    else dr.style.display='none';
+    document.getElementById('sumShip').textContent = fee==null ? '—' : (shipFree()?'Offerte':fcfa(fee));
+    var ship=(fee==null||shipFree())?0:fee, total=Math.max(0,sub-disc)+ship;
+    document.getElementById('cartTotal').textContent=fcfa(total);
+    return {sub:sub,disc:disc,fee:fee,ship:ship,total:total};
+  }
   function renderCart(){
     var n=cart.length, cc=document.getElementById('cartCount');
     cc.textContent=n; cc.classList.toggle('show',n>0);
@@ -814,12 +923,40 @@
         '<div class="pr">'+fcfa(p.price)+'</div></div>';
     }).join('');
     box.querySelectorAll('.rm').forEach(function(b){ b.addEventListener('click',function(){removeFromCart(+b.getAttribute('data-i'))}); });
-    document.getElementById('cartTotal').textContent=fcfa(cartTotal());
+    var cf=document.getElementById('coForm'); if(cf) cf.style.display=n?'block':'none';
+    updateTotals();
   }
+  (function(){ var d=document.getElementById('coDate'); if(d){ var t=new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset()); d.min=t.toISOString().slice(0,10); } })();
+  document.getElementById('coZone').addEventListener('change',updateTotals);
+  document.getElementById('coPromoBtn').addEventListener('click',function(){
+    var inp=document.getElementById('coPromo'), msg=document.getElementById('coPromoMsg');
+    var code=(inp.value||'').trim().toUpperCase();
+    if(!code){ promoCode=null; msg.textContent=''; msg.className='promo-msg'; updateTotals(); return; }
+    if(PROMOS[code]){ promoCode=code; msg.textContent='Code appliqué : '+PROMOS[code].label; msg.className='promo-msg ok'; }
+    else { promoCode=null; msg.textContent='Code invalide.'; msg.className='promo-msg no'; }
+    updateTotals();
+  });
   document.getElementById('checkout').addEventListener('click',function(){
-    if(!cart.length){ toast('Panier vide'); return; }
+    if(!cart.length){ toast('Votre panier est vide'); return; }
+    var name=document.getElementById('coName').value.trim();
+    var phone=document.getElementById('coPhone').value.trim();
+    var zoneSel=document.getElementById('coZone'), zone=zoneSel.value;
+    var addr=document.getElementById('coAddr').value.trim();
+    var date=document.getElementById('coDate').value, slot=document.getElementById('coSlot').value;
+    if(!name){ toast('Entrez votre nom'); document.getElementById('coName').focus(); return; }
+    if(!zone){ toast('Choisissez votre quartier'); zoneSel.focus(); return; }
+    var t=updateTotals();
     var lines=cart.map(function(c){var p=byId(c.id);return '• '+p.name+' — Taille '+c.size+' — '+fcfa(p.price);}).join('\n');
-    var msg="Bonjour NÀYA 👋, voici ma commande :\n"+lines+"\n\nTotal : "+fcfa(cartTotal())+"\nMerci de me confirmer la disponibilité.";
+    var msg="Bonjour NÀYA 👋, voici ma commande :\n"+lines+
+      "\n\nSous-total : "+fcfa(t.sub)+
+      (t.disc>0?"\nRemise ("+promoCode+") : − "+fcfa(t.disc):"")+
+      "\nQuartier : "+zone+" (Livraison : "+(t.fee==null?'à confirmer':(shipFree()?'offerte':fcfa(t.fee)))+")"+
+      "\nTotal à payer : "+fcfa(t.total)+
+      "\n\nNom : "+name+
+      (phone?"\nTéléphone : "+phone:"")+
+      (addr?"\nAdresse : "+addr:"")+
+      (date?"\nLivraison souhaitée : "+date+" ("+slot+")":"")+
+      "\n\nMerci de me confirmer la disponibilité. 🙏";
     window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
   });
 
