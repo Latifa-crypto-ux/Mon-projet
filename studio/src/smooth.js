@@ -1,0 +1,79 @@
+// ============ Shared motion engine ============
+// GSAP (all plugins are free since v3.13) + ScrollSmoother + SplitText.
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+
+export const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Create the smooth-scroll context. Returns the ScrollSmoother instance,
+ * or null when reduced-motion is requested or the wrapper is missing.
+ * data-speed / data-lag attributes drive parallax (ScrollSmoother "effects").
+ */
+export function initSmoother() {
+  if (reduce) return null;
+  const wrapper = document.getElementById('smooth-wrapper');
+  const content = document.getElementById('smooth-content');
+  if (!wrapper || !content) return null;
+
+  const smoother = ScrollSmoother.create({
+    wrapper,
+    content,
+    smooth: 1.25,
+    smoothTouch: 0.1,
+    effects: true,
+    normalizeScroll: true,
+  });
+
+  // anchor links -> smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    a.addEventListener('click', (e) => {
+      const t = document.querySelector(id);
+      if (t) { e.preventDefault(); smoother.scrollTo(t, true, 'top 0'); }
+    });
+  });
+
+  return smoother;
+}
+
+/** Reveal elements on enter (works with or without the smoother). */
+export function revealOnScroll(selector = '.reveal', opts = {}) {
+  if (reduce) {
+    document.querySelectorAll(selector).forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
+    return;
+  }
+  gsap.utils.toArray(selector).forEach((el) => {
+    if (opts.skip && el.closest(opts.skip)) return;
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: opts.start || 'top 88%' },
+    });
+  });
+}
+
+/** Split a heading into lines+words and rise them in. Returns the SplitText (or null). */
+export function riseHeading(el, { scroll = false, delay = 0 } = {}) {
+  if (!el || reduce) return null;
+  const split = new SplitText(el, { type: 'lines,words', linesClass: 'split-line' });
+  gsap.set(split.words, { yPercent: 115, opacity: 0 });
+  const vars = {
+    yPercent: 0, opacity: 1, duration: 1.1, ease: 'power4.out', stagger: 0.045, delay,
+  };
+  if (scroll) vars.scrollTrigger = { trigger: el, start: 'top 85%' };
+  gsap.to(split.words, vars);
+  return split;
+}
+
+/** Infinite marquee drift. */
+export function marquee(selector, duration = 26) {
+  if (reduce) return;
+  gsap.to(selector, { xPercent: -50, repeat: -1, duration, ease: 'none' });
+}
+
+export { gsap, ScrollTrigger, ScrollSmoother, SplitText };

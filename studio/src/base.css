@@ -1,0 +1,24 @@
+/* ============ Shared base ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ScrollSmoother wrapper (fixed by the plugin at runtime; keep a sane default) */
+#smooth-wrapper{overflow:hidden}
+
+/* overlays */
+.grain{position:fixed;inset:0;z-index:9000;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:8000;pointer-events:none}
+
+/* reveal / text utilities */
+.reveal{opacity:0;transform:translateY(34px)}
+.line-mask{display:block;overflow:hidden}
+.split-line{display:block}
+.char,.word{display:inline-block;will-change:transform,opacity}
+
+/* honor reduced motion: everything visible, no transforms */
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1 !important;transform:none !important}
+}

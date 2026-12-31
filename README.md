@@ -1,7 +1,24 @@
 # Études de reproduction — Portfolio
 
 Reproductions de deux landing pages « award-style » repérées sur TikTok, pour un portfolio de création.
-Chaque étude existe en **deux variantes** :
+
+## ⭐ Projet « pro » recommandé : `studio/` (Vite + GSAP)
+
+La version la plus aboutie et la plus fidèle est le projet **Vite** dans [`studio/`](studio/) :
+multi-pages, **GSAP ScrollSmoother + SplitText + ScrollTrigger**, Lenis, 3D **Spline** (tailleur) et
+photos libres (gâteaux). Installation :
+
+```bash
+cd studio && npm install && npm run dev
+```
+
+Voir [`studio/README.md`](studio/README.md) pour le détail (build, hébergement, scène Spline).
+
+---
+
+## Versions simples (fichiers HTML autonomes)
+
+En plus du projet Vite, chaque étude existe en **deux variantes** d'un seul fichier HTML :
 
 - une version **auto-contenue (SVG/CSS)** → fonctionne partout, y compris en *artifact* Claude partageable ;
 - une version **« réelle » à héberger soi-même** → vraie 3D Spline / vraies photos (bloquées dans les artifacts).

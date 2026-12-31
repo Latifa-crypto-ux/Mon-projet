@@ -1,0 +1,19 @@
+{
+  "name": "studio-reproductions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reproductions fidèles (Zee_dev tailleur + DOT. gâteaux) — Vite + GSAP + Lenis",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lenis": "^1.1.0"
+  }
+}

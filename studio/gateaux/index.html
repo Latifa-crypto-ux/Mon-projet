@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOT. — Small by design</title>
+<meta name="description" content="Reproduction fidèle (Vite + GSAP ScrollSmoother + SplitText) d'une landing page éditoriale de mini-gâteaux, avec photos libres.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<svg class="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#gn)"/>
+</svg>
+
+<header id="hdr">
+  <div class="logo">DOT<b>.</b></div>
+  <nav class="links">
+    <a href="#story">Cakes</a><a href="#story">Inside</a><a href="#collection">Craft</a><a href="#quote">Story</a>
+  </nav>
+  <div class="nav-right">
+    <a href="#foot" class="pill">Log in</a>
+  </div>
+</header>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hc">
+      <span class="badge reveal"><span class="d"></span>Premium Editorial · Issue 01</span>
+      <h1 class="display"><span class="line-mask"><span class="ln">SMALL</span></span><span class="line-mask"><span class="ln">BY</span></span><span class="line-mask"><span class="ln"><i>DESIGN</i></span></span></h1>
+      <p class="lead reveal">A mini cake built like a small object of desire. Soft at heart, finished in cream, sealed to crack. For DOT., the whole site follows one tiny cake.</p>
+      <div class="actions reveal">
+        <a href="#collection" class="btn-dark">Shop Now</a>
+        <a href="#story" class="more">More →</a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="plate"></div>
+      <img class="cake" data-img="applecake" alt="Gâteau" loading="lazy" data-float>
+    </div>
+  </div>
+  <div class="wrap"><div class="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="track">
+    <span>Soft at heart <span class="s">●</span> <i>Finished in cream</i> <span class="s">●</span> Sealed to crack <span class="s">●</span> <i>Made to break</i> <span class="s">●</span> Soft inside <span class="s">●</span> </span>
+    <span>Soft at heart <span class="s">●</span> <i>Finished in cream</i> <span class="s">●</span> Sealed to crack <span class="s">●</span> <i>Made to break</i> <span class="s">●</span> Soft inside <span class="s">●</span> </span>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="story" id="story">
+
+  <section class="scene">
+    <div class="wrap sg">
+      <div>
+        <div class="pn reveal">01 — The pour</div>
+        <h2 class="display big reveal">Soft at<br><i>heart.</i></h2>
+        <p class="muted reveal">A warm sponge baked to the edge of collapse, then crowned with a glaze that keeps moving. The first few seconds of a mini cake are pure tension — cream above, crumb below.</p>
+      </div>
+      <div class="art reveal"><img class="cake" data-img="carrot" alt="Gâteau à la crème" loading="lazy" data-float></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="wrap sg">
+      <div>
+        <div class="pn reveal">02 — The finish</div>
+        <h2 class="display big reveal">Finished<br>in <i>cream.</i></h2>
+        <p class="muted reveal">Vanilla crème légère, whipped to a ribbon and set by hand. Smooth enough to seal, soft enough to give. It is the skin of the cake — and the reason it cracks so well.</p>
+      </div>
+      <div class="art reveal"><img class="cake" data-img="cheesecake" alt="Cheesecake coupé" loading="lazy" data-float></div>
+    </div>
+  </section>
+
+  <section class="scene cocoa">
+    <div class="wrap sg">
+      <div>
+        <div class="pn reveal">03 — The break</div>
+        <h2 class="display big reveal">Made to<br><i>break.</i></h2>
+        <p class="muted reveal">Seventy percent single-origin, poured at temper so it sets to a shell. Tap it with a spoon and it fractures — a clean, deliberate crack into the soft inside.</p>
+      </div>
+      <div class="art reveal"><img class="cake" data-img="choc-gateau" alt="Gâteau au chocolat" loading="lazy" data-float></div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="wrap sg">
+      <div>
+        <div class="pn reveal">04 — The reveal</div>
+        <h2 class="display big reveal">Soft<br><i>inside.</i></h2>
+        <p class="muted reveal">Three layers of sponge, two of cream, one thin seam of raspberry. Small by design, so every bite reaches the middle. Nothing wasted, nothing hidden.</p>
+      </div>
+      <div class="art reveal"><img class="cake" data-img="battenberg" alt="Gâteau en coupe" loading="lazy" data-float></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="ch">
+      <div><p class="kicker reveal">The box of four</p><h2 class="display reveal">Little cakes</h2></div>
+      <div class="rail-nav reveal"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="rail" id="rail">
+      <article class="prod"><div class="ph"><img data-img="applecake" alt="The Chiffon" loading="lazy"></div>
+        <div class="meta"><div><h3>The Chiffon</h3><small>Honey · vanilla</small></div><span class="p">€9</span></div></article>
+      <article class="prod"><div class="ph"><img data-img="carrot" alt="The Rose Pour" loading="lazy"></div>
+        <div class="meta"><div><h3>The Rose Pour</h3><small>Raspberry glaze</small></div><span class="p">€10</span></div></article>
+      <article class="prod"><div class="ph"><img data-img="choc-gateau" alt="The Fracture" loading="lazy"></div>
+        <div class="meta"><div><h3>The Fracture</h3><small>70% cocoa shell</small></div><span class="p">€11</span></div></article>
+      <article class="prod"><div class="ph"><img data-img="cheesecake" alt="The Layer" loading="lazy"></div>
+        <div class="meta"><div><h3>The Layer</h3><small>Cream &amp; berry</small></div><span class="p">€10</span></div></article>
+      <article class="prod"><div class="ph"><img data-img="souffle" alt="The Spoonful" loading="lazy"></div>
+        <div class="meta"><div><h3>The Spoonful</h3><small>Molten centre</small></div><span class="p">€12</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+  <div class="wrap">
+    <p class="reveal">“Small by design. <i>Made to break.</i> Every cake is a tiny object you finish in four bites.”</p>
+    <div class="by reveal">DOT. — editorial note no. 01</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div class="nl">
+      <h2 class="reveal">Get the<br>drop list.</h2>
+      <form id="nlForm" class="reveal" novalidate>
+        <div class="field"><label for="nlemail">Email</label><input id="nlemail" name="email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+        <button type="submit">Notify me</button>
+        <div class="ok" id="nlOk" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="fcols">
+      <div><div class="logo">DOT<b>.</b></div>
+        <p style="color:#d9c6b4;max-width:28ch;margin-top:12px;font-size:14px">Mini cakes, built like small objects. A concept brand for portfolio demonstration.</p></div>
+      <div class="fgroup">
+        <div><h4>Shop</h4><a href="#collection">Little cakes</a><a href="#collection">The box of four</a><a href="#collection">Gift</a></div>
+        <div><h4>House</h4><a href="#story">Inside</a><a href="#quote">Story</a><a href="#top">Craft</a></div>
+        <div><h4>Social</h4><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Contact</a></div>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 DOT. — Concept reproduction</span>
+      <span>Design study · built with GSAP &amp; Lenis</span>
+    </div>
+  </div>
+</footer>
+</main>
+</div></div>
+
+<script type="module" src="/src/gateaux.js"></script>
+</body>
+</html>
