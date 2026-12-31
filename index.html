@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Commons Library — Public-Domain Classics</title>
+<meta name="claude:search" content="An interactive bookshop for public-domain classic novels, built as a rotating 3D wheel of book jackets along an 1810–1930 timeline that you drag or arrow through. It has an icy frosted-glass look. Click a book for its summary, author, price and date, add it to a basket, apply a promo code, and check out through a demo order form, or ask a librarian for a recommendation. Features real first-edition covers of Dracula and The War of the Worlds.">
+
 <style>
 :root{
-  --paper:#E6DECB; --sheet:#F0E9D9; --ink:#2A2016; --muted:#766C59; --cobalt:#7E2531; --rule:rgba(42,32,22,.85);
+  --paper:#DCE8EC; --sheet:#EAF2F4; --ink:#12303A; --muted:#5E7985; --cobalt:#1E6E86; --rule:rgba(18,48,58,.8);
+  --glass:rgba(255,255,255,.52); --line:rgba(18,48,58,.14);
   --sans:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Hoefler Text",Georgia,serif;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -15,11 +18,11 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+body{background:radial-gradient(130% 100% at 50% -15%,#F6FBFC 0%,#E2EEF1 42%,#C7DBE1 78%,#B7D0D8 100%) fixed;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (pointer:fine){html,body,button,a{cursor:none}}
 
-.grain{position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:multiply;opacity:.55;
+.grain{position:fixed;inset:0;pointer-events:none;z-index:40;mix-blend-mode:multiply;opacity:.32;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .39  0 0 0 0 .34  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
 .lbl{font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
@@ -91,7 +94,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cur.btn .ring{transform:scale(.55)}
 .cur.btn .dot{transform:scale(0)}
 
-.detail{position:fixed;inset:0;z-index:60;background:var(--sheet);visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:110px 6vw 56px 7vw;overflow:hidden}
+.detail{position:fixed;inset:0;z-index:60;background:rgba(233,242,245,.72);backdrop-filter:blur(26px) saturate(1.15);-webkit-backdrop-filter:blur(26px) saturate(1.15);visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:110px 6vw 56px 7vw;overflow:hidden}
 .detail.show{visibility:visible}
 .detail .close{position:absolute;left:36px;top:28px}
 .detail .dbrand{position:absolute;right:36px;top:33px;color:var(--cobalt)}
@@ -126,6 +129,75 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .detail h2{font-size:42px}
   .detail p.syn{font-size:16px}
 }
+
+/* real cover images */
+.face .rc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.face .rctag{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:3px 9px;background:var(--cobalt);color:#fff;font:600 8px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-radius:1px;white-space:nowrap}
+
+/* cart button in nav */
+.cartbtn{color:inherit;border:1px solid currentColor;height:25px;padding:0 11px;display:inline-flex;align-items:center;gap:7px;border-radius:40px;letter-spacing:.1em}
+.cartbtn #cartN{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:40px;background:var(--cobalt);color:#fff;font-size:9px}
+
+/* buy row in detail */
+.buyrow{display:flex;align-items:center;gap:18px;margin-top:6px}
+.buyrow.sub{gap:22px;margin-top:4px}
+.detail .price{font:600 26px/1 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.detail .watch.primary{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.link{background:none;border:0;color:var(--cobalt);text-decoration:none;border-bottom:1px solid currentColor;padding:0 0 2px}
+
+/* panels + scrim (frosted glass) */
+.scrim{position:fixed;inset:0;z-index:85;background:rgba(18,48,58,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.scrim.show{opacity:1;visibility:visible}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(92vw,384px);z-index:90;background:var(--glass);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border-left:1px solid rgba(255,255,255,.75);box-shadow:-30px 0 70px -34px rgba(18,48,58,.5);transform:translateX(101%);transition:transform .5s var(--ease);display:flex;flex-direction:column;color:var(--ink)}
+.panel.wide{width:min(94vw,452px)}
+.panel.show{transform:none}
+.panel,.panel *{cursor:auto}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);color:var(--cobalt)}
+.pbody{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.pfoot{padding:18px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pbtn{height:46px;border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;letter-spacing:.14em}
+.pbtn:disabled{opacity:.4}
+.citem{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.cmeta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ct{font:500 15px/1.15 var(--serif)}
+.ca{color:var(--muted)}
+.cqty{display:flex;align-items:center;gap:9px}
+.cqty button{width:23px;height:23px;border:1px solid rgba(18,48,58,.28);border-radius:50%;line-height:1}
+.cp{font:500 14px var(--sans);min-width:58px;text-align:right}
+.empty{color:var(--muted);font:italic 400 15px var(--serif)}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;height:40px;padding:0 12px;border:1px solid rgba(18,48,58,.22);background:rgba(255,255,255,.6);border-radius:2px;font:400 13px var(--sans);color:var(--ink)}
+.promo button{padding:0 14px;border:1px solid var(--cobalt);color:var(--cobalt)}
+.prow{display:flex;justify-content:space-between;align-items:center}
+.prow.total{font:600 17px var(--sans)}
+#promoMsg{color:var(--cobalt)}
+.form label{display:flex;flex-direction:column;gap:5px;font:600 9.5px/1 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.form input{height:40px;padding:0 12px;border:1px solid rgba(18,48,58,.22);background:rgba(255,255,255,.62);color:var(--ink);font:400 14px var(--sans);border-radius:2px}
+.form input:focus{outline:none;border-color:var(--cobalt)}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form fieldset{border:1px solid rgba(18,48,58,.18);padding:12px 12px 13px;border-radius:2px;display:flex;flex-direction:column;gap:9px}
+.form legend{font:600 9.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt);padding:0 6px}
+.opt{flex-direction:row!important;align-items:center!important;justify-content:flex-start;gap:9px;font:500 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
+.opt input{width:auto;height:auto;flex:0 0 auto;accent-color:var(--cobalt)}
+.cosum{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:10px}
+.srow{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.srow.tot{border-top:1px solid rgba(18,48,58,.18);margin-top:6px;padding-top:10px;font-weight:700;font-size:15px}
+.srow.disc{color:var(--cobalt)}
+.demo{color:var(--muted);font-size:9px;letter-spacing:.1em}
+.adv-q{font:400 18px/1.3 var(--serif)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:9px 13px;border:1px solid rgba(18,48,58,.25);background:rgba(255,255,255,.5);border-radius:40px;font:500 12.5px var(--sans);color:var(--ink)}
+.chips button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.adv-r{font:italic 400 15px/1.4 var(--serif);color:var(--cobalt);min-height:1.4em}
+.conf{display:flex;flex-direction:column;gap:14px}
+.conf h3{font:500 26px/1.1 var(--serif);color:var(--cobalt)}
+.conf p{font:400 15px/1.5 var(--serif)}
+.conf .onum{font:600 13px var(--sans);letter-spacing:.14em;color:var(--ink)}
+
+@media (max-width:767px){
+  .panel{width:100vw;border-left:0}
+  .buyrow{flex-wrap:wrap;gap:12px}
+}
 </style>
 </head>
 <body>
@@ -133,7 +205,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="top">
   <a class="brand lbl" href="#" aria-label="The Commons Library, public-domain classics"><span>The Commons Library</span><i></i><span>Public-Domain Classics</span></a>
-  <nav class="nav lbl" aria-label="Main"><a href="#">Shelf</a><a href="#">About</a><a href="#">Index</a><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
+  <nav class="nav lbl" aria-label="Main"><a href="#">Shelf</a><a href="#">About</a><a href="#">Index</a><button class="cartbtn" id="cartBtn" aria-label="Open basket">Basket <span id="cartN">0</span></button><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
 </header>
 
 <div class="ghost l" aria-hidden="true">Classics</div>
@@ -168,8 +240,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <h2><span class="ln"><span id="dT"></span></span></h2>
     <span class="ln meta lbl"><span id="dM"></span></span>
     <p class="syn"><span class="ln"><span id="dP"></span></span></p>
-    <span class="ln credit"><span id="dC">Public-domain text — free to read and share.</span></span>
-    <span class="ln"><span><button class="watch lbl" id="watch">Read the full text</button></span></span>
+    <span class="ln credit"><span id="dC">First edition, with a new introduction.</span></span>
+    <div class="buyrow">
+      <span class="price" id="dPrice">€0.00</span>
+      <button class="watch lbl primary" id="addCart">Add to basket</button>
+    </div>
+    <div class="buyrow sub">
+      <a class="link lbl" id="readLink" href="#" target="_blank" rel="noopener">Read the free text</a>
+      <button class="link lbl" id="askAdvice" type="button">Ask a librarian</button>
+    </div>
   </div>
   <div class="poster">
     <svg id="psvg" viewBox="0 0 474 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -186,23 +265,79 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 </div>
 
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="panel" id="cart" aria-label="Basket" aria-hidden="true">
+  <div class="phead"><span class="lbl">Your basket</span><button class="pclose link lbl" data-close>Close</button></div>
+  <div class="pbody" id="cartList"></div>
+  <div class="pfoot">
+    <div class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code"><button class="lbl" id="promoApply">Apply</button></div>
+    <div class="prow"><span class="lbl" id="promoMsg"></span></div>
+    <div class="prow total"><span class="lbl">Total</span><span id="cartTotal">€0.00</span></div>
+    <button class="pbtn lbl" id="toCheckout">Checkout</button>
+  </div>
+</aside>
+
+<aside class="panel wide" id="checkout" aria-label="Checkout" aria-hidden="true">
+  <div class="phead"><span class="lbl">Checkout</span><button class="pclose link lbl" data-close>Close</button></div>
+  <div class="pbody" id="coWrap">
+    <form class="form" id="coForm" style="display:flex;flex-direction:column;gap:14px">
+      <div class="frow2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Delivery address<input name="addr" required autocomplete="street-address"></label>
+      <div class="frow2"><label>City<input name="city" required></label><label>Postcode<input name="zip" required></label></div>
+      <label>Country<input name="country" value="France" required></label>
+      <fieldset><legend>Delivery</legend>
+        <label class="opt"><input type="radio" name="ship" value="0" checked> Standard — free · 3–5 days</label>
+        <label class="opt"><input type="radio" name="ship" value="6.9"> Express — €6.90 · next day</label>
+      </fieldset>
+      <fieldset><legend>Payment</legend>
+        <label class="opt"><input type="radio" name="pay" value="card" checked> Card</label>
+        <label class="opt"><input type="radio" name="pay" value="paypal"> PayPal</label>
+        <label class="opt"><input type="radio" name="pay" value="cod"> Cash on delivery</label>
+      </fieldset>
+      <div class="cosum" id="coSum"></div>
+      <p class="demo lbl">Demo store — no real payment is taken.</p>
+      <button class="pbtn lbl" type="submit">Place order</button>
+    </form>
+  </div>
+</aside>
+
+<aside class="panel" id="advisor" aria-label="Ask a librarian" aria-hidden="true">
+  <div class="phead"><span class="lbl">Ask a librarian</span><button class="pclose link lbl" data-close>Close</button></div>
+  <div class="pbody">
+    <p class="adv-q">What are you in the mood for?</p>
+    <div class="chips" id="advChips">
+      <button data-rec="moby">An adventure at sea</button>
+      <button data-rec="drac">A ghost story</button>
+      <button data-rec="gatsby">Something short</button>
+      <button data-rec="holmes">A mystery</button>
+      <button data-rec="pride">A love story</button>
+      <button data-rec="crime">A big Russian novel</button>
+      <button data-rec="worlds">Science fiction</button>
+      <button data-rec="eyre">A classic everyone's read</button>
+    </div>
+    <p class="adv-r" id="advR"></p>
+  </div>
+</aside>
+
 <div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">READ</span></div>
 
 <script>
 (() => {
 const BOOKS = [
-  {id:'pride', t:'Pride and Prejudice', au:'Jane Austen',            sur:'Austen',     g:'Novel',           y:1813, m:432, a:'#3C5A7A', art:4, feat:false, p:'Elizabeth Bennet matches wits with the proud Mr Darcy across the drawing rooms of Regency England, as five sisters are steered toward marriage.'},
-  {id:'frank', t:'Frankenstein',        au:'Mary Shelley',           sur:'Shelley',    g:'Gothic',          y:1818, m:280, a:'#2F5D4E', art:5, feat:true,  p:'Victor Frankenstein builds a living creature out of dead matter, then abandons it — and in time the creature comes looking for its maker.'},
-  {id:'eyre',  t:'Jane Eyre',           au:'Charlotte Brontë',       sur:'Brontë',     g:'Novel',           y:1847, m:532, a:'#7C2B38', art:3, feat:false, p:'An orphaned governess takes a post at Thornfield Hall and falls for its brooding master, who keeps a secret behind a locked door.'},
-  {id:'moby',  t:'Moby-Dick',           au:'Herman Melville',        sur:'Melville',   g:'Adventure',       y:1851, m:635, a:'#26415E', art:2, feat:true,  p:'Ishmael ships aboard the Pequod under Captain Ahab, whose hunt for the white whale that maimed him turns a voyage into a reckoning.'},
-  {id:'great', t:'Great Expectations',  au:'Charles Dickens',        sur:'Dickens',    g:'Novel',           y:1861, m:505, a:'#9A6B2E', art:0, feat:false, p:'A blacksmith’s boy named Pip is raised to be a gentleman by an unknown benefactor, and learns at last what his fortune truly cost.'},
-  {id:'crime', t:'Crime and Punishment',au:'Fyodor Dostoevsky',      sur:'Dostoevsky',g:'Novel',           y:1866, m:671, a:'#6E2230', art:5, feat:false, p:'A destitute former student murders a pawnbroker in St Petersburg, then is slowly unmade by the weight of his own conscience.'},
-  {id:'treas', t:'Treasure Island',     au:'Robert Louis Stevenson', sur:'Stevenson',  g:'Adventure',       y:1883, m:292, a:'#2E6B5E', art:2, feat:false, p:'Young Jim Hawkins finds a dead captain’s map and sails for buried gold, with the one-legged Long John Silver among the crew.'},
-  {id:'dorian',t:'The Picture of Dorian Gray', au:'Oscar Wilde',     sur:'Wilde',      g:'Gothic',          y:1890, m:254, a:'#5B3A63', art:4, feat:false, p:'A beautiful young man stays untouched by age and vice while his hidden portrait bears every mark of his corruption.'},
-  {id:'holmes',t:'The Adventures of Sherlock Holmes', au:'Arthur Conan Doyle', sur:'Doyle', g:'Stories',    y:1892, m:307, a:'#3A5560', art:1, feat:false, p:'Twelve cases from Baker Street, in which the detective reads a whole life from a hat, a thumb, or a smear of mud.'},
-  {id:'drac',  t:'Dracula',             au:'Bram Stoker',            sur:'Stoker',     g:'Gothic',          y:1897, m:418, a:'#7A1F26', art:5, feat:true,  p:'Told in letters and diaries, a Transylvanian count moves to England to spread his curse, and a small band sets out to stop him.'},
-  {id:'worlds',t:'The War of the Worlds', au:'H. G. Wells',          sur:'Wells',      g:'Science fiction', y:1898, m:287, a:'#9A4423', art:1, feat:false, p:'Cylinders fall on the Surrey hills, Martian machines rise from them, and England’s cities empty before an enemy no army can hold.'},
-  {id:'gatsby',t:'The Great Gatsby',    au:'F. Scott Fitzgerald',    sur:'Fitzgerald', g:'Novel',           y:1925, m:180, a:'#8A6A1E', art:0, feat:true,  p:'On Long Island, the mysterious Jay Gatsby throws vast parties in the hope of winning back Daisy — across the bay and just out of reach.'},
+  {id:'pride', t:'Pride and Prejudice', au:'Jane Austen',            sur:'Austen',     g:'Novel',           y:1813, m:432, price:9.90,  a:'#3C6E8F', art:4, feat:false, p:'Elizabeth Bennet matches wits with the proud Mr Darcy across the drawing rooms of Regency England, as five sisters are steered toward marriage.'},
+  {id:'frank', t:'Frankenstein',        au:'Mary Shelley',           sur:'Shelley',    g:'Gothic',          y:1818, m:280, price:8.90,  a:'#2E7C7A', art:5, feat:true,  p:'Victor Frankenstein builds a living creature out of dead matter, then abandons it — and in time the creature comes looking for its maker.'},
+  {id:'eyre',  t:'Jane Eyre',           au:'Charlotte Brontë',       sur:'Brontë',     g:'Novel',           y:1847, m:532, price:10.90, a:'#5B5E88', art:3, feat:false, p:'An orphaned governess takes a post at Thornfield Hall and falls for its brooding master, who keeps a secret behind a locked door.'},
+  {id:'moby',  t:'Moby-Dick',           au:'Herman Melville',        sur:'Melville',   g:'Adventure',       y:1851, m:635, price:12.90, a:'#244C63', art:2, feat:true,  p:'Ishmael ships aboard the Pequod under Captain Ahab, whose hunt for the white whale that maimed him turns a voyage into a reckoning.'},
+  {id:'great', t:'Great Expectations',  au:'Charles Dickens',        sur:'Dickens',    g:'Novel',           y:1861, m:505, price:11.90, a:'#4F7E86', art:0, feat:false, p:'A blacksmith’s boy named Pip is raised to be a gentleman by an unknown benefactor, and learns at last what his fortune truly cost.'},
+  {id:'crime', t:'Crime and Punishment',au:'Fyodor Dostoevsky',      sur:'Dostoevsky',g:'Novel',           y:1866, m:671, price:12.90, a:'#3A5C78', art:5, feat:false, p:'A destitute former student murders a pawnbroker in St Petersburg, then is slowly unmade by the weight of his own conscience.'},
+  {id:'treas', t:'Treasure Island',     au:'Robert Louis Stevenson', sur:'Stevenson',  g:'Adventure',       y:1883, m:292, price:8.90,  a:'#2F7C93', art:2, feat:false, p:'Young Jim Hawkins finds a dead captain’s map and sails for buried gold, with the one-legged Long John Silver among the crew.'},
+  {id:'dorian',t:'The Picture of Dorian Gray', au:'Oscar Wilde',     sur:'Wilde',      g:'Gothic',          y:1890, m:254, price:9.90,  a:'#6A5E8C', art:4, feat:false, p:'A beautiful young man stays untouched by age and vice while his hidden portrait bears every mark of his corruption.'},
+  {id:'holmes',t:'The Adventures of Sherlock Holmes', au:'Arthur Conan Doyle', sur:'Doyle', g:'Stories',    y:1892, m:307, price:10.90, a:'#45707C', art:1, feat:false, p:'Twelve cases from Baker Street, in which the detective reads a whole life from a hat, a thumb, or a smear of mud.'},
+  {id:'drac',  t:'Dracula',             au:'Bram Stoker',            sur:'Stoker',     g:'Gothic',          y:1897, m:418, price:9.90,  a:'#8E2B22', art:5, feat:true,  cover:'covers/dracula.jpg', p:'Told in letters and diaries, a Transylvanian count moves to England to spread his curse, and a small band sets out to stop him.'},
+  {id:'worlds',t:'The War of the Worlds', au:'H. G. Wells',          sur:'Wells',      g:'Science fiction', y:1898, m:287, price:8.90,  a:'#6E6A5E', art:1, feat:false, cover:'covers/war-of-the-worlds.jpg', p:'Cylinders fall on the Surrey hills, Martian machines rise from them, and England’s cities empty before an enemy no army can hold.'},
+  {id:'gatsby',t:'The Great Gatsby',    au:'F. Scott Fitzgerald',    sur:'Fitzgerald', g:'Novel',           y:1925, m:180, price:9.90,  a:'#9A7B2E', art:0, feat:true,  p:'On Long Island, the mysterious Jay Gatsby throws vast parties in the hope of winning back Daisy — across the bay and just out of reach.'},
 ];
 const N = BOOKS.length, COPIES = 3, START = 3;
 const LIB='THE COMMONS LIBRARY', LIBSHORT='C·L';
@@ -215,9 +350,9 @@ const stage = $('stage'), shelf = $('shelf'), play = $('play'), cur = $('cur');
 const hx = h => { const n = parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255]; };
 const toHex = (r,g,b) => '#'+((1<<24)+(Math.round(r)<<16)+(Math.round(g)<<8)+Math.round(b)).toString(16).slice(1);
 const mix = (h,[tr,tg,tb],t) => { const [r,g,b]=hx(h); return toHex(r+(tr-r)*t,g+(tg-g)*t,b+(tb-b)*t); };
-const shade = (h,t) => mix(h,[26,22,17],t);
-const tint  = (h,t) => mix(h,[237,225,208],t);
-const CREAM = '#ECE4D1', INK = '#2A2016';
+const shade = (h,t) => mix(h,[14,34,42],t);
+const tint  = (h,t) => mix(h,[236,245,247],t);
+const CREAM = '#EEF3F4', INK = '#13303A';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 /* ---------- panel artwork (deterministic per book) ---------- */
@@ -258,6 +393,7 @@ function wrap(str, max){ const w=str.split(' '); const out=[]; let cur=''; for(c
 
 /* ---------- cover + spine SVG ---------- */
 function coverSVG(f){
+  if (f.cover) return `<img class="rc" src="${f.cover}" alt="${esc(f.t)} — ${esc(f.au)}">${f.feat?'<span class="rctag">Selected</span>':''}`;
   const a=f.a, dk=shade(a,.3), gid='g_'+f.id, cid='c_'+f.id, num=String(BOOKS.indexOf(f)+1).padStart(3,'0');
   const lines = wrap(f.t.toUpperCase(), 14);
   const fs = lines.length>=3?32:lines.length===2?42:48, lh=fs*1.05, top=lines.length>=3?556:574;
@@ -468,8 +604,11 @@ function openDetail() {
   const f = BOOKS[active];
   $('dT').textContent = f.t; $('dS').textContent = f.au.toUpperCase();
   $('dM').textContent = `${f.y} · ${f.g} · ${f.m} pp`; $('dP').textContent = f.p;
-  $('dC').textContent = `First published ${f.y}. Public-domain text — free to read and share.`;
-  pimg.setAttribute('href', 'data:image/svg+xml;utf8,' + encodeURIComponent(coverSVG(f)));
+  $('dC').textContent = `First published ${f.y}. This Commons Library edition — ${f.m} pp, with a new introduction.`;
+  $('dPrice').textContent = EUR(f.price);
+  $('readLink').href = 'https://www.gutenberg.org/ebooks/search/?query=' + encodeURIComponent(f.t + ' ' + f.au);
+  if (f.cover) { pimg.setAttribute('href', f.cover); pimg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); }
+  else { pimg.setAttribute('href', 'data:image/svg+xml;utf8,' + encodeURIComponent(coverSVG(f))); pimg.setAttribute('preserveAspectRatio', 'none'); }
   blobs.innerHTML = BLOBS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0" fill="#fff"/>`).join('');
   const cr = coverBox();
   detail.classList.add('show');
@@ -498,6 +637,100 @@ function closeDetail() {
 }
 $('close').onclick = closeDetail;
 detail.addEventListener('pointermove', () => cur.classList.remove('open', 'spine'));
+
+/* ---------- shop: basket, checkout, advisor (frosted panels) ---------- */
+const EUR = n => '€' + Number(n).toFixed(2);
+const bookById = id => BOOKS.find(b => b.id === id);
+let cart = [], promoRate = 0, promoName = '';
+const PROMOS = { WINTER25: .25, READMORE: .10, COMMONS15: .15 };
+
+const scrim = $('scrim'), panels = { cart: $('cart'), checkout: $('checkout'), advisor: $('advisor') };
+const anyPanelOpen = () => Object.values(panels).some(p => p.classList.contains('show'));
+function openPanel(name){ closePanels(true); panels[name].classList.add('show'); panels[name].setAttribute('aria-hidden','false'); scrim.classList.add('show'); }
+function closePanels(keepScrim){ Object.values(panels).forEach(p => { p.classList.remove('show'); p.setAttribute('aria-hidden','true'); }); if(!keepScrim) scrim.classList.remove('show'); }
+scrim.addEventListener('click', () => closePanels());
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closePanels()));
+
+const subtotal = () => cart.reduce((s,i) => s + bookById(i.id).price * i.qty, 0);
+const cartCount = () => cart.reduce((s,i) => s + i.qty, 0);
+const updateCartBtn = () => { $('cartN').textContent = cartCount(); };
+
+function addToCart(id){
+  const it = cart.find(i => i.id === id);
+  if (it) it.qty++; else cart.push({ id, qty: 1 });
+  renderCart(); updateCartBtn(); openPanel('cart');
+}
+function changeQty(id, d){
+  const it = cart.find(i => i.id === id); if (!it) return;
+  it.qty += d; if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+  renderCart(); updateCartBtn();
+}
+function renderCart(){
+  const L = $('cartList');
+  if (!cart.length) L.innerHTML = '<p class="empty">Your basket is empty.</p>';
+  else L.innerHTML = cart.map(it => { const b = bookById(it.id); return `
+    <div class="citem">
+      <div class="cmeta"><span class="ct">${esc(b.t)}</span><span class="ca lbl">${esc(b.au)}</span></div>
+      <div class="cqty"><button data-dec="${b.id}" aria-label="One fewer">−</button><span>${it.qty}</span><button data-inc="${b.id}" aria-label="One more">+</button></div>
+      <span class="cp">${EUR(b.price * it.qty)}</span>
+    </div>`; }).join('');
+  const disc = subtotal() * promoRate;
+  $('cartTotal').textContent = EUR(subtotal() - disc);
+  $('toCheckout').disabled = !cart.length;
+}
+$('cartList').addEventListener('click', e => {
+  const inc = e.target.getAttribute('data-inc'), dec = e.target.getAttribute('data-dec');
+  if (inc) changeQty(inc, 1); if (dec) changeQty(dec, -1);
+});
+$('cartBtn').onclick = () => { renderCart(); openPanel('cart'); };
+$('addCart').onclick = () => addToCart(BOOKS[active].id);
+$('askAdvice').onclick = () => { $('advR').textContent = ''; openPanel('advisor'); };
+
+$('promoApply').onclick = () => {
+  const code = $('promo').value.trim().toUpperCase();
+  if (PROMOS[code]) { promoRate = PROMOS[code]; promoName = code; $('promoMsg').textContent = `${code} applied — ${Math.round(promoRate*100)}% off`; }
+  else { promoRate = 0; promoName = ''; $('promoMsg').textContent = code ? 'Invalid code' : ''; }
+  renderCart();
+};
+
+$('toCheckout').onclick = () => { if (!cart.length) return; renderCoSum(); openPanel('checkout'); };
+function renderCoSum(){
+  const ship = parseFloat((document.querySelector('[name=ship]:checked') || {}).value || 0);
+  const sub = subtotal(), disc = sub * promoRate;
+  $('coSum').innerHTML =
+    cart.map(it => { const b = bookById(it.id); return `<div class="srow"><span>${esc(b.t)} ×${it.qty}</span><span>${EUR(b.price*it.qty)}</span></div>`; }).join('')
+    + `<div class="srow"><span>Subtotal</span><span>${EUR(sub)}</span></div>`
+    + (promoRate ? `<div class="srow disc"><span>Promo ${esc(promoName)}</span><span>−${EUR(disc)}</span></div>` : '')
+    + `<div class="srow"><span>Delivery</span><span>${ship ? EUR(ship) : 'Free'}</span></div>`
+    + `<div class="srow tot"><span>Total</span><span>${EUR(sub - disc + ship)}</span></div>`;
+}
+document.querySelectorAll('[name=ship]').forEach(r => r.addEventListener('change', renderCoSum));
+
+$('coForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target), first = (d.get('first') || '').toString().trim();
+  const ship = parseFloat(d.get('ship') || 0), total = subtotal() * (1 - promoRate) + ship, n = cartCount();
+  const onum = 'CL-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  $('coWrap').innerHTML = `<div class="conf">
+    <h3>Thank you, ${esc(first) || 'reader'}.</h3>
+    <p class="onum">Order ${onum}</p>
+    <p>Your ${n} book${n > 1 ? 's are' : ' is'} on the way. Total <strong>${EUR(total)}</strong>, paid by ${esc((d.get('pay') || 'card').toString())}.</p>
+    <p>A receipt would be sent to <em>${esc((d.get('email') || '').toString())}</em>.<br>Demo store — nothing was actually charged.</p>
+    <button class="pbtn lbl" data-close>Done</button>
+  </div>`;
+  $('coWrap').querySelector('[data-close]').addEventListener('click', () => closePanels());
+  cart = []; promoRate = 0; promoName = ''; updateCartBtn(); renderCart();
+});
+
+$('advChips').addEventListener('click', e => {
+  const id = e.target.getAttribute('data-rec'); if (!id) return;
+  const b = bookById(id), i = BOOKS.indexOf(b);
+  $('advR').textContent = `We’d suggest “${b.t}” by ${b.au}.`;
+  setTimeout(() => { closePanels(); jumpTo(i); setTimeout(openDetail, 720); }, 700);
+});
+
+addEventListener('keydown', e => { if (e.key === 'Escape' && anyPanelOpen()) closePanels(); });
+updateCartBtn(); renderCart();
 })();
 </script>
 </body>
