@@ -1,6 +1,6 @@
 import './base.css';
 import './gateaux.css';
-import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, reduce } from './smooth.js';
+import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, initPageTransitions, initTheme, reduce } from './smooth.js';
 
 /* ---- images: imported so Vite hashes & bundles them ---- */
 import applecake from './assets/gateaux/applecake.webp';
@@ -19,6 +19,8 @@ gsap.utils.toArray('.hero-art').forEach((a) => a.setAttribute('data-speed', '0.9
 
 const smoother = initSmoother();
 initCursor();
+initTheme({ key: 'theme-gateaux' });
+initPageTransitions({ bg: document.documentElement.getAttribute('data-theme') === 'alt' ? '#15100b' : '#f3ece0' });
 
 /* hero heading hidden until preloader lifts */
 gsap.set('.hero h1', { autoAlpha: reduce ? 1 : 0 });

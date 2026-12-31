@@ -40,3 +40,14 @@ img,svg{display:block;max-width:100%}
 body.has-cursor{cursor:none}
 body.has-cursor a,body.has-cursor button,body.has-cursor input,body.has-cursor select{cursor:none}
 @media (pointer:coarse){.cursor-ring,.cursor-dot{display:none}}
+
+/* ============ Page transition curtain ============ */
+.page-curtain{position:fixed;inset:0;z-index:10050;transform:translateY(100%);pointer-events:none;will-change:transform}
+
+/* ============ Theme toggle ============ */
+.theme-toggle{position:fixed;left:18px;bottom:18px;z-index:9500;width:46px;height:46px;border-radius:50%;
+  border:1px solid currentColor;background:transparent;color:inherit;display:grid;place-items:center;
+  cursor:pointer;font-size:17px;line-height:1;opacity:.72;transition:opacity .3s,transform .3s,background .3s}
+.theme-toggle:hover{opacity:1;transform:translateY(-2px)}
+body.has-cursor .theme-toggle{cursor:none}
+@media (max-width:560px){.theme-toggle{width:42px;height:42px;left:14px;bottom:14px}}

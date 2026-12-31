@@ -13,7 +13,9 @@ d'animation que les sites originaux** — **GSAP** (ScrollSmoother + SplitText +
 | `/gateaux/` | **DOT.** (mini-gâteaux, éditorial) | Vraies photos, **scènes épinglées**, ScrollSmoother, SplitText, storytelling au scroll |
 
 **Mises en scène partagées** (dans `src/smooth.js`) : **préchargeur** (compteur + rideau),
-**curseur personnalisé** (anneau réactif, auto-désactivé sur tactile), révélations et parallax au scroll.
+**curseur personnalisé** (anneau réactif, auto-désactivé sur tactile), **transitions entre pages**
+(rideau à la navigation + entrée rapide), **mode clair/sombre** (bouton en bas à gauche, mémorisé ;
+défaut = thème natif de chaque site : tailleur sombre, DOT. clair), révélations et parallax au scroll.
 
 ## Prérequis
 

@@ -1,6 +1,6 @@
 import './base.css';
 import './tailleur.css';
-import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, reduce } from './smooth.js';
+import { gsap, ScrollTrigger, initSmoother, revealOnScroll, riseHeading, marquee, runPreloader, initCursor, initPageTransitions, initTheme, reduce } from './smooth.js';
 
 /* ===== REAL SPLINE SCENE =====
    Remplace par TA scène exportée depuis Spline :
@@ -12,6 +12,8 @@ const VIEWER_SRC = 'https://unpkg.com/@splinetool/viewer@2.0.75/build/spline-vie
 
 const smoother = initSmoother();
 initCursor();
+initTheme({ key: 'theme-tailleur' });
+initPageTransitions({ bg: document.documentElement.getAttribute('data-theme') === 'alt' ? '#efe7d9' : '#070503' });
 
 /* hero text hidden until the preloader lifts */
 gsap.set('#heroTitle', { autoAlpha: reduce ? 1 : 0 });
