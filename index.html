@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daily Brew — Café livré à Niamey</title>
+<meta name="claude:search" content="Daily Brew est un site de commande et de livraison de café à Niamey. On parcourt une carte de cafés et pâtisseries avec de vraies photos, on compose sa boisson (taille, lait, sucre, suppléments), on l'ajoute au panier, puis on commande en indiquant nom, téléphone, quartier et créneau de livraison. Paiement par Mobile Money (Airtel, Moov, Zamani) ou à la livraison. Boutique en ligne / e-commerce café, prix en FCFA.">
 <meta name="description" content="Commandez votre café à Niamey et faites-vous livrer. Composez votre boisson, payez par Mobile Money ou à la livraison.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,7 +408,7 @@ footer a:hover{color:#fff}
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const fmt = n => n.toLocaleString('fr-FR') + ' FCFA';
-  const IMG = (id, w, h) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=72`;
+  const IMG = (id) => `images/${id}.jpg`;
   $('#yr').textContent = new Date().getFullYear();
 
   // ---------- data ----------
