@@ -217,6 +217,17 @@
   .accord-sugg{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
   .accord-sugg .card{break-inside:auto; margin:0}
   @media(max-width:560px){ .accord-sugg{grid-template-columns:1fr 1fr} }
+  .try-ctrl{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+  .try-ctrl select{font:inherit; font-size:13px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink)}
+  .try-size{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted)}
+  .try-size input{accent-color:var(--accent)}
+  .try-cut{font-size:12.5px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 13px; cursor:pointer; color:var(--ink)}
+  .try-cut[aria-pressed=false]{color:var(--muted); background:#f3ece6}
+  .try-stage{position:relative; width:100%; max-width:360px; aspect-ratio:3/4; margin:0 auto; border-radius:16px; overflow:hidden; background:#faf7f3; border:1px solid var(--line); touch-action:none; user-select:none; -webkit-user-select:none}
+  .try-model{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; pointer-events:none}
+  .try-bag{position:absolute; width:26%; left:60%; top:56%; transform:translate(-50%,-50%); cursor:grab; filter:drop-shadow(0 8px 16px rgba(0,0,0,.3)); touch-action:none}
+  .try-bag:active{cursor:grabbing}
+  .try-hint{font-size:12px; color:var(--muted); text-align:center; margin:10px 0 0}
 
   /* ---------- Boutique ---------- */
   .shop{display:grid; gap:26px; grid-template-columns:1fr}
@@ -437,6 +448,19 @@
         <div>
           <strong style="display:block;margin-bottom:12px">Nos suggestions pour cet accessoire</strong>
           <div class="accord-sugg" id="accordGrid"></div>
+          <div class="tryon" id="tryon" style="display:none">
+            <strong style="display:block;margin:20px 0 8px">Essayage — posez votre sac sur le mannequin</strong>
+            <div class="try-ctrl">
+              <select id="tryModel" aria-label="Choisir le mannequin"></select>
+              <label class="try-size">Taille <input type="range" id="trySize" min="12" max="58" value="26"></label>
+              <button type="button" class="try-cut" id="tryCut" aria-pressed="true">Fond du sac retiré</button>
+            </div>
+            <div class="try-stage" id="tryStage">
+              <img class="try-model" id="tryModelImg" alt="Mannequin">
+              <img class="try-bag" id="tryBag" alt="Votre sac" draggable="false">
+            </div>
+            <p class="try-hint">Glissez le sac jusque sur la main du mannequin. Réglez la taille avec le curseur.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -785,6 +809,7 @@
     bagColor=null;
     document.getElementById('chosen').style.display='none';
     document.getElementById('bagPhoto').value='';
+    bagOrigUrl=null; bagCutUrl=null; document.getElementById('tryon').style.display='none';
     Array.prototype.forEach.call(document.getElementById('bagSw').children,function(x){x.classList.remove('sel')});
     renderAccord();
   }
@@ -800,7 +825,8 @@
       var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0')}).join('');
       Array.prototype.forEach.call(document.getElementById('bagSw').children,function(x){x.classList.remove('sel')});
       setBag(hex,url);
-      toast('Couleur dominante extraite de votre photo');
+      prepareBagTryon(url);
+      toast('Essayez votre sac sur le mannequin 👜');
     };
     img.onerror=function(){ toast('Image illisible, réessayez'); };
     img.src=url;
@@ -813,11 +839,76 @@
       var score = matchMode==='ton' ? dist : Math.abs(180-dist); // contraste: proche de 180°
       return {p:p,score:score};
     }).sort(function(a,b){return a.score-b.score}).slice(0,3);
+    lastRanked=ranked.map(function(r){return r.p});
     g.innerHTML=ranked.map(function(r){return cardHTML(r.p)}).join('');
     Array.prototype.forEach.call(g.querySelectorAll('.card'),function(c){
       c.addEventListener('click',function(){openProduct(c.getAttribute('data-id'))});
     });
+    if(bagOrigUrl) refreshTryModels();
   }
+
+  /* ----- Essayage de l'accessoire sur le mannequin ----- */
+  var lastRanked=[], bagOrigUrl=null, bagCutUrl=null, bagCutOn=true;
+  var tryon=document.getElementById('tryon'), tryStage=document.getElementById('tryStage'),
+      tryBag=document.getElementById('tryBag'), tryModelImg=document.getElementById('tryModelImg'),
+      tryModelSel=document.getElementById('tryModel'), trySize=document.getElementById('trySize'),
+      tryCutBtn=document.getElementById('tryCut');
+  var bagPos={x:60,y:56}, bagW=26;
+  function autoCutBag(url,cb){
+    var im=new Image(); im.onload=function(){
+      var mx=360, s=Math.min(1,mx/Math.max(im.width,im.height));
+      var w=Math.max(1,Math.round(im.width*s)), h=Math.max(1,Math.round(im.height*s));
+      var cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      var cx=cv.getContext('2d'); cx.drawImage(im,0,0,w,h);
+      var id; try{ id=cx.getImageData(0,0,w,h); }catch(e){ cb(url); return; }
+      var d=id.data, br=0,bg=0,bb=0,bn=0;
+      function samp(i){ br+=d[i];bg+=d[i+1];bb+=d[i+2];bn++; }
+      for(var x=0;x<w;x++){ samp(x*4); samp(((h-1)*w+x)*4); }
+      for(var y=0;y<h;y++){ samp((y*w)*4); samp((y*w+w-1)*4); }
+      br/=bn;bg/=bn;bb/=bn;
+      var seen=new Uint8Array(w*h), st=[];
+      function near(i){ var dr=d[i]-br,dg=d[i+1]-bg,db=d[i+2]-bb; return (dr*dr+dg*dg+db*db) < 46*46*3; }
+      function push(p){ if(p<0||p>=w*h||seen[p])return; seen[p]=1; st.push(p); }
+      for(var x2=0;x2<w;x2++){ push(x2); push((h-1)*w+x2); }
+      for(var y2=0;y2<h;y2++){ push(y2*w); push(y2*w+w-1); }
+      while(st.length){ var p=st.pop(), i=p*4; if(!near(i))continue; d[i+3]=0;
+        var px=p%w, py=(p-px)/w;
+        if(px>0)push(p-1); if(px<w-1)push(p+1); if(py>0)push(p-w); if(py<h-1)push(p+w);
+      }
+      cx.putImageData(id,0,0);
+      try{ cb(cv.toDataURL('image/png')); }catch(e){ cb(url); }
+    };
+    im.onerror=function(){ cb(url); };
+    im.src=url;
+  }
+  function applyBag(){ tryBag.style.left=bagPos.x+'%'; tryBag.style.top=bagPos.y+'%'; tryBag.style.width=bagW+'%'; }
+  function setTryModel(id){ var p=byId(id); if(p) tryModelImg.src=p.shot||p.img; }
+  function refreshTryModels(){
+    if(!lastRanked.length) return;
+    var cur=tryModelSel.value;
+    tryModelSel.innerHTML=lastRanked.map(function(p){return '<option value="'+p.id+'">'+p.name+'</option>'}).join('');
+    var pick=lastRanked.filter(function(p){return p.id===cur})[0]||lastRanked[0];
+    tryModelSel.value=pick.id; setTryModel(pick.id);
+  }
+  function prepareBagTryon(url){
+    bagOrigUrl=url; tryBag.src=url;
+    autoCutBag(url,function(cut){ bagCutUrl=cut; if(bagCutOn) tryBag.src=cut; });
+    bagCutOn=true; tryCutBtn.setAttribute('aria-pressed','true'); tryCutBtn.textContent='Fond du sac retiré';
+    bagPos={x:60,y:56}; bagW=parseInt(trySize.value,10)||26; applyBag();
+    refreshTryModels(); tryon.style.display='block';
+  }
+  tryModelSel.addEventListener('change',function(){ setTryModel(tryModelSel.value); });
+  trySize.addEventListener('input',function(){ bagW=parseInt(trySize.value,10); applyBag(); });
+  tryCutBtn.addEventListener('click',function(){ bagCutOn=!bagCutOn; tryBag.src=bagCutOn?(bagCutUrl||bagOrigUrl):bagOrigUrl;
+    tryCutBtn.setAttribute('aria-pressed',bagCutOn?'true':'false'); tryCutBtn.textContent=bagCutOn?'Fond du sac retiré':'Fond du sac gardé'; });
+  (function(){
+    var drag=false;
+    function pt(e){ var r=tryStage.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*100, y:(e.clientY-r.top)/r.height*100}; }
+    tryBag.addEventListener('pointerdown',function(e){ drag=true; try{tryBag.setPointerCapture(e.pointerId)}catch(_){ } e.preventDefault(); });
+    tryBag.addEventListener('pointermove',function(e){ if(!drag)return; var q=pt(e); bagPos.x=Math.max(6,Math.min(94,q.x)); bagPos.y=Math.max(8,Math.min(94,q.y)); applyBag(); });
+    function up(){ drag=false; }
+    tryBag.addEventListener('pointerup',up); tryBag.addEventListener('pointercancel',up);
+  })();
 
   /* ========== BOUTIQUE ========== */
   document.getElementById('shopWa').href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Bonjour NÀYA 👋, j'aimerais des informations sur la boutique.");
