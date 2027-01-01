@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Commons Library — Public-Domain Classics</title>
-<meta name="claude:search" content="An interactive bookshop for public-domain classic novels, built as a rotating 3D wheel of book jackets along an 1810–1930 timeline that you drag or arrow through. It has an icy frosted-glass look. Click a book for its summary, author, price and date, add it to a basket, apply a promo code, and check out through a demo order form, or ask a librarian for a recommendation. Features real first-edition covers of Dracula and The War of the Worlds.">
+<title>La Bibliothèque Commune — Classiques du domaine public</title>
+<meta name="claude:search" content="Une librairie interactive de romans classiques du domaine public, présentée comme une roue 3D de couvertures qui tourne le long d'une frise chronologique de 1810 à 1930, que l'on fait défiler à la souris ou aux flèches. L'ensemble a un look glacé en verre dépoli. On clique sur un livre pour son résumé, son auteur, son prix et sa date, on l'ajoute au panier, on applique un code promo et on passe commande via un formulaire de démonstration, ou l'on demande conseil à un libraire. Couvertures réelles des premières éditions de Dracula et de La Guerre des mondes.">
 
 <style>
 :root{
@@ -204,16 +204,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="grain"></div>
 
 <header class="top">
-  <a class="brand lbl" href="#" aria-label="The Commons Library, public-domain classics"><span>The Commons Library</span><i></i><span>Public-Domain Classics</span></a>
-  <nav class="nav lbl" aria-label="Main"><a href="#">Shelf</a><a href="#">About</a><a href="#">Index</a><button class="cartbtn" id="cartBtn" aria-label="Open basket">Basket <span id="cartN">0</span></button><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
+  <a class="brand lbl" href="#" aria-label="La Bibliothèque Commune, classiques du domaine public"><span>La Bibliothèque Commune</span><i></i><span>Classiques du domaine public</span></a>
+  <nav class="nav lbl" aria-label="Principal"><a href="#">Rayon</a><a href="#">À propos</a><a href="#">Index</a><button class="cartbtn" id="cartBtn" aria-label="Ouvrir le panier">Panier <span id="cartN">0</span></button><button class="burger" aria-label="Menu"><i></i><i></i></button></nav>
 </header>
 
-<div class="ghost l" aria-hidden="true">Classics</div>
-<div class="ghost r" aria-hidden="true">Library</div>
+<div class="ghost l" aria-hidden="true">Classiques</div>
+<div class="ghost r" aria-hidden="true">Commune</div>
 
 <div class="floor" aria-hidden="true"></div>
-<section class="shelf" id="shelf" aria-label="Bibliography shelf"><div class="stage" id="stage"></div></section>
-<button class="play" id="play" aria-label="Open book"><svg viewBox="0 0 13 13"><path d="M6.5 2C5 .9 2.8.6 1 1v10c1.8-.4 4-.1 5.5 1 1.5-1.1 3.7-1.4 5.5-1V1C10.2.6 8 .9 6.5 2V2z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6.5 2v10" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+<section class="shelf" id="shelf" aria-label="Rayon de la bibliothèque"><div class="stage" id="stage"></div></section>
+<button class="play" id="play" aria-label="Ouvrir le livre"><svg viewBox="0 0 13 13"><path d="M6.5 2C5 .9 2.8.6 1 1v10c1.8-.4 4-.1 5.5 1 1.5-1.1 3.7-1.4 5.5-1V1C10.2.6 8 .9 6.5 2V2z" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6.5 2v10" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
 
 <div class="cap" aria-live="polite">
   <span class="ln t" id="capT"></span>
@@ -222,32 +222,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <span class="ln y" id="capY"></span>
 </div>
 
-<button class="arrow l" id="prev" aria-label="Previous book"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
-<button class="arrow r" id="next" aria-label="Next book"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="arrow l" id="prev" aria-label="Livre précédent"><svg viewBox="0 0 24 12"><path d="M6 1L1 6l5 5M1 6h23" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+<button class="arrow r" id="next" aria-label="Livre suivant"><svg viewBox="0 0 24 12"><path d="M18 1l5 5-5 5M23 6H0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
 
-<div class="time" id="time" aria-label="Timeline"><span class="line"></span><span class="dot" id="tdot"></span><span class="hit" id="thit"></span></div>
+<div class="time" id="time" aria-label="Frise chronologique"><span class="line"></span><span class="dot" id="tdot"></span><span class="hit" id="thit"></span></div>
 
 <footer class="foot">
-  <span class="lbl">Public domain — free to read &amp; share</span>
-  <span class="lbl"><a href="#">The Commons</a> / <a href="#">Library</a></span>
+  <span class="lbl">Domaine public — libre de lire &amp; partager</span>
+  <span class="lbl"><a href="#">La Bibliothèque</a> / <a href="#">Commune</a></span>
 </footer>
 
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Book detail">
-  <button class="close box lbl" id="close">Close</button>
-  <div class="dbrand brand lbl"><span>Commons</span><i></i><span>Library</span></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Détail du livre">
+  <button class="close box lbl" id="close">Fermer</button>
+  <div class="dbrand brand lbl"><span>Bibliothèque</span><i></i><span>Commune</span></div>
   <div class="txtcol">
     <span class="ln s lbl"><span id="dS"></span></span>
     <h2><span class="ln"><span id="dT"></span></span></h2>
     <span class="ln meta lbl"><span id="dM"></span></span>
     <p class="syn"><span class="ln"><span id="dP"></span></span></p>
-    <span class="ln credit"><span id="dC">First edition, with a new introduction.</span></span>
+    <span class="ln credit"><span id="dC">Première édition, avec une nouvelle introduction.</span></span>
     <div class="buyrow">
       <span class="price" id="dPrice">€0.00</span>
-      <button class="watch lbl primary" id="addCart">Add to basket</button>
+      <button class="watch lbl primary" id="addCart">Ajouter au panier</button>
     </div>
     <div class="buyrow sub">
-      <a class="link lbl" id="readLink" href="#" target="_blank" rel="noopener">Read the free text</a>
-      <button class="link lbl" id="askAdvice" type="button">Ask a librarian</button>
+      <a class="link lbl" id="readLink" href="#" target="_blank" rel="noopener">Lire le texte gratuit</a>
+      <button class="link lbl" id="askAdvice" type="button">Demander conseil</button>
     </div>
   </div>
   <div class="poster">
@@ -267,80 +267,80 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
-<aside class="panel" id="cart" aria-label="Basket" aria-hidden="true">
-  <div class="phead"><span class="lbl">Your basket</span><button class="pclose link lbl" data-close>Close</button></div>
+<aside class="panel" id="cart" aria-label="Panier" aria-hidden="true">
+  <div class="phead"><span class="lbl">Votre panier</span><button class="pclose link lbl" data-close>Fermer</button></div>
   <div class="pbody" id="cartList"></div>
   <div class="pfoot">
-    <div class="promo"><input id="promo" placeholder="Promo code" aria-label="Promo code"><button class="lbl" id="promoApply">Apply</button></div>
+    <div class="promo"><input id="promo" placeholder="Code promo" aria-label="Code promo"><button class="lbl" id="promoApply">Appliquer</button></div>
     <div class="prow"><span class="lbl" id="promoMsg"></span></div>
     <div class="prow total"><span class="lbl">Total</span><span id="cartTotal">€0.00</span></div>
-    <button class="pbtn lbl" id="toCheckout">Checkout</button>
+    <button class="pbtn lbl" id="toCheckout">Commander</button>
   </div>
 </aside>
 
-<aside class="panel wide" id="checkout" aria-label="Checkout" aria-hidden="true">
-  <div class="phead"><span class="lbl">Checkout</span><button class="pclose link lbl" data-close>Close</button></div>
+<aside class="panel wide" id="checkout" aria-label="Commande" aria-hidden="true">
+  <div class="phead"><span class="lbl">Commande</span><button class="pclose link lbl" data-close>Fermer</button></div>
   <div class="pbody" id="coWrap">
     <form class="form" id="coForm" style="display:flex;flex-direction:column;gap:14px">
-      <div class="frow2"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" required autocomplete="family-name"></label></div>
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      <label>Delivery address<input name="addr" required autocomplete="street-address"></label>
-      <div class="frow2"><label>City<input name="city" required></label><label>Postcode<input name="zip" required></label></div>
-      <label>Country<input name="country" value="France" required></label>
-      <fieldset><legend>Delivery</legend>
-        <label class="opt"><input type="radio" name="ship" value="0" checked> Standard — free · 3–5 days</label>
-        <label class="opt"><input type="radio" name="ship" value="6.9"> Express — €6.90 · next day</label>
+      <div class="frow2"><label>Prénom<input name="first" required autocomplete="given-name"></label><label>Nom<input name="last" required autocomplete="family-name"></label></div>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Adresse de livraison<input name="addr" required autocomplete="street-address"></label>
+      <div class="frow2"><label>Ville<input name="city" required></label><label>Code postal<input name="zip" required></label></div>
+      <label>Pays<input name="country" value="France" required></label>
+      <fieldset><legend>Livraison</legend>
+        <label class="opt"><input type="radio" name="ship" value="0" checked> Standard — gratuite · 3–5 jours</label>
+        <label class="opt"><input type="radio" name="ship" value="6.9"> Express — 6,90 € · lendemain</label>
       </fieldset>
-      <fieldset><legend>Payment</legend>
-        <label class="opt"><input type="radio" name="pay" value="card" checked> Card</label>
-        <label class="opt"><input type="radio" name="pay" value="paypal"> PayPal</label>
-        <label class="opt"><input type="radio" name="pay" value="cod"> Cash on delivery</label>
+      <fieldset><legend>Paiement</legend>
+        <label class="opt"><input type="radio" name="pay" value="carte" checked> Carte bancaire</label>
+        <label class="opt"><input type="radio" name="pay" value="PayPal"> PayPal</label>
+        <label class="opt"><input type="radio" name="pay" value="à la livraison"> Paiement à la livraison</label>
       </fieldset>
       <div class="cosum" id="coSum"></div>
-      <p class="demo lbl">Demo store — no real payment is taken.</p>
-      <button class="pbtn lbl" type="submit">Place order</button>
+      <p class="demo lbl">Boutique de démonstration — aucun paiement réel n'est prélevé.</p>
+      <button class="pbtn lbl" type="submit">Passer la commande</button>
     </form>
   </div>
 </aside>
 
-<aside class="panel" id="advisor" aria-label="Ask a librarian" aria-hidden="true">
-  <div class="phead"><span class="lbl">Ask a librarian</span><button class="pclose link lbl" data-close>Close</button></div>
+<aside class="panel" id="advisor" aria-label="Demander conseil" aria-hidden="true">
+  <div class="phead"><span class="lbl">Demander conseil</span><button class="pclose link lbl" data-close>Fermer</button></div>
   <div class="pbody">
-    <p class="adv-q">What are you in the mood for?</p>
+    <p class="adv-q">Vous avez envie de quoi ?</p>
     <div class="chips" id="advChips">
-      <button data-rec="moby">An adventure at sea</button>
-      <button data-rec="drac">A ghost story</button>
-      <button data-rec="gatsby">Something short</button>
-      <button data-rec="holmes">A mystery</button>
-      <button data-rec="pride">A love story</button>
-      <button data-rec="crime">A big Russian novel</button>
-      <button data-rec="worlds">Science fiction</button>
-      <button data-rec="eyre">A classic everyone's read</button>
+      <button data-rec="moby">Une aventure en mer</button>
+      <button data-rec="drac">Une histoire de fantômes</button>
+      <button data-rec="gatsby">Quelque chose de court</button>
+      <button data-rec="holmes">Une énigme</button>
+      <button data-rec="pride">Une histoire d'amour</button>
+      <button data-rec="crime">Un grand roman russe</button>
+      <button data-rec="worlds">De la science-fiction</button>
+      <button data-rec="eyre">Un classique que tout le monde a lu</button>
     </div>
     <p class="adv-r" id="advR"></p>
   </div>
 </aside>
 
-<div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">READ</span></div>
+<div class="cur" id="cur"><span class="ring"></span><span class="dot"></span><span class="txt">LIRE</span></div>
 
 <script>
 (() => {
 const BOOKS = [
-  {id:'pride', t:'Pride and Prejudice', au:'Jane Austen',            sur:'Austen',     g:'Novel',           y:1813, m:432, price:9.90,  a:'#3C6E8F', art:4, feat:false, p:'Elizabeth Bennet matches wits with the proud Mr Darcy across the drawing rooms of Regency England, as five sisters are steered toward marriage.'},
-  {id:'frank', t:'Frankenstein',        au:'Mary Shelley',           sur:'Shelley',    g:'Gothic',          y:1818, m:280, price:8.90,  a:'#2E7C7A', art:5, feat:true,  p:'Victor Frankenstein builds a living creature out of dead matter, then abandons it — and in time the creature comes looking for its maker.'},
-  {id:'eyre',  t:'Jane Eyre',           au:'Charlotte Brontë',       sur:'Brontë',     g:'Novel',           y:1847, m:532, price:10.90, a:'#5B5E88', art:3, feat:false, p:'An orphaned governess takes a post at Thornfield Hall and falls for its brooding master, who keeps a secret behind a locked door.'},
-  {id:'moby',  t:'Moby-Dick',           au:'Herman Melville',        sur:'Melville',   g:'Adventure',       y:1851, m:635, price:12.90, a:'#244C63', art:2, feat:true,  p:'Ishmael ships aboard the Pequod under Captain Ahab, whose hunt for the white whale that maimed him turns a voyage into a reckoning.'},
-  {id:'great', t:'Great Expectations',  au:'Charles Dickens',        sur:'Dickens',    g:'Novel',           y:1861, m:505, price:11.90, a:'#4F7E86', art:0, feat:false, p:'A blacksmith’s boy named Pip is raised to be a gentleman by an unknown benefactor, and learns at last what his fortune truly cost.'},
-  {id:'crime', t:'Crime and Punishment',au:'Fyodor Dostoevsky',      sur:'Dostoevsky',g:'Novel',           y:1866, m:671, price:12.90, a:'#3A5C78', art:5, feat:false, p:'A destitute former student murders a pawnbroker in St Petersburg, then is slowly unmade by the weight of his own conscience.'},
-  {id:'treas', t:'Treasure Island',     au:'Robert Louis Stevenson', sur:'Stevenson',  g:'Adventure',       y:1883, m:292, price:8.90,  a:'#2F7C93', art:2, feat:false, p:'Young Jim Hawkins finds a dead captain’s map and sails for buried gold, with the one-legged Long John Silver among the crew.'},
-  {id:'dorian',t:'The Picture of Dorian Gray', au:'Oscar Wilde',     sur:'Wilde',      g:'Gothic',          y:1890, m:254, price:9.90,  a:'#6A5E8C', art:4, feat:false, p:'A beautiful young man stays untouched by age and vice while his hidden portrait bears every mark of his corruption.'},
-  {id:'holmes',t:'The Adventures of Sherlock Holmes', au:'Arthur Conan Doyle', sur:'Doyle', g:'Stories',    y:1892, m:307, price:10.90, a:'#45707C', art:1, feat:false, p:'Twelve cases from Baker Street, in which the detective reads a whole life from a hat, a thumb, or a smear of mud.'},
-  {id:'drac',  t:'Dracula',             au:'Bram Stoker',            sur:'Stoker',     g:'Gothic',          y:1897, m:418, price:9.90,  a:'#8E2B22', art:5, feat:true,  cover:'covers/dracula.jpg', p:'Told in letters and diaries, a Transylvanian count moves to England to spread his curse, and a small band sets out to stop him.'},
-  {id:'worlds',t:'The War of the Worlds', au:'H. G. Wells',          sur:'Wells',      g:'Science fiction', y:1898, m:287, price:8.90,  a:'#6E6A5E', art:1, feat:false, cover:'covers/war-of-the-worlds.jpg', p:'Cylinders fall on the Surrey hills, Martian machines rise from them, and England’s cities empty before an enemy no army can hold.'},
-  {id:'gatsby',t:'The Great Gatsby',    au:'F. Scott Fitzgerald',    sur:'Fitzgerald', g:'Novel',           y:1925, m:180, price:9.90,  a:'#9A7B2E', art:0, feat:true,  p:'On Long Island, the mysterious Jay Gatsby throws vast parties in the hope of winning back Daisy — across the bay and just out of reach.'},
+  {id:'pride', t:'Pride and Prejudice', au:'Jane Austen',            sur:'Austen',     g:'Roman',           y:1813, m:432, price:9.90,  a:'#3C6E8F', art:4, feat:false, p:'Elizabeth Bennet croise le fer avec l’orgueilleux Mr Darcy dans les salons de l’Angleterre de la Régence, tandis que cinq sœurs sont poussées vers le mariage.'},
+  {id:'frank', t:'Frankenstein',        au:'Mary Shelley',           sur:'Shelley',    g:'Gothique',        y:1818, m:280, price:8.90,  a:'#2E7C7A', art:5, feat:true,  p:'Victor Frankenstein façonne une créature vivante à partir de matière morte, puis l’abandonne — et le temps venu, la créature revient chercher son créateur.'},
+  {id:'eyre',  t:'Jane Eyre',           au:'Charlotte Brontë',       sur:'Brontë',     g:'Roman',           y:1847, m:532, price:10.90, a:'#5B5E88', art:3, feat:false, p:'Une gouvernante orpheline prend un poste à Thornfield Hall et s’éprend de son maître tourmenté, qui cache un secret derrière une porte verrouillée.'},
+  {id:'moby',  t:'Moby-Dick',           au:'Herman Melville',        sur:'Melville',   g:'Aventure',        y:1851, m:635, price:12.90, a:'#244C63', art:2, feat:true,  p:'Ishmael embarque sur le Pequod sous les ordres du capitaine Achab, dont la chasse à la baleine blanche qui l’a mutilé transforme le voyage en règlement de comptes.'},
+  {id:'great', t:'Great Expectations',  au:'Charles Dickens',        sur:'Dickens',    g:'Roman',           y:1861, m:505, price:11.90, a:'#4F7E86', art:0, feat:false, p:'Pip, le fils d’un forgeron, est élevé pour devenir un gentleman par un bienfaiteur inconnu, et découvre enfin ce que sa fortune lui a vraiment coûté.'},
+  {id:'crime', t:'Crime and Punishment',au:'Fyodor Dostoevsky',      sur:'Dostoevsky',g:'Roman',           y:1866, m:671, price:12.90, a:'#3A5C78', art:5, feat:false, p:'Un ancien étudiant sans le sou assassine une usurière à Saint-Pétersbourg, puis se défait peu à peu sous le poids de sa propre conscience.'},
+  {id:'treas', t:'Treasure Island',     au:'Robert Louis Stevenson', sur:'Stevenson',  g:'Aventure',        y:1883, m:292, price:8.90,  a:'#2F7C93', art:2, feat:false, p:'Le jeune Jim Hawkins trouve la carte d’un capitaine mort et met le cap sur un trésor enfoui, avec Long John Silver, le pirate unijambiste, parmi l’équipage.'},
+  {id:'dorian',t:'The Picture of Dorian Gray', au:'Oscar Wilde',     sur:'Wilde',      g:'Gothique',        y:1890, m:254, price:9.90,  a:'#6A5E8C', art:4, feat:false, p:'Un beau jeune homme reste intact face à l’âge et au vice, tandis que son portrait caché porte chaque marque de sa corruption.'},
+  {id:'holmes',t:'The Adventures of Sherlock Holmes', au:'Arthur Conan Doyle', sur:'Doyle', g:'Nouvelles',  y:1892, m:307, price:10.90, a:'#45707C', art:1, feat:false, p:'Douze affaires menées depuis Baker Street, où le détective lit toute une vie dans un chapeau, un pouce ou une trace de boue.'},
+  {id:'drac',  t:'Dracula',             au:'Bram Stoker',            sur:'Stoker',     g:'Gothique',        y:1897, m:418, price:9.90,  a:'#8E2B22', art:5, feat:true,  cover:'covers/dracula.jpg', p:'Raconté en lettres et en journaux intimes, un comte de Transylvanie s’installe en Angleterre pour y répandre sa malédiction, et une petite bande se lance à sa poursuite.'},
+  {id:'worlds',t:'The War of the Worlds', au:'H. G. Wells',          sur:'Wells',      g:'Science-fiction', y:1898, m:287, price:8.90,  a:'#6E6A5E', art:1, feat:false, cover:'covers/war-of-the-worlds.jpg', p:'Des cylindres s’abattent sur les collines du Surrey, des machines martiennes s’en élèvent, et les villes d’Angleterre se vident devant un ennemi qu’aucune armée ne peut arrêter.'},
+  {id:'gatsby',t:'The Great Gatsby',    au:'F. Scott Fitzgerald',    sur:'Fitzgerald', g:'Roman',           y:1925, m:180, price:9.90,  a:'#9A7B2E', art:0, feat:true,  p:'À Long Island, le mystérieux Jay Gatsby donne des fêtes somptueuses dans l’espoir de reconquérir Daisy — de l’autre côté de la baie, juste hors d’atteinte.'},
 ];
 const N = BOOKS.length, COPIES = 3, START = 3;
-const LIB='THE COMMONS LIBRARY', LIBSHORT='C·L';
+const LIB='LA BIBLIOTHÈQUE COMMUNE', LIBSHORT='B·C';
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
@@ -393,7 +393,7 @@ function wrap(str, max){ const w=str.split(' '); const out=[]; let cur=''; for(c
 
 /* ---------- cover + spine SVG ---------- */
 function coverSVG(f){
-  if (f.cover) return `<img class="rc" src="${f.cover}" alt="${esc(f.t)} — ${esc(f.au)}">${f.feat?'<span class="rctag">Selected</span>':''}`;
+  if (f.cover) return `<img class="rc" src="${f.cover}" alt="${esc(f.t)} — ${esc(f.au)}">${f.feat?'<span class="rctag">Sélection</span>':''}`;
   const a=f.a, dk=shade(a,.3), gid='g_'+f.id, cid='c_'+f.id, num=String(BOOKS.indexOf(f)+1).padStart(3,'0');
   const lines = wrap(f.t.toUpperCase(), 14);
   const fs = lines.length>=3?32:lines.length===2?42:48, lh=fs*1.05, top=lines.length>=3?556:574;
@@ -401,7 +401,7 @@ function coverSVG(f){
   const tb = top+(lines.length-1)*lh, rule = tb+34, meta = rule+34;
   const au = esc(f.au.toUpperCase()), als = au.length>18?2.5:4;
   const tag = f.feat
-    ? `<text x="237" y="62" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="${a}">— SELECTED EDITION —</text>`
+    ? `<text x="237" y="62" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="4" fill="${a}">— ÉDITION CHOISIE —</text>`
     : `<text x="237" y="62" text-anchor="middle" style="font-family:ui-sans-serif,system-ui,Arial,sans-serif" font-size="10" letter-spacing="4" fill="${INK}" opacity=".45">${esc(LIB)}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 900" preserveAspectRatio="none">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
@@ -509,7 +509,7 @@ function swap(el, html, dir) {
 }
 function setActive(i, dir) {
   if (i === active) return; active = i; const f = BOOKS[i];
-  swap($('capT'), f.t, dir); swap($('capS'), f.au.toUpperCase(), dir); swap($('capY'), `${f.y} · ${f.g.toUpperCase()}${f.feat ? ' · SELECTED' : ''}`, dir);
+  swap($('capT'), f.t, dir); swap($('capS'), f.au.toUpperCase(), dir); swap($('capY'), `${f.y} · ${f.g.toUpperCase()}${f.feat ? ' · SÉLECTION' : ''}`, dir);
 }
 $('prev').onclick = () => go(Math.round(T) - 1);
 $('next').onclick = () => go(Math.round(T) + 1);
@@ -603,8 +603,8 @@ function openDetail() {
   if (isOpen) return; isOpen = true; T = Math.round(T);
   const f = BOOKS[active];
   $('dT').textContent = f.t; $('dS').textContent = f.au.toUpperCase();
-  $('dM').textContent = `${f.y} · ${f.g} · ${f.m} pp`; $('dP').textContent = f.p;
-  $('dC').textContent = `First published ${f.y}. This Commons Library edition — ${f.m} pp, with a new introduction.`;
+  $('dM').textContent = `${f.y} · ${f.g} · ${f.m} p.`; $('dP').textContent = f.p;
+  $('dC').textContent = `Première publication en ${f.y}. Édition Bibliothèque Commune — ${f.m} p., nouvelle introduction.`;
   $('dPrice').textContent = EUR(f.price);
   $('readLink').href = 'https://www.gutenberg.org/ebooks/search/?query=' + encodeURIComponent(f.t + ' ' + f.au);
   if (f.cover) { pimg.setAttribute('href', f.cover); pimg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); }
@@ -667,11 +667,11 @@ function changeQty(id, d){
 }
 function renderCart(){
   const L = $('cartList');
-  if (!cart.length) L.innerHTML = '<p class="empty">Your basket is empty.</p>';
+  if (!cart.length) L.innerHTML = '<p class="empty">Votre panier est vide.</p>';
   else L.innerHTML = cart.map(it => { const b = bookById(it.id); return `
     <div class="citem">
       <div class="cmeta"><span class="ct">${esc(b.t)}</span><span class="ca lbl">${esc(b.au)}</span></div>
-      <div class="cqty"><button data-dec="${b.id}" aria-label="One fewer">−</button><span>${it.qty}</span><button data-inc="${b.id}" aria-label="One more">+</button></div>
+      <div class="cqty"><button data-dec="${b.id}" aria-label="Un de moins">−</button><span>${it.qty}</span><button data-inc="${b.id}" aria-label="Un de plus">+</button></div>
       <span class="cp">${EUR(b.price * it.qty)}</span>
     </div>`; }).join('');
   const disc = subtotal() * promoRate;
@@ -688,8 +688,8 @@ $('askAdvice').onclick = () => { $('advR').textContent = ''; openPanel('advisor'
 
 $('promoApply').onclick = () => {
   const code = $('promo').value.trim().toUpperCase();
-  if (PROMOS[code]) { promoRate = PROMOS[code]; promoName = code; $('promoMsg').textContent = `${code} applied — ${Math.round(promoRate*100)}% off`; }
-  else { promoRate = 0; promoName = ''; $('promoMsg').textContent = code ? 'Invalid code' : ''; }
+  if (PROMOS[code]) { promoRate = PROMOS[code]; promoName = code; $('promoMsg').textContent = `${code} appliqué — ${Math.round(promoRate*100)} % de réduction`; }
+  else { promoRate = 0; promoName = ''; $('promoMsg').textContent = code ? 'Code invalide' : ''; }
   renderCart();
 };
 
@@ -699,9 +699,9 @@ function renderCoSum(){
   const sub = subtotal(), disc = sub * promoRate;
   $('coSum').innerHTML =
     cart.map(it => { const b = bookById(it.id); return `<div class="srow"><span>${esc(b.t)} ×${it.qty}</span><span>${EUR(b.price*it.qty)}</span></div>`; }).join('')
-    + `<div class="srow"><span>Subtotal</span><span>${EUR(sub)}</span></div>`
+    + `<div class="srow"><span>Sous-total</span><span>${EUR(sub)}</span></div>`
     + (promoRate ? `<div class="srow disc"><span>Promo ${esc(promoName)}</span><span>−${EUR(disc)}</span></div>` : '')
-    + `<div class="srow"><span>Delivery</span><span>${ship ? EUR(ship) : 'Free'}</span></div>`
+    + `<div class="srow"><span>Livraison</span><span>${ship ? EUR(ship) : 'Gratuite'}</span></div>`
     + `<div class="srow tot"><span>Total</span><span>${EUR(sub - disc + ship)}</span></div>`;
 }
 document.querySelectorAll('[name=ship]').forEach(r => r.addEventListener('change', renderCoSum));
@@ -710,13 +710,13 @@ $('coForm').addEventListener('submit', e => {
   e.preventDefault();
   const d = new FormData(e.target), first = (d.get('first') || '').toString().trim();
   const ship = parseFloat(d.get('ship') || 0), total = subtotal() * (1 - promoRate) + ship, n = cartCount();
-  const onum = 'CL-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  const onum = 'BC-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
   $('coWrap').innerHTML = `<div class="conf">
-    <h3>Thank you, ${esc(first) || 'reader'}.</h3>
-    <p class="onum">Order ${onum}</p>
-    <p>Your ${n} book${n > 1 ? 's are' : ' is'} on the way. Total <strong>${EUR(total)}</strong>, paid by ${esc((d.get('pay') || 'card').toString())}.</p>
-    <p>A receipt would be sent to <em>${esc((d.get('email') || '').toString())}</em>.<br>Demo store — nothing was actually charged.</p>
-    <button class="pbtn lbl" data-close>Done</button>
+    <h3>Merci, ${esc(first) || 'cher lecteur'}.</h3>
+    <p class="onum">Commande ${onum}</p>
+    <p>Votre commande de ${n} livre${n > 1 ? 's' : ''} est en route. Total <strong>${EUR(total)}</strong>, réglé par ${esc((d.get('pay') || 'carte').toString())}.</p>
+    <p>Un reçu serait envoyé à <em>${esc((d.get('email') || '').toString())}</em>.<br>Boutique de démonstration — rien n'a réellement été débité.</p>
+    <button class="pbtn lbl" data-close>Terminé</button>
   </div>`;
   $('coWrap').querySelector('[data-close]').addEventListener('click', () => closePanels());
   cart = []; promoRate = 0; promoName = ''; updateCartBtn(); renderCart();
@@ -725,7 +725,7 @@ $('coForm').addEventListener('submit', e => {
 $('advChips').addEventListener('click', e => {
   const id = e.target.getAttribute('data-rec'); if (!id) return;
   const b = bookById(id), i = BOOKS.indexOf(b);
-  $('advR').textContent = `We’d suggest “${b.t}” by ${b.au}.`;
+  $('advR').textContent = `Nous vous conseillons « ${b.t} » de ${b.au}.`;
   setTimeout(() => { closePanels(); jumpTo(i); setTimeout(openDetail, 720); }, 700);
 });
 
