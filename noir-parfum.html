@@ -529,8 +529,8 @@ function frame(now){
   const reveal=Math.min(1,heroProg/0.12);
   H.flacon.scale.setScalar(.82+reveal*.18);
   H.flacon.position.y=(H.state.portrait?-0.1:0)+(1-reveal)*-1.2+Math.sin(now/1400)*.05;
-  H.flacon.rotation.y=(RM?0:heroProg*Math.PI*2.1)+(RM?0:Math.sin(now/2600)*.06);
-  H.flacon.rotation.x=Math.sin(now/3000)*.03-heroProg*.05;
+  H.flacon.rotation.y=RM?0:(now/3200+heroProg*Math.PI*2.1);
+  H.flacon.rotation.x=(RM?0:Math.sin(now/2600)*.05)-heroProg*.05;
   const cap=H.flacon.userData.cap,baseY=H.flacon.userData.capBaseY;let lift=0;
   if(H.anim.t0>=0){
     const e=now-H.anim.t0;
