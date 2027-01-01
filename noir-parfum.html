@@ -236,7 +236,7 @@ img{max-width:100%}
           <h1 class="fade"><span>Baccarat</span><span>Rouge 540</span></h1>
           <p class="sub fade">Safran et jasmin sur un cœur de bois d'ambre et de cèdre : le sillage lumineux et addictif de Baccarat Rouge 540. Faites défiler pour le révéler — cliquez le flacon pour le vaporiser.</p>
           <div class="ctaRow fade">
-            <a class="pill" href="#shop">Découvrir · dès 215&nbsp;€</a>
+            <a class="pill" href="#shop">Découvrir · dès 140&nbsp;000&nbsp;FCFA</a>
             <button class="favghost" id="heroFav" type="button" aria-pressed="false">♡ Favori</button>
           </div>
         </div>
@@ -268,7 +268,7 @@ img{max-width:100%}
         <div class="noteRow"><span>Ambré</span><span>Floral</span><span>Boisé</span><span>Safran</span><span>Sillage 12 h</span></div>
         <div class="sizes" id="sizes"></div>
         <div class="buyRow">
-          <div class="price" id="priceNow">215&nbsp;€</div>
+          <div class="price" id="priceNow">140&nbsp;000&nbsp;FCFA</div>
           <button class="add" id="addMain">Ajouter au panier</button>
           <button class="favghost" id="shopFav" type="button" aria-pressed="false">♡ Favori</button>
         </div>
@@ -292,7 +292,7 @@ img{max-width:100%}
   </section>
   <footer class="foot">
     <span>© Noir &amp; Co — Parfums · Maison de démonstration</span>
-    <span>Paris · Livraison offerte dès 120&nbsp;€</span>
+    <span>Abidjan · Livraison offerte dès 80&nbsp;000&nbsp;FCFA</span>
   </footer>
 </main>
 
@@ -302,9 +302,9 @@ img{max-width:100%}
   <div class="pHead"><h4>Votre panier</h4><button class="x" id="closeCart" aria-label="Fermer">×</button></div>
   <div class="items" id="items"></div>
   <div class="pFoot">
-    <div class="sub"><span>Sous-total</span><span id="sub">0&nbsp;€</span></div>
+    <div class="sub"><span>Sous-total</span><span id="sub">0&nbsp;FCFA</span></div>
     <div class="sub" style="color:var(--tan);font-size:13px"><span>Livraison</span><span id="ship">—</span></div>
-    <div class="tot"><span>Total</span><span id="tot">0&nbsp;€</span></div>
+    <div class="tot"><span>Total</span><span id="tot">0&nbsp;FCFA</span></div>
     <button class="checkout" id="toCheckout" disabled>Commander</button>
   </div>
 </aside>
@@ -333,7 +333,7 @@ img{max-width:100%}
       <div class="full">
         <label>Mode de paiement</label>
         <div class="pays" id="pays">
-          <button type="button" class="pay-opt sel" data-pay="Paiement à la livraison">À la livraison</button>
+          <button type="button" class="pay-opt sel" data-pay="À la livraison">À la livraison</button>
           <button type="button" class="pay-opt" data-pay="Mobile Money">Mobile Money</button>
           <button type="button" class="pay-opt" data-pay="Carte à la livraison">Carte (sur place)</button>
         </div>
@@ -343,7 +343,7 @@ img{max-width:100%}
         <select id="f_momo" name="momo"><option>Orange Money</option><option>MTN MoMo</option><option>Moov Money</option><option>Wave</option></select>
       </div>
       <div class="payline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg> Réglez à la réception (espèces, Mobile Money ou carte sur place). Aucune carte n'est saisie en ligne.</div>
-      <button class="pay full" type="submit">Confirmer la commande · <span id="payTotal">0&nbsp;€</span></button>
+      <button class="pay full" type="submit">Confirmer la commande · <span id="payTotal">0&nbsp;FCFA</span></button>
     </form>
   </div>
 </div>
@@ -581,27 +581,27 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ========== STORE ========== */
 const HERO={id:'br540',name:'Baccarat Rouge 540',house:'Maison Francis Kurkdjian',
-  sizes:[{ml:35,price:215},{ml:70,price:300},{ml:200,price:465}]};
+  sizes:[{ml:35,price:140000},{ml:70,price:195000},{ml:200,price:305000}]};
 const COLL=[
-  {id:'oudwood',name:'Oud Wood',house:'Tom Ford',ds:'Oud rare, santal, cardamome et vétiver.',price:215,ml:50},
-  {id:'blackopium',name:'Black Opium',house:'Yves Saint Laurent',ds:'Café noir, vanille et fleur d\'oranger.',price:105,ml:50},
-  {id:'sauvage',name:'Sauvage',house:'Dior',ds:'Bergamote, poivre de Sichuan, ambroxan.',price:110,ml:60}
+  {id:'oudwood',name:'Oud Wood',house:'Tom Ford',ds:'Oud rare, santal, cardamome et vétiver.',price:140000,ml:50},
+  {id:'blackopium',name:'Black Opium',house:'Yves Saint Laurent',ds:'Café noir, vanille et fleur d\'oranger.',price:69000,ml:50},
+  {id:'sauvage',name:'Sauvage',house:'Dior',ds:'Bergamote, poivre de Sichuan, ambroxan.',price:72000,ml:60}
 ];
 const PRODUCTS={};
 PRODUCTS[HERO.id]={name:HERO.name,house:HERO.house,price:HERO.sizes[0].price,ml:HERO.sizes[0].ml};
 COLL.forEach(p=>{PRODUCTS[p.id]={name:p.name,house:p.house,price:p.price,ml:p.ml};});
-const eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
+const money=n=>n.toLocaleString('fr-FR')+'\u00a0FCFA';
 let sizeSel=0; // default 35 ml
 const sizesEl=document.getElementById('sizes'),priceNow=document.getElementById('priceNow');
 function renderSizes(){
   sizesEl.innerHTML='';
   HERO.sizes.forEach((s,i)=>{
     const b=document.createElement('button');b.className='size'+(i===sizeSel?' sel':'');
-    b.innerHTML=`<div class="ml">${s.ml} ml</div><div class="pr">${eur(s.price)}</div>`;
-    b.onclick=()=>{sizeSel=i;renderSizes();priceNow.innerHTML=eur(HERO.sizes[sizeSel].price);};
+    b.innerHTML=`<div class="ml">${s.ml} ml</div><div class="pr">${money(s.price)}</div>`;
+    b.onclick=()=>{sizeSel=i;renderSizes();priceNow.innerHTML=money(HERO.sizes[sizeSel].price);};
     sizesEl.appendChild(b);
   });
-  priceNow.innerHTML=eur(HERO.sizes[sizeSel].price);
+  priceNow.innerHTML=money(HERO.sizes[sizeSel].price);
 }
 renderSizes();
 document.getElementById('addMain').onclick=()=>{
@@ -615,7 +615,7 @@ COLL.forEach(p=>{
   const c=document.createElement('div');c.className='card';
   c.innerHTML=`<button class="cardFav" data-fav="${p.id}" aria-label="Mettre en favori" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.4-8.6A5 5 0 0 1 12 6a5 5 0 0 1 9.4 6.4C19 16.6 12 21 12 21z"/></svg></button>
     <div class="cap"></div><div class="eyebrow2">${p.house}</div><div class="nm">${p.name}</div><div class="ds">${p.ds}</div>
-    <div class="ln"><span class="p">${eur(p.price)}</span><button class="mini">Ajouter</button></div>`;
+    <div class="ln"><span class="p">${money(p.price)}</span><button class="mini">Ajouter</button></div>`;
   c.querySelector('.mini').onclick=()=>{addToCart({key:p.id,name:p.name,detail:p.ml+' ml · '+p.house,price:p.price});openCart();};
   collCards.appendChild(c);
 });
@@ -640,7 +640,7 @@ function subtotal(){return cart.reduce((s,c)=>s+c.price*c.qty,0);}
 function count(){return cart.reduce((s,c)=>s+c.qty,0);}
 
 const itemsEl=document.getElementById('items'),subEl=document.getElementById('sub'),totEl=document.getElementById('tot'),shipEl=document.getElementById('ship'),cartCount=document.getElementById('cartCount'),toCheckout=document.getElementById('toCheckout');
-function shipping(){const s=subtotal();return s===0?0:(s>=120?0:8);}
+function shipping(){const s=subtotal();return s===0?0:(s>=80000?0:2000);}
 function renderCart(){
   itemsEl.innerHTML='';
   if(!cart.length){itemsEl.innerHTML='<div class="empty">Votre panier est vide.</div>';}
@@ -650,15 +650,15 @@ function renderCart(){
       <div class="nm">${it.name}</div><div class="dt">${it.detail}</div>
       <div class="qp"><button aria-label="moins">−</button><span>${it.qty}</span><button aria-label="plus">+</button></div>
       <a class="rm">Retirer</a></div>
-      <div class="pr">${eur(it.price*it.qty)}</div>`;
+      <div class="pr">${money(it.price*it.qty)}</div>`;
     const[minus,plus]=d.querySelectorAll('.qp button');
     minus.onclick=()=>setQty(it.key,-1);plus.onclick=()=>setQty(it.key,1);
     d.querySelector('.rm').onclick=()=>removeItem(it.key);
     itemsEl.appendChild(d);
   });
   const sub=subtotal(),sh=shipping();
-  subEl.innerHTML=eur(sub);shipEl.textContent=cart.length?(sh===0?'Offerte':eur(sh)):'—';
-  totEl.innerHTML=eur(sub+sh);
+  subEl.innerHTML=money(sub);shipEl.textContent=cart.length?(sh===0?'Offerte':money(sh)):'—';
+  totEl.innerHTML=money(sub+sh);
   const c=count();cartCount.textContent=c;cartCount.classList.toggle('on',c>0);
   toCheckout.disabled=!cart.length;
 }
@@ -683,7 +683,7 @@ function renderFav(){
     const p=PRODUCTS[id];if(!p)return;
     const d=document.createElement('div');d.className='it';
     d.innerHTML=`<div class="th"></div><div style="flex:1">
-      <div class="nm">${p.name}</div><div class="dt">${p.house} · dès ${eur(p.price)}</div>
+      <div class="nm">${p.name}</div><div class="dt">${p.house} · dès ${money(p.price)}</div>
       <div class="qp"><button class="addfav">Ajouter au panier</button></div>
       <a class="rm">Retirer</a></div>`;
     d.querySelector('.addfav').onclick=()=>{addToCart({key:id,name:p.name,detail:p.ml+' ml · '+p.house,price:p.price});closeFav();openCart();};
@@ -718,7 +718,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(do
 [checkoutModal,confirmModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m);}));
 
 /* payment method */
-let payMethod='Paiement à la livraison';
+let payMethod='À la livraison';
 const pays=document.getElementById('pays'),momoWrap=document.getElementById('momoWrap');
 pays.querySelectorAll('.pay-opt').forEach(b=>b.onclick=()=>{
   pays.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));
@@ -730,11 +730,11 @@ toCheckout.onclick=()=>{
   if(!cart.length)return;
   closeCart();
   coSummary.innerHTML='';
-  cart.forEach(it=>{const r=document.createElement('div');r.className='sumline';r.innerHTML=`<span>${it.name} · ${it.detail} ×${it.qty}</span><span>${eur(it.price*it.qty)}</span>`;coSummary.appendChild(r);});
+  cart.forEach(it=>{const r=document.createElement('div');r.className='sumline';r.innerHTML=`<span>${it.name} · ${it.detail} ×${it.qty}</span><span>${money(it.price*it.qty)}</span>`;coSummary.appendChild(r);});
   const sub=subtotal(),sh=shipping();
-  const shr=document.createElement('div');shr.className='sumline';shr.innerHTML=`<span>Livraison</span><span>${sh===0?'Offerte':eur(sh)}</span>`;coSummary.appendChild(shr);
-  const tr=document.createElement('div');tr.className='sumtot';tr.innerHTML=`<span>Total</span><span>${eur(sub+sh)}</span>`;coSummary.appendChild(tr);
-  payTotal.innerHTML=eur(sub+sh);
+  const shr=document.createElement('div');shr.className='sumline';shr.innerHTML=`<span>Livraison</span><span>${sh===0?'Offerte':money(sh)}</span>`;coSummary.appendChild(shr);
+  const tr=document.createElement('div');tr.className='sumtot';tr.innerHTML=`<span>Total</span><span>${money(sub+sh)}</span>`;coSummary.appendChild(tr);
+  payTotal.innerHTML=money(sub+sh);
   openModal(checkoutModal);
 };
 
@@ -758,7 +758,7 @@ frm.addEventListener('submit',e=>{
   document.getElementById('ordNo').textContent=no;
   document.getElementById('confMsg').textContent=`Merci ${data.get('name')} ! Votre commande de ${count()} article(s) est enregistrée. Livraison à ${data.get('area')}${when?', '+when:''}. Paiement : ${pay}. Nous vous rappelons au ${data.get('phone')} pour confirmer.`;
   cart=[];save();renderCart();frm.reset();
-  payMethod='Paiement à la livraison';
+  payMethod='À la livraison';
   pays.querySelectorAll('.pay-opt').forEach((x,i)=>x.classList.toggle('sel',i===0));momoWrap.style.display='none';
   closeModal(checkoutModal);openModal(confirmModal);
 });
