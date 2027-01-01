@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noir &amp; Co — Parfums</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Libre+Caslon+Text:ital@0;1&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#EFDFCD;--milk:#F7F2EA;--ink:#221711;--noir:#14100D;--noir2:#1C1512;
+  --berry:#4D181F;--cocoa:#3A1D11;--gold:#C49A6C;--gold2:#9C764B;--tan:#AB7F56;--line:rgba(36,23,17,.14)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+.play{font-family:"Playfair Display",Georgia,serif}
+img{max-width:100%}
+
+/* ===== header ===== */
+.hdr{position:fixed;inset:0 0 auto 0;height:74px;display:flex;align-items:center;gap:20px;padding:0 clamp(18px,4vw,60px);z-index:40;transition:color .4s ease}
+.hdr .brand{display:flex;align-items:baseline;gap:14px}
+.hdr .brand b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(18px,2.1vw,26px);letter-spacing:.02em}
+.hdr .brand i{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:clamp(13px,1.4vw,17px);opacity:.8}
+.hdr .brand i::before{content:"— "}
+.hdr nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,40px);align-items:center}
+.hdr nav a{font-size:14px;font-weight:450;letter-spacing:.02em;opacity:.85}
+.hdr nav a:hover{opacity:1}
+@media(max-width:720px){.hdr nav .nlink{display:none}}
+.cartbtn{position:relative;width:42px;height:42px;border:1.4px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cartbtn svg{width:18px;height:18px}
+.cartbtn .count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--berry);color:var(--milk);font-size:11px;font-weight:600;display:none;align-items:center;justify-content:center}
+.cartbtn .count.on{display:flex}
+.hdr.light{color:var(--milk)}
+.hdr.light .cartbtn{border-color:rgba(247,242,234,.5)}
+
+/* ===== hero (sticky 3D scene) ===== */
+.heroScroll{position:relative;height:440vh}
+.hero{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--cream)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:pointer}
+.hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.03em;color:var(--ink);opacity:.72;pointer-events:none;transition:color .4s,opacity .5s}
+.hint .spark{width:16px;height:16px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.hero.dark .hint{color:var(--milk)}
+
+/* editorial overlays */
+.lay{position:absolute;inset:0;z-index:4;pointer-events:none}
+.lay .in{position:absolute;pointer-events:auto}
+.ov1{left:clamp(18px,5vw,90px);top:26vh}
+.ov1 .over{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:clamp(18px,2.2vw,30px);opacity:.85}
+.ov1 h1{font-family:"Libre Caslon Text",serif;font-size:clamp(46px,8vw,118px);line-height:.92;letter-spacing:-.02em;margin:.12em 0 .38em}
+.ov1 h1 span{display:block}
+.ov1 .sub{max-width:30ch;font-size:clamp(13px,1.2vw,16px);line-height:1.55;opacity:.8}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(44px,4vw,58px);padding:0 clamp(22px,2.4vw,40px);border-radius:999px;background:var(--ink);color:var(--milk);font-weight:500;font-size:clamp(13px,1.1vw,15px);letter-spacing:.02em;transition:transform .3s,background .3s}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:currentColor;border:1.4px solid currentColor}
+.ov1 .pill{margin-top:26px}
+
+/* notes, right side, appear mid-scroll */
+.notes{right:clamp(18px,5vw,90px);top:24vh;text-align:right;max-width:46vw}
+.notes .k{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:clamp(16px,1.8vw,24px);color:var(--gold);margin-bottom:14px}
+.notes ul{list-style:none;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.notes li{font-family:"Libre Caslon Text",serif;font-size:clamp(22px,3.4vw,46px);line-height:1;color:var(--milk);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.notes li b{color:var(--gold);font-weight:400}
+
+/* fade helpers driven by JS */
+.fade{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.fade.show{opacity:1;transform:none}
+
+/* progress dots */
+.dots{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:9px;z-index:30}
+.dots i{width:26px;height:4px;border-radius:3px;background:rgba(36,23,17,.25);transition:background .3s}
+.dots i.on{background:var(--ink)}
+.dots.light i{background:rgba(247,242,234,.3)}.dots.light i.on{background:var(--milk)}
+
+/* ===== shop ===== */
+.shop{position:relative;z-index:10;background:var(--noir);color:var(--milk);padding:clamp(70px,10vw,150px) clamp(18px,5vw,90px)}
+.shop .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;max-width:1280px;margin:0 auto}
+@media(max-width:860px){.shop .grid{grid-template-columns:1fr;gap:38px}}
+.flaconCard{position:relative;border-radius:18px;overflow:hidden;min-height:clamp(320px,46vw,560px);background:
+  radial-gradient(120% 90% at 50% 18%,rgba(196,154,108,.22),transparent 60%),
+  linear-gradient(170deg,#241b16,#15100c);display:flex;align-items:center;justify-content:center}
+#gl2{width:100%;height:100%;position:absolute;inset:0}
+.flaconCard .tagline{position:absolute;left:24px;bottom:22px;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:clamp(15px,1.5vw,20px);color:var(--gold);z-index:2}
+.shop .eyebrow{font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--gold);font-size:clamp(15px,1.5vw,20px)}
+.shop h2{font-family:"Libre Caslon Text",serif;font-size:clamp(34px,5vw,66px);line-height:1;letter-spacing:-.02em;margin:.18em 0 .3em}
+.shop .desc{max-width:44ch;font-size:15px;line-height:1.65;color:rgba(247,242,234,.78)}
+.noteRow{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+.noteRow span{font-size:12px;letter-spacing:.04em;padding:7px 14px;border:1px solid rgba(247,242,234,.22);border-radius:999px;color:rgba(247,242,234,.85)}
+.sizes{display:flex;gap:12px;margin-bottom:8px}
+.size{flex:1;border:1.4px solid rgba(247,242,234,.28);border-radius:12px;padding:16px 12px;text-align:center;transition:border-color .25s,background .25s}
+.size .ml{font-family:"Libre Caslon Text",serif;font-size:22px}
+.size .pr{font-size:13px;opacity:.72;margin-top:4px}
+.size.sel{border-color:var(--gold);background:rgba(196,154,108,.12)}
+.buyRow{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.price{font-family:"Libre Caslon Text",serif;font-size:clamp(28px,3vw,40px)}
+.add{height:58px;padding:0 34px;border-radius:999px;background:var(--gold);color:var(--noir);font-weight:600;letter-spacing:.02em;transition:transform .25s,background .25s}
+.add:hover{transform:translateY(-2px);background:#d7ab7c}
+
+/* collection */
+.coll{position:relative;z-index:10;background:var(--cream);padding:clamp(60px,8vw,120px) clamp(18px,5vw,90px)}
+.coll .head{display:flex;align-items:flex-end;justify-content:space-between;max-width:1280px;margin:0 auto 42px;gap:20px}
+.coll h3{font-family:"Libre Caslon Text",serif;font-size:clamp(28px,4vw,52px);line-height:1;letter-spacing:-.02em}
+.coll .head p{font-style:italic;font-family:"Libre Caslon Text",serif;color:var(--tan);max-width:30ch;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1280px;margin:0 auto}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--milk);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:6px}
+.card .cap{height:150px;border-radius:12px;margin-bottom:8px;background:radial-gradient(120% 90% at 50% 25%,rgba(196,154,108,.3),transparent 62%),linear-gradient(160deg,#2a201a,#171109)}
+.card .nm{font-family:"Libre Caslon Text",serif;font-size:24px}
+.card .ds{font-size:13px;color:var(--tan);line-height:1.5;min-height:40px}
+.card .ln{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.card .ln .p{font-family:"Libre Caslon Text",serif;font-size:22px}
+.mini{height:42px;padding:0 18px;border-radius:999px;border:1.4px solid var(--ink);font-size:13px;font-weight:500;transition:background .25s,color .25s}
+.mini:hover{background:var(--ink);color:var(--milk)}
+
+/* maison / footer */
+.maison{background:var(--noir);color:var(--milk);padding:clamp(60px,9vw,130px) clamp(18px,5vw,90px);text-align:center}
+.maison .q{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:clamp(24px,4vw,52px);line-height:1.2;max-width:20ch;margin:0 auto;letter-spacing:-.01em}
+.maison .sig{font-family:"Pinyon Script",cursive;font-size:clamp(40px,6vw,82px);color:var(--gold);margin-top:18px}
+.foot{background:var(--noir2);color:rgba(247,242,234,.7);padding:38px clamp(18px,5vw,90px);display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;font-size:13px}
+
+/* ===== cart panel ===== */
+.scrim{position:fixed;inset:0;background:rgba(20,16,13,.55);opacity:0;visibility:hidden;transition:opacity .35s;z-index:50}
+.scrim.on{opacity:1;visibility:visible}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:var(--milk);z-index:60;transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+.panel.on{transform:none}
+.panel h4{font-family:"Libre Caslon Text",serif;font-size:26px}
+.pHead{display:flex;align-items:center;justify-content:space-between;padding:26px 26px 18px;border-bottom:1px solid var(--line)}
+.x{width:38px;height:38px;border-radius:50%;border:1.3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.items{flex:1;overflow:auto;padding:8px 26px}
+.empty{padding:48px 0;text-align:center;color:var(--tan);font-style:italic;font-family:"Libre Caslon Text",serif}
+.it{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.it .th{width:58px;height:70px;border-radius:8px;flex:none;background:radial-gradient(120% 90% at 50% 25%,rgba(196,154,108,.4),transparent 60%),linear-gradient(160deg,#2a201a,#171109)}
+.it .nm{font-family:"Libre Caslon Text",serif;font-size:18px}
+.it .dt{font-size:12px;color:var(--tan);margin-top:2px}
+.it .qp{display:flex;align-items:center;gap:10px;margin-top:10px}
+.it .qp button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;font-size:15px;line-height:1}
+.it .pr{margin-left:auto;font-family:"Libre Caslon Text",serif;font-size:17px;align-self:flex-start}
+.it .rm{font-size:11px;color:var(--tan);text-decoration:underline;margin-top:8px;display:inline-block}
+.pFoot{padding:22px 26px;border-top:1px solid var(--line)}
+.pFoot .sub{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.pFoot .tot{display:flex;justify-content:space-between;font-family:"Libre Caslon Text",serif;font-size:24px;margin:8px 0 16px}
+.checkout{width:100%;height:56px;border-radius:999px;background:var(--ink);color:var(--milk);font-weight:600;letter-spacing:.02em;transition:background .25s}
+.checkout:hover{background:#3a2a20}
+.checkout[disabled]{opacity:.4;cursor:not-allowed}
+
+/* ===== checkout + confirm modal ===== */
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:var(--milk);border-radius:18px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:clamp(24px,4vw,44px);position:relative}
+.modal .box h3{font-family:"Libre Caslon Text",serif;font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.modal .box .lead{color:var(--tan);font-size:14px;margin-bottom:22px}
+.demoTag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--berry);border:1px solid var(--berry);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frm .full{grid-column:1/-1}
+.frm label{font-size:12px;letter-spacing:.03em;color:var(--tan);display:block;margin-bottom:5px}
+.frm input{width:100%;height:46px;border:1.3px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;background:#fff}
+.frm input:focus{outline:none;border-color:var(--gold)}
+.frm .err{border-color:var(--berry)}
+.payline{grid-column:1/-1;display:flex;gap:10px;align-items:center;background:rgba(196,154,108,.12);border:1px dashed var(--gold2);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--cocoa)}
+.modal .pay{margin-top:22px;width:100%;height:56px;border-radius:999px;background:var(--gold);color:var(--noir);font-weight:700;letter-spacing:.02em}
+.modal .pay:hover{background:#d7ab7c}
+.modal .closeX{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1.3px solid var(--line);font-size:17px}
+.sumline{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sumtot{display:flex;justify-content:space-between;font-family:"Libre Caslon Text",serif;font-size:22px;margin-top:12px}
+/* confirm */
+.confirm{text-align:center}
+.confirm .seal{width:84px;height:84px;border-radius:50%;margin:4px auto 20px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#d7ab7c,#9C764B);color:#fff}
+.confirm .seal svg{width:38px;height:38px}
+.confirm .ord{font-family:"Libre Caslon Text",serif;font-size:20px;margin:14px 0 4px}
+.confirm .ord b{letter-spacing:.06em}
+.confirm .msg{color:var(--tan);font-size:14px;max-width:34ch;margin:0 auto 24px;line-height:1.6}
+
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}.fade{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top"><b>NOIR &amp; CO</b><i>Parfums</i></a>
+  <nav>
+    <a class="nlink" href="#shop">Le Parfum</a>
+    <a class="nlink" href="#coll">La Collection</a>
+    <a class="nlink" href="#maison">Maison</a>
+    <button class="cartbtn" id="cartBtn" aria-label="Panier">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="count" id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="heroScroll" id="heroScroll">
+    <div class="hero" id="hero">
+      <canvas id="gl"></canvas>
+      <div class="lay">
+        <div class="in ov1" id="ov1">
+          <div class="over fade">Eau de Parfum</div>
+          <h1 class="fade"><span>Noir</span><span>Absolu</span></h1>
+          <p class="sub fade">Une ombre chaude d'ambre et d'oud, signée par la maison Noir &amp; Co. Faites défiler pour la révéler — cliquez le flacon pour le vaporiser.</p>
+          <a class="pill fade" href="#shop">Découvrir · dès 95&nbsp;€</a>
+        </div>
+        <div class="in notes" id="notesOv">
+          <div class="k">Les notes</div>
+          <ul>
+            <li><b>01</b> — Bergamote</li>
+            <li><b>02</b> — Iris Noir</li>
+            <li><b>03</b> — Oud &amp; Ambre</li>
+            <li><b>04</b> — Cuir, Vanille</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hint" id="hint">
+        <svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6z"/></svg>
+        Cliquez le flacon pour vaporiser
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="grid">
+      <div class="flaconCard"><canvas id="gl2"></canvas><div class="tagline">Noir Absolu · le flacon</div></div>
+      <div>
+        <div class="eyebrow">La signature</div>
+        <h2>Noir Absolu</h2>
+        <p class="desc">Un sillage nocturne : la bergamote s'ouvre sur un cœur d'iris, puis l'oud et l'ambre s'installent pour la nuit. Flacon soufflé, teinté grenat, col doré à la main.</p>
+        <div class="noteRow"><span>Ambré</span><span>Boisé</span><span>Oud</span><span>Cuir</span><span>Tenue 10 h</span></div>
+        <div class="sizes" id="sizes"></div>
+        <div class="buyRow">
+          <div class="price" id="priceNow">145&nbsp;€</div>
+          <button class="add" id="addMain">Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="coll" id="coll">
+    <div class="head">
+      <h3>La Collection</h3>
+      <p>Trois heures de la nuit, trois sillages.</p>
+    </div>
+    <div class="cards" id="collCards"></div>
+  </section>
+
+  <!-- MAISON -->
+  <section class="maison" id="maison">
+    <p class="q">« Un parfum n'habille pas la peau. Il écrit dessus. »</p>
+    <div class="sig">Noir &amp; Co</div>
+  </section>
+  <footer class="foot">
+    <span>© Noir &amp; Co — Parfums · Maison de démonstration</span>
+    <span>Paris · Livraison offerte dès 120&nbsp;€</span>
+  </footer>
+</main>
+
+<!-- CART -->
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-label="Panier">
+  <div class="pHead"><h4>Votre panier</h4><button class="x" id="closeCart" aria-label="Fermer">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="pFoot">
+    <div class="sub"><span>Sous-total</span><span id="sub">0&nbsp;€</span></div>
+    <div class="sub" style="color:var(--tan);font-size:13px"><span>Livraison</span><span id="ship">—</span></div>
+    <div class="tot"><span>Total</span><span id="tot">0&nbsp;€</span></div>
+    <button class="checkout" id="toCheckout" disabled>Commander</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal">
+  <div class="box">
+    <button class="closeX" data-close="checkoutModal" aria-label="Fermer">×</button>
+    <span class="demoTag">Démo — aucun paiement réel</span>
+    <h3>Finaliser la commande</h3>
+    <p class="lead">Renseignez la livraison. Cette boutique est une démonstration : aucune carte n'est demandée ni débitée.</p>
+    <div id="checkoutSummary"></div>
+    <form class="frm" id="frm" novalidate style="margin-top:20px">
+      <div class="full"><label>E-mail</label><input name="email" type="email" placeholder="vous@exemple.com"></div>
+      <div><label>Prénom</label><input name="first" placeholder="Camille"></div>
+      <div><label>Nom</label><input name="last" placeholder="Durand"></div>
+      <div class="full"><label>Adresse</label><input name="addr" placeholder="12 rue de la Nuit"></div>
+      <div><label>Ville</label><input name="city" placeholder="Paris"></div>
+      <div><label>Code postal</label><input name="zip" placeholder="75003"></div>
+      <div class="payline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg> Paiement simulé — commande enregistrée sans transaction.</div>
+      <button class="pay full" type="submit">Payer (démo) · <span id="payTotal">0&nbsp;€</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="modal" id="confirmModal">
+  <div class="box confirm">
+    <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h3>Merci.</h3>
+    <div class="ord">Commande <b id="ordNo">NOIR-000000</b></div>
+    <p class="msg" id="confMsg">Votre commande est confirmée. Un e-mail de suivi arriverait ici dans la vraie boutique.</p>
+    <button class="pill" style="background:var(--ink);color:var(--milk)" data-close="confirmModal">Continuer</button>
+  </div>
+</div>
+
+<div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+
+<script type="importmap">
+{"imports":{"three":"./assets/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- shared: build a procedural perfume flacon ---------- */
+function roundedRect(w,h,r){
+  const s=new THREE.Shape(),x=-w/2,y=-h/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
+  s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
+  s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  return s;
+}
+function envTexture(renderer){
+  // studio-ish equirect gradient baked to an env map
+  const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+  const grad=g.createLinearGradient(0,0,0,256);
+  grad.addColorStop(0,'#2b2622');grad.addColorStop(.42,'#6b5c4c');grad.addColorStop(.5,'#efe6d8');
+  grad.addColorStop(.58,'#6b5c4c');grad.addColorStop(1,'#120f0c');
+  g.fillStyle=grad;g.fillRect(0,0,512,256);
+  // warm highlight
+  g.fillStyle='rgba(230,190,140,.5)';g.beginPath();g.ellipse(150,120,120,40,0,0,7);g.fill();
+  g.fillStyle='rgba(255,250,240,.6)';g.beginPath();g.ellipse(370,110,70,26,0,0,7);g.fill();
+  const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;tex.colorSpace=THREE.SRGBColorSpace;
+  const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(tex).texture;
+  tex.dispose();pmrem.dispose();return env;
+}
+function buildFlacon(){
+  const g=new THREE.Group();
+  const W=1.5,H=2.25,D=0.92,R=0.28;
+  const glassGeo=new THREE.ExtrudeGeometry(roundedRect(W,H,R),{depth:D,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:6,curveSegments:24});
+  glassGeo.center();
+  const glass=new THREE.MeshPhysicalMaterial({color:0x6a1f22,metalness:0,roughness:.05,transmission:1,thickness:1.4,ior:1.47,attenuationColor:0x7c2a24,attenuationDistance:2.2,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.35,specularIntensity:1});
+  const body=new THREE.Mesh(glassGeo,glass);g.add(body);
+  // liquid
+  const lh=H*0.62;
+  const liqGeo=new THREE.ExtrudeGeometry(roundedRect(W-0.22,lh,R-0.08),{depth:D-0.22,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:20});
+  liqGeo.center();
+  const liquid=new THREE.Mesh(liqGeo,new THREE.MeshPhysicalMaterial({color:0x4a120f,metalness:0,roughness:.25,transmission:.85,thickness:2.2,ior:1.42,attenuationColor:0x5a160f,attenuationDistance:.7,envMapIntensity:.6}));
+  liquid.position.y=-(H/2)+(lh/2)+0.12;g.add(liquid);
+  // neck
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.26,.3,.34,32),new THREE.MeshPhysicalMaterial({color:0x6a1f22,roughness:.08,transmission:1,thickness:.6,ior:1.47,envMapIntensity:1.2}));
+  neck.position.y=H/2+.05;g.add(neck);
+  // gold collar
+  const gold=new THREE.MeshStandardMaterial({color:0xC49A6C,metalness:1,roughness:.28,envMapIntensity:1.4});
+  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,40),gold);collar.position.y=H/2+.3;g.add(collar);
+  const collar2=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,40),gold);collar2.position.y=H/2+.43;g.add(collar2);
+  // cap (dark lacquer, squared)
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(.78,.62,.6),new THREE.MeshPhysicalMaterial({color:0x14100d,metalness:.3,roughness:.32,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:1}));
+  cap.position.y=H/2+.78;g.add(cap);
+  // nozzle
+  const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,.12,16),gold);
+  nozzle.position.set(0,H/2+.52,D/2+.12);g.add(nozzle);
+  g.userData.nozzle=new THREE.Vector3(0,H/2+.55,D/2+.2); // spray origin (local)
+  return g;
+}
+
+/* ---------- spray particle system ---------- */
+function dropTexture(){
+  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,248,236,.95)');gr.addColorStop(.4,'rgba(230,200,160,.55)');gr.addColorStop(1,'rgba(230,200,160,0)');
+  x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
+}
+class Spray{
+  constructor(scene){
+    this.N=500;this.alive=0;
+    const geo=new THREE.BufferGeometry();
+    this.pos=new Float32Array(this.N*3);this.vel=new Float32Array(this.N*3);this.life=new Float32Array(this.N);this.max=new Float32Array(this.N);
+    geo.setAttribute('position',new THREE.BufferAttribute(this.pos,3));
+    this.mat=new THREE.PointsMaterial({size:.11,map:dropTexture(),transparent:true,depthWrite:false,blending:THREE.NormalBlending,opacity:.9,sizeAttenuation:true});
+    this.pts=new THREE.Points(geo,this.mat);this.pts.frustumCulled=false;scene.add(this.pts);
+    // mist sprites
+    this.mist=[];const mtex=dropTexture();
+    for(let i=0;i<4;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mtex,transparent:true,opacity:0,depthWrite:false,color:0xE8CFA8}));s.scale.set(.1,.1,.1);scene.add(s);this.mist.push(s);}
+  }
+  burst(origin,dir){
+    const n=Math.min(this.N,this.alive+170);
+    for(let i=this.alive;i<n;i++){
+      const i3=i*3;
+      this.pos[i3]=origin.x;this.pos[i3+1]=origin.y;this.pos[i3+2]=origin.z;
+      const spread=.9,sp=1.6+Math.random()*2.4;
+      const vx=dir.x*sp+(Math.random()-.5)*spread, vy=dir.y*sp+Math.random()*.9, vz=dir.z*sp+(Math.random()-.5)*spread;
+      this.vel[i3]=vx;this.vel[i3+1]=vy;this.vel[i3+2]=vz;
+      this.max[i]=this.life[i]=.7+Math.random()*.7;
+    }
+    this.alive=n;
+    for(const s of this.mist){s.position.copy(origin).addScaledVector(dir,.25);s.material.opacity=.42;s.scale.setScalar(.25+Math.random()*.3);s.userData.t=0;}
+  }
+  update(dt){
+    const g=3.4;let w=0;
+    for(let i=0;i<this.alive;i++){
+      const i3=i*3;let l=this.life[i]-dt;
+      if(l<=0)continue;
+      this.vel[i3+1]-=g*dt;
+      this.pos[i3]+=this.vel[i3]*dt;this.pos[i3+1]+=this.vel[i3+1]*dt;this.pos[i3+2]+=this.vel[i3+2]*dt;
+      // compact alive to front
+      const w3=w*3;this.pos[w3]=this.pos[i3];this.pos[w3+1]=this.pos[i3+1];this.pos[w3+2]=this.pos[i3+2];
+      this.vel[w3]=this.vel[i3];this.vel[w3+1]=this.vel[i3+1];this.vel[w3+2]=this.vel[i3+2];
+      this.life[w]=l;this.max[w]=this.max[i];w++;
+    }
+    this.alive=w;this.pts.geometry.attributes.position.needsUpdate=true;this.pts.geometry.setDrawRange(0,this.alive);
+    for(const s of this.mist){if(s.material.opacity>0){s.userData.t+=dt;const k=s.userData.t/0.9;s.material.opacity=Math.max(0,.42*(1-k));s.scale.setScalar(.25+k*1.7);s.position.y+=dt*.5;}}
+  }
+}
+
+/* ---------- scene factory ---------- */
+function makeScene(canvas,{interactive=false}={}){
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();
+  scene.environment=envTexture(renderer);
+  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.2,8.4);cam.lookAt(0,.1,0);
+  const key=new THREE.DirectionalLight(0xfff0dd,2.1);key.position.set(4,6,5);scene.add(key);
+  const rim=new THREE.DirectionalLight(0xC49A6C,1.3);rim.position.set(-5,2,-3);scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff,.25));
+  const flacon=buildFlacon();scene.add(flacon);
+  const spray=interactive?new Spray(scene):null;
+  function resize(){
+    const r=canvas.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);
+    const dpr=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
+    cam.aspect=w/h;cam.updateProjectionMatrix();
+  }
+  return {renderer,scene,cam,flacon,spray,resize};
+}
+
+/* ---------- HERO scene ---------- */
+const heroCanvas=document.getElementById('gl');
+const H=makeScene(heroCanvas,{interactive:true});
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroProg=0;
+
+function spray(){
+  const o=H.flacon.userData.nozzle.clone();H.flacon.localToWorld(o);
+  // direction: world up+forward, rotated a touch by current spin
+  const dir=new THREE.Vector3(0,.55,1).applyQuaternion(H.flacon.quaternion).normalize();
+  dir.y+=.5;dir.normalize();
+  H.spray.burst(o,dir);
+}
+heroCanvas.addEventListener('click',spray);
+
+/* ---------- SHOP mini scene ---------- */
+const S=makeScene(document.getElementById('gl2'),{interactive:false});
+
+/* ---------- render loop ---------- */
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  // hero flacon: reveal + scroll spin + idle float
+  const reveal=Math.min(1,heroProg/0.12);
+  H.flacon.scale.setScalar(.82+reveal*.18);
+  H.flacon.position.y=(1-reveal)*-1.2 + Math.sin(now/1400)*.05;
+  H.flacon.rotation.y=(RM?0:heroProg*Math.PI*2.1) + (RM?0:Math.sin(now/2600)*.06);
+  H.flacon.rotation.x=Math.sin(now/3000)*.03 - heroProg*.05;
+  if(H.spray)H.spray.update(dt);
+  H.renderer.render(H.scene,H.cam);
+  // shop flacon: gentle idle spin
+  S.flacon.rotation.y=now/3500;S.flacon.position.y=Math.sin(now/1500)*.06;
+  S.renderer.render(S.scene,S.cam);
+  requestAnimationFrame(frame);
+}
+
+function resizeAll(){H.resize();S.resize();}
+addEventListener('resize',resizeAll);
+resizeAll();requestAnimationFrame(frame);
+
+/* ---------- hero scroll progress + overlays ---------- */
+const heroScroll=document.getElementById('heroScroll'),hero=document.getElementById('hero'),hdr=document.getElementById('hdr'),dots=document.getElementById('dots');
+const ov1El=document.getElementById('ov1'),ov1=[...document.querySelectorAll('#ov1 .fade')],noteLis=[...document.querySelectorAll('#notesOv li')];
+const hint=document.getElementById('hint');
+// load-in reveal of the hero headline (staggered), independent of scroll
+ov1.forEach((el,i)=>{el.style.transitionDelay=(0.1+i*0.09)+'s';});
+requestAnimationFrame(()=>requestAnimationFrame(()=>ov1.forEach(el=>el.classList.add('show'))));
+function lerp(a,b,t){return a+(b-a)*t;}
+function mix(c1,c2,t){return `rgb(${Math.round(lerp(c1[0],c2[0],t))},${Math.round(lerp(c1[1],c2[1],t))},${Math.round(lerp(c1[2],c2[2],t))})`;}
+const CREAM=[239,223,205],NOIR=[20,16,13];
+function onScroll(){
+  const top=heroScroll.offsetTop,hgt=heroScroll.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,(scrollY-top)/Math.max(1,hgt)));
+  heroProg=p;
+  // background cream -> noir as the flacon turns into the night
+  const bgT=Math.min(1,Math.max(0,(p-0.15)/0.55));
+  hero.style.background=mix(CREAM,NOIR,bgT);
+  const dark=bgT>0.5;hero.classList.toggle('dark',dark);
+  hdr.classList.toggle('light',dark && scrollY<top+hgt);
+  dots.classList.toggle('light',dark);
+  // overlay choreography — headline visible from the top, fades as the notes arrive
+  const o=p<0.28?1:Math.max(0,1-(p-0.28)/0.16);ov1El.style.opacity=o;ov1El.style.transform='translateY('+(-p*46)+'px)';ov1El.style.pointerEvents=o<0.1?'none':'auto';
+  noteLis.forEach((li,i)=>{const on=p>0.45+i*0.05 && p<0.96;li.style.opacity=on?1:0;li.style.transform=on?'none':'translateY(14px)';});
+  hint.style.opacity=p<0.12?0.72:0;
+  // dots: 4 stages across whole page
+  const total=document.body.scrollHeight-innerHeight;const gp=scrollY/Math.max(1,total);
+  const stage=gp<0.3?0:gp<0.55?1:gp<0.8?2:3;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===stage));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ========== STORE ========== */
+const SIZES=[{ml:30,price:95},{ml:50,price:145},{ml:100,price:210}];
+const COLL=[
+  {id:'ambre',name:'Ambre Nuit',ds:'Ambre fumé, fève tonka, résines chaudes.',price:145,ml:50},
+  {id:'iris',name:'Iris Noir',ds:'Iris poudré, violette, bois gris.',price:160,ml:50},
+  {id:'oud',name:'Oud Royal',ds:'Oud, safran, rose de Taïf, cuir.',price:195,ml:50}
+];
+const eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
+let sizeSel=1; // default 50ml
+const sizesEl=document.getElementById('sizes'),priceNow=document.getElementById('priceNow');
+function renderSizes(){
+  sizesEl.innerHTML='';
+  SIZES.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='size'+(i===sizeSel?' sel':'');
+    b.innerHTML=`<div class="ml">${s.ml} ml</div><div class="pr">${eur(s.price)}</div>`;
+    b.onclick=()=>{sizeSel=i;renderSizes();priceNow.innerHTML=eur(SIZES[sizeSel].price);};
+    sizesEl.appendChild(b);
+  });
+  priceNow.innerHTML=eur(SIZES[sizeSel].price);
+}
+renderSizes();
+document.getElementById('addMain').onclick=()=>{
+  const s=SIZES[sizeSel];addToCart({key:'noir-absolu-'+s.ml,name:'Noir Absolu',detail:s.ml+' ml · Eau de Parfum',price:s.price});
+  openCart();
+};
+
+const collCards=document.getElementById('collCards');
+COLL.forEach(p=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="cap"></div><div class="nm">${p.name}</div><div class="ds">${p.ds}</div>
+    <div class="ln"><span class="p">${eur(p.price)}</span><button class="mini">Ajouter</button></div>`;
+  c.querySelector('.mini').onclick=()=>{addToCart({key:p.id,name:p.name,detail:p.ml+' ml · Eau de Parfum',price:p.price});openCart();};
+  collCards.appendChild(c);
+});
+
+/* cart state */
+const LS='noir_cart_v1';
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem(LS))||[];}catch(e){cart=[];}
+function save(){try{localStorage.setItem(LS,JSON.stringify(cart));}catch(e){}}
+function addToCart(it){
+  const ex=cart.find(c=>c.key===it.key);
+  if(ex)ex.qty++;else cart.push({...it,qty:1});
+  save();renderCart();
+}
+function setQty(key,d){
+  const it=cart.find(c=>c.key===key);if(!it)return;
+  it.qty+=d;if(it.qty<=0)cart=cart.filter(c=>c.key!==key);
+  save();renderCart();
+}
+function removeItem(key){cart=cart.filter(c=>c.key!==key);save();renderCart();}
+function subtotal(){return cart.reduce((s,c)=>s+c.price*c.qty,0);}
+function count(){return cart.reduce((s,c)=>s+c.qty,0);}
+
+const itemsEl=document.getElementById('items'),subEl=document.getElementById('sub'),totEl=document.getElementById('tot'),shipEl=document.getElementById('ship'),cartCount=document.getElementById('cartCount'),toCheckout=document.getElementById('toCheckout');
+function shipping(){const s=subtotal();return s===0?0:(s>=120?0:8);}
+function renderCart(){
+  itemsEl.innerHTML='';
+  if(!cart.length){itemsEl.innerHTML='<div class="empty">Votre panier est vide.</div>';}
+  cart.forEach(it=>{
+    const d=document.createElement('div');d.className='it';
+    d.innerHTML=`<div class="th"></div><div style="flex:1">
+      <div class="nm">${it.name}</div><div class="dt">${it.detail}</div>
+      <div class="qp"><button aria-label="moins">−</button><span>${it.qty}</span><button aria-label="plus">+</button></div>
+      <a class="rm">Retirer</a></div>
+      <div class="pr">${eur(it.price*it.qty)}</div>`;
+    const[minus,plus]=d.querySelectorAll('.qp button');
+    minus.onclick=()=>setQty(it.key,-1);plus.onclick=()=>setQty(it.key,1);
+    d.querySelector('.rm').onclick=()=>removeItem(it.key);
+    itemsEl.appendChild(d);
+  });
+  const sub=subtotal(),sh=shipping();
+  subEl.innerHTML=eur(sub);shipEl.textContent=cart.length?(sh===0?'Offerte':eur(sh)):'—';
+  totEl.innerHTML=eur(sub+sh);
+  const c=count();cartCount.textContent=c;cartCount.classList.toggle('on',c>0);
+  toCheckout.disabled=!cart.length;
+}
+renderCart();
+
+/* cart panel open/close */
+const scrim=document.getElementById('scrim'),panel=document.getElementById('panel');
+function openCart(){scrim.classList.add('on');panel.classList.add('on');}
+function closeCart(){scrim.classList.remove('on');panel.classList.remove('on');}
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('closeCart').onclick=closeCart;
+scrim.onclick=closeCart;
+
+/* checkout */
+const checkoutModal=document.getElementById('checkoutModal'),confirmModal=document.getElementById('confirmModal');
+const coSummary=document.getElementById('checkoutSummary'),payTotal=document.getElementById('payTotal');
+function openModal(m){m.classList.add('on');}
+function closeModal(m){m.classList.remove('on');}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(document.getElementById(b.dataset.close)));
+[checkoutModal,confirmModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m);}));
+
+toCheckout.onclick=()=>{
+  if(!cart.length)return;
+  closeCart();
+  coSummary.innerHTML='';
+  cart.forEach(it=>{const r=document.createElement('div');r.className='sumline';r.innerHTML=`<span>${it.name} · ${it.detail} ×${it.qty}</span><span>${eur(it.price*it.qty)}</span>`;coSummary.appendChild(r);});
+  const sub=subtotal(),sh=shipping();
+  const shr=document.createElement('div');shr.className='sumline';shr.innerHTML=`<span>Livraison</span><span>${sh===0?'Offerte':eur(sh)}</span>`;coSummary.appendChild(shr);
+  const tr=document.createElement('div');tr.className='sumtot';tr.innerHTML=`<span>Total</span><span>${eur(sub+sh)}</span>`;coSummary.appendChild(tr);
+  payTotal.innerHTML=eur(sub+sh);
+  openModal(checkoutModal);
+};
+
+const frm=document.getElementById('frm');
+frm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const data=new FormData(frm);let ok=true;
+  ['email','first','last','addr','city','zip'].forEach(n=>{
+    const inp=frm.elements[n];const v=(data.get(n)||'').trim();
+    const bad=!v || (n==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+    inp.classList.toggle('err',bad);if(bad)ok=false;
+  });
+  if(!ok)return;
+  // place order
+  const no='NOIR-'+String(Math.floor(100000+Math.random()*900000));
+  document.getElementById('ordNo').textContent=no;
+  document.getElementById('confMsg').textContent=`Votre commande de ${count()} article(s) est confirmée. Un e-mail arriverait à ${data.get('email')} dans la vraie boutique.`;
+  cart=[];save();renderCart();frm.reset();
+  closeModal(checkoutModal);openModal(confirmModal);
+});
+
+/* esc closes overlays */
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeModal(checkoutModal);closeModal(confirmModal);}});
+</script>
+</body>
+</html>
