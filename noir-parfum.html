@@ -175,6 +175,14 @@ img{max-width:100%}
 .confirm .ord b{letter-spacing:.06em}
 .confirm .msg{color:var(--tan);font-size:14px;max-width:34ch;margin:0 auto 24px;line-height:1.6}
 
+@media(max-width:860px){
+  .ov1{left:22px;right:22px;top:9vh}
+  .ov1 .sub{max-width:none}
+  .notes{left:22px;right:22px;top:auto;bottom:14vh;max-width:none;text-align:left}
+  .notes .k{margin-bottom:8px}
+  .notes ul{align-items:flex-start;gap:4px}
+  .hint{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}.fade{transition:none;opacity:1;transform:none}}
 </style>
 </head>
@@ -274,7 +282,7 @@ img{max-width:100%}
 </aside>
 
 <!-- CHECKOUT -->
-<div class="modal" id="checkoutModal">
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finaliser la commande">
   <div class="box">
     <button class="closeX" data-close="checkoutModal" aria-label="Fermer">×</button>
     <span class="demoTag">Démo — aucun paiement réel</span>
@@ -282,12 +290,12 @@ img{max-width:100%}
     <p class="lead">Renseignez la livraison. Cette boutique est une démonstration : aucune carte n'est demandée ni débitée.</p>
     <div id="checkoutSummary"></div>
     <form class="frm" id="frm" novalidate style="margin-top:20px">
-      <div class="full"><label>E-mail</label><input name="email" type="email" placeholder="vous@exemple.com"></div>
-      <div><label>Prénom</label><input name="first" placeholder="Camille"></div>
-      <div><label>Nom</label><input name="last" placeholder="Durand"></div>
-      <div class="full"><label>Adresse</label><input name="addr" placeholder="12 rue de la Nuit"></div>
-      <div><label>Ville</label><input name="city" placeholder="Paris"></div>
-      <div><label>Code postal</label><input name="zip" placeholder="75003"></div>
+      <div class="full"><label for="f_email">E-mail</label><input id="f_email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
+      <div><label for="f_first">Prénom</label><input id="f_first" name="first" autocomplete="given-name" placeholder="Camille"></div>
+      <div><label for="f_last">Nom</label><input id="f_last" name="last" autocomplete="family-name" placeholder="Durand"></div>
+      <div class="full"><label for="f_addr">Adresse</label><input id="f_addr" name="addr" autocomplete="street-address" placeholder="12 rue de la Nuit"></div>
+      <div><label for="f_city">Ville</label><input id="f_city" name="city" autocomplete="address-level2" placeholder="Paris"></div>
+      <div><label for="f_zip">Code postal</label><input id="f_zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="75003"></div>
       <div class="payline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg> Paiement simulé — commande enregistrée sans transaction.</div>
       <button class="pay full" type="submit">Payer (démo) · <span id="payTotal">0&nbsp;€</span></button>
     </form>
@@ -295,7 +303,7 @@ img{max-width:100%}
 </div>
 
 <!-- CONFIRM -->
-<div class="modal" id="confirmModal">
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-label="Commande confirmée">
   <div class="box confirm">
     <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
     <h3>Merci.</h3>
@@ -356,9 +364,11 @@ function buildFlacon(){
   const gold=new THREE.MeshStandardMaterial({color:0xC49A6C,metalness:1,roughness:.28,envMapIntensity:1.4});
   const collar=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,40),gold);collar.position.y=H/2+.3;g.add(collar);
   const collar2=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,40),gold);collar2.position.y=H/2+.43;g.add(collar2);
-  // cap (dark lacquer, squared)
-  const cap=new THREE.Mesh(new THREE.BoxGeometry(.78,.62,.6),new THREE.MeshPhysicalMaterial({color:0x14100d,metalness:.3,roughness:.32,clearcoat:1,clearcoatRoughness:.15,envMapIntensity:1}));
-  cap.position.y=H/2+.78;g.add(cap);
+  // cap (dark lacquer, squared with softly rounded edges)
+  const capGeo=new THREE.ExtrudeGeometry(roundedRect(.72,.64,.18),{depth:.54,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:5,curveSegments:14});
+  capGeo.center();
+  const cap=new THREE.Mesh(capGeo,new THREE.MeshPhysicalMaterial({color:0x18120d,metalness:.3,roughness:.24,clearcoat:1,clearcoatRoughness:.09,envMapIntensity:1.15}));
+  cap.position.y=H/2+.72;g.add(cap);
   // nozzle
   const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,.12,16),gold);
   nozzle.position.set(0,H/2+.52,D/2+.12);g.add(nozzle);
@@ -415,6 +425,13 @@ class Spray{
   }
 }
 
+/* ---------- soft contact shadow ---------- */
+function shadowTex(){
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+  const g=x.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(18,11,7,.55)');g.addColorStop(.5,'rgba(18,11,7,.26)');g.addColorStop(1,'rgba(18,11,7,0)');
+  x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);
+}
 /* ---------- scene factory ---------- */
 function makeScene(canvas,{interactive=false}={}){
   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
@@ -427,13 +444,20 @@ function makeScene(canvas,{interactive=false}={}){
   const rim=new THREE.DirectionalLight(0xC49A6C,1.3);rim.position.set(-5,2,-3);scene.add(rim);
   scene.add(new THREE.AmbientLight(0xffffff,.25));
   const flacon=buildFlacon();scene.add(flacon);
+  if(interactive){
+    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5,2.7),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.92;scene.add(shadow);
+  }
   const spray=interactive?new Spray(scene):null;
+  const state={portrait:false};
   function resize(){
     const r=canvas.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);
     const dpr=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
+    const portrait=h>=w;state.portrait=portrait;
+    if(interactive){const z=portrait?11.2:8.4,cy=portrait?.6:.2,ly=portrait?.6:.1;cam.position.set(0,cy,z);cam.lookAt(0,ly,0);}
     cam.aspect=w/h;cam.updateProjectionMatrix();
   }
-  return {renderer,scene,cam,flacon,spray,resize};
+  return {renderer,scene,cam,flacon,spray,resize,state};
 }
 
 /* ---------- HERO scene ---------- */
@@ -461,7 +485,7 @@ function frame(now){
   // hero flacon: reveal + scroll spin + idle float
   const reveal=Math.min(1,heroProg/0.12);
   H.flacon.scale.setScalar(.82+reveal*.18);
-  H.flacon.position.y=(1-reveal)*-1.2 + Math.sin(now/1400)*.05;
+  H.flacon.position.y=(H.state.portrait?-0.1:0)+(1-reveal)*-1.2 + Math.sin(now/1400)*.05;
   H.flacon.rotation.y=(RM?0:heroProg*Math.PI*2.1) + (RM?0:Math.sin(now/2600)*.06);
   H.flacon.rotation.x=Math.sin(now/3000)*.03 - heroProg*.05;
   if(H.spray)H.spray.update(dt);
@@ -478,7 +502,8 @@ resizeAll();requestAnimationFrame(frame);
 
 /* ---------- hero scroll progress + overlays ---------- */
 const heroScroll=document.getElementById('heroScroll'),hero=document.getElementById('hero'),hdr=document.getElementById('hdr'),dots=document.getElementById('dots');
-const ov1El=document.getElementById('ov1'),ov1=[...document.querySelectorAll('#ov1 .fade')],noteLis=[...document.querySelectorAll('#notesOv li')];
+const ov1El=document.getElementById('ov1'),notesOvEl=document.getElementById('notesOv'),ov1=[...document.querySelectorAll('#ov1 .fade')],noteLis=[...document.querySelectorAll('#notesOv li')];
+notesOvEl.style.transition='opacity .45s';
 const hint=document.getElementById('hint');
 // load-in reveal of the hero headline (staggered), independent of scroll
 ov1.forEach((el,i)=>{el.style.transitionDelay=(0.1+i*0.09)+'s';});
@@ -498,6 +523,7 @@ function onScroll(){
   dots.classList.toggle('light',dark);
   // overlay choreography — headline visible from the top, fades as the notes arrive
   const o=p<0.28?1:Math.max(0,1-(p-0.28)/0.16);ov1El.style.opacity=o;ov1El.style.transform='translateY('+(-p*46)+'px)';ov1El.style.pointerEvents=o<0.1?'none':'auto';
+  notesOvEl.style.opacity=Math.max(0,Math.min((p-0.38)/0.1,1))*Math.max(0,Math.min((0.99-p)/0.07,1));
   noteLis.forEach((li,i)=>{const on=p>0.45+i*0.05 && p<0.96;li.style.opacity=on?1:0;li.style.transform=on?'none':'translateY(14px)';});
   hint.style.opacity=p<0.12?0.72:0;
   // dots: 4 stages across whole page
