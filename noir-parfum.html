@@ -389,18 +389,9 @@ function envTexture(renderer){
   const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(tex).texture;
   tex.dispose();pmrem.dispose();return env;
 }
-function labelTexture(){
-  const c=document.createElement('canvas');c.width=512;c.height=1024;const x=c.getContext('2d');
-  x.clearRect(0,0,512,1024);x.textAlign='center';
-  try{x.letterSpacing='8px';}catch(e){}
-  x.fillStyle='#EBC976';x.font='600 74px Georgia,"Times New Roman",serif';
-  x.fillText('IMMORTAL',256,486);x.fillText('VANILLA',256,574);
-  try{x.letterSpacing='4px';}catch(e){}
-  x.fillStyle='rgba(235,201,118,.82)';x.font='500 26px Georgia,serif';x.fillText('EAU DE PARFUM',256,646);
-  try{x.letterSpacing='12px';}catch(e){}
-  x.fillStyle='#EBC976';x.font='700 58px Georgia,serif';x.fillText('ZARA',256,772);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
-}
+/* étiquette = vraie photo fournie (découpée, bords fondus) */
+const LABEL_TEX=new THREE.TextureLoader().load('assets/label-photo.png');
+LABEL_TEX.colorSpace=THREE.SRGBColorSpace;LABEL_TEX.anisotropy=8;
 function buildBottle(){
   const g=new THREE.Group();
   const W=1.3,H=2.7,D=0.5,R=0.26;
@@ -423,8 +414,8 @@ function buildBottle(){
   const capBody=new THREE.Mesh(new THREE.CylinderGeometry(.285,.285,.92,40),gold);capBody.position.y=.46;cap.add(capBody);
   const capTop=new THREE.Mesh(new THREE.CylinderGeometry(.285,.255,.06,40),gold);capTop.position.y=.95;cap.add(capTop);
   cap.position.y=H/2+.10;g.add(cap);
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(0.98,2.0),new THREE.MeshBasicMaterial({map:labelTexture(),transparent:true,depthWrite:false}));
-  label.position.set(0,-0.05,D/2+0.18);label.renderOrder=3;g.add(label);
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(0.96,1.9),new THREE.MeshBasicMaterial({map:LABEL_TEX,transparent:true,depthWrite:false}));
+  label.position.set(0,-0.02,D/2+0.18);label.renderOrder=3;g.add(label);
   g.userData.cap=cap;g.userData.capBaseY=cap.position.y;
   g.userData.nozzle=new THREE.Vector3(0,H/2+.40,D/2+.04);
   return g;
@@ -529,7 +520,7 @@ function frame(now){
   const reveal=Math.min(1,heroProg/0.12);
   H.flacon.scale.setScalar(.82+reveal*.18);
   H.flacon.position.y=(H.state.portrait?-0.1:0)+(1-reveal)*-1.2+Math.sin(now/1400)*.05;
-  H.flacon.rotation.y=RM?0:(now/3200+heroProg*Math.PI*2.1);
+  H.flacon.rotation.y=(RM?0:Math.sin(now/1700)*.5)+heroProg*Math.PI*2.1;
   H.flacon.rotation.x=(RM?0:Math.sin(now/2600)*.05)-heroProg*.05;
   const cap=H.flacon.userData.cap,baseY=H.flacon.userData.capBaseY;let lift=0;
   if(H.anim.t0>=0){
@@ -543,7 +534,7 @@ function frame(now){
   cap.position.y=baseY+lift*0.95;cap.position.x=lift*0.12;cap.rotation.z=lift*0.2;
   if(H.spray)H.spray.update(dt);
   H.renderer.render(H.scene,H.cam);
-  S.flacon.rotation.y=now/3500;S.flacon.position.y=Math.sin(now/1500)*.06;
+  S.flacon.rotation.y=Math.sin(now/2200)*.5;S.flacon.position.y=Math.sin(now/1500)*.06;
   S.renderer.render(S.scene,S.cam);
   requestAnimationFrame(frame);
 }
