@@ -58,7 +58,7 @@ img{max-width:100%}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:clamp(44px,4vw,58px);padding:0 clamp(22px,2.4vw,40px);border-radius:999px;background:var(--ink);color:var(--milk);font-weight:500;font-size:clamp(13px,1.1vw,15px);letter-spacing:.02em;transition:transform .3s,background .3s}
 .pill:hover{transform:translateY(-2px)}
 .pill.ghost{background:transparent;color:currentColor;border:1.4px solid currentColor}
-.ov1 .pill{margin-top:26px}
+.ov1 .pill{margin-top:0}
 
 /* notes, right side, appear mid-scroll */
 .notes{right:clamp(18px,5vw,90px);top:24vh;text-align:right;max-width:46vw}
@@ -175,6 +175,26 @@ img{max-width:100%}
 .confirm .ord b{letter-spacing:.06em}
 .confirm .msg{color:var(--tan);font-size:14px;max-width:34ch;margin:0 auto 24px;line-height:1.6}
 
+/* favorites + payment */
+.ctaRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.favghost{display:inline-flex;align-items:center;gap:8px;height:clamp(44px,4vw,58px);padding:0 22px;border-radius:999px;border:1.4px solid currentColor;font-size:14px;font-weight:500;transition:background .25s,color .25s,border-color .25s}
+.favghost.on{background:var(--berry);border-color:var(--berry);color:var(--milk)}
+.card{position:relative}
+.card .eyebrow2{font-family:"Libre Caslon Text",serif;font-style:italic;color:var(--tan);font-size:13px;margin-bottom:2px}
+.cardFav{position:absolute;top:16px;right:16px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(247,242,234,.92);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.cardFav svg{width:18px;height:18px}
+.cardFav.on{background:var(--berry);border-color:var(--berry);color:var(--milk)}
+.cardFav.on svg{fill:currentColor}
+.pays{display:flex;gap:10px;flex-wrap:wrap}
+.pay-opt{flex:1;min-width:120px;border:1.3px solid var(--line);border-radius:10px;padding:13px 10px;font-size:13px;text-align:center;transition:border-color .2s,background .2s}
+.pay-opt.sel{border-color:var(--gold);background:rgba(196,154,108,.14);font-weight:600}
+.frm select{width:100%;height:46px;border:1.3px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.frm select:focus{outline:none;border-color:var(--gold)}
+.panel.left{left:0;right:auto;transform:translateX(-100%)}
+.panel.left.on{transform:none}
+.addfav{height:38px;padding:0 16px;border-radius:999px;border:1.4px solid var(--ink);font-size:12.5px;font-weight:500;transition:background .2s,color .2s}
+.addfav:hover{background:var(--ink);color:var(--milk)}
+
 @media(max-width:860px){
   .ov1{left:22px;right:22px;top:9vh}
   .ov1 .sub{max-width:none}
@@ -194,6 +214,10 @@ img{max-width:100%}
     <a class="nlink" href="#shop">Le Parfum</a>
     <a class="nlink" href="#coll">La Collection</a>
     <a class="nlink" href="#maison">Maison</a>
+    <button class="cartbtn" id="favBtn" aria-label="Favoris">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.4-8.6A5 5 0 0 1 12 6a5 5 0 0 1 9.4 6.4C19 16.6 12 21 12 21z"/></svg>
+      <span class="count" id="favCount">0</span>
+    </button>
     <button class="cartbtn" id="cartBtn" aria-label="Panier">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
       <span class="count" id="cartCount">0</span>
@@ -208,18 +232,21 @@ img{max-width:100%}
       <canvas id="gl"></canvas>
       <div class="lay">
         <div class="in ov1" id="ov1">
-          <div class="over fade">Eau de Parfum</div>
-          <h1 class="fade"><span>Noir</span><span>Absolu</span></h1>
-          <p class="sub fade">Une ombre chaude d'ambre et d'oud, signée par la maison Noir &amp; Co. Faites défiler pour la révéler — cliquez le flacon pour le vaporiser.</p>
-          <a class="pill fade" href="#shop">Découvrir · dès 95&nbsp;€</a>
+          <div class="over fade">Maison Francis Kurkdjian</div>
+          <h1 class="fade"><span>Baccarat</span><span>Rouge 540</span></h1>
+          <p class="sub fade">Safran et jasmin sur un cœur de bois d'ambre et de cèdre : le sillage lumineux et addictif de Baccarat Rouge 540. Faites défiler pour le révéler — cliquez le flacon pour le vaporiser.</p>
+          <div class="ctaRow fade">
+            <a class="pill" href="#shop">Découvrir · dès 215&nbsp;€</a>
+            <button class="favghost" id="heroFav" type="button" aria-pressed="false">♡ Favori</button>
+          </div>
         </div>
         <div class="in notes" id="notesOv">
           <div class="k">Les notes</div>
           <ul>
-            <li><b>01</b> — Bergamote</li>
-            <li><b>02</b> — Iris Noir</li>
-            <li><b>03</b> — Oud &amp; Ambre</li>
-            <li><b>04</b> — Cuir, Vanille</li>
+            <li><b>01</b> — Safran</li>
+            <li><b>02</b> — Jasmin</li>
+            <li><b>03</b> — Ambre gris</li>
+            <li><b>04</b> — Cèdre &amp; Sapin</li>
           </ul>
         </div>
       </div>
@@ -233,16 +260,17 @@ img{max-width:100%}
   <!-- SHOP -->
   <section class="shop" id="shop">
     <div class="grid">
-      <div class="flaconCard"><canvas id="gl2"></canvas><div class="tagline">Noir Absolu · le flacon</div></div>
+      <div class="flaconCard"><canvas id="gl2"></canvas><div class="tagline">Baccarat Rouge 540 · le flacon</div></div>
       <div>
-        <div class="eyebrow">La signature</div>
-        <h2>Noir Absolu</h2>
-        <p class="desc">Un sillage nocturne : la bergamote s'ouvre sur un cœur d'iris, puis l'oud et l'ambre s'installent pour la nuit. Flacon soufflé, teinté grenat, col doré à la main.</p>
-        <div class="noteRow"><span>Ambré</span><span>Boisé</span><span>Oud</span><span>Cuir</span><span>Tenue 10 h</span></div>
+        <div class="eyebrow">Maison Francis Kurkdjian</div>
+        <h2>Baccarat Rouge 540</h2>
+        <p class="desc">L'ambre à l'état de lumière : safran et jasmin éclatent sur un fond de bois d'ambre, de cèdre et de résine de sapin. Un sillage minéral et addictif qui ne quitte plus la peau.</p>
+        <div class="noteRow"><span>Ambré</span><span>Floral</span><span>Boisé</span><span>Safran</span><span>Sillage 12 h</span></div>
         <div class="sizes" id="sizes"></div>
         <div class="buyRow">
-          <div class="price" id="priceNow">145&nbsp;€</div>
+          <div class="price" id="priceNow">215&nbsp;€</div>
           <button class="add" id="addMain">Ajouter au panier</button>
+          <button class="favghost" id="shopFav" type="button" aria-pressed="false">♡ Favori</button>
         </div>
       </div>
     </div>
@@ -281,23 +309,41 @@ img{max-width:100%}
   </div>
 </aside>
 
+<!-- FAVORIS -->
+<aside class="panel left" id="favPanel" aria-label="Favoris">
+  <div class="pHead"><h4>Vos favoris</h4><button class="x" id="closeFav" aria-label="Fermer">×</button></div>
+  <div class="items" id="favItems"></div>
+  <div class="pFoot"><p style="color:var(--tan);font-size:13px;line-height:1.5">Retrouvez ici vos parfums préférés pour commander plus tard.</p></div>
+</aside>
+
 <!-- CHECKOUT -->
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finaliser la commande">
   <div class="box">
     <button class="closeX" data-close="checkoutModal" aria-label="Fermer">×</button>
-    <span class="demoTag">Démo — aucun paiement réel</span>
+    <span class="demoTag">Règlement à la livraison</span>
     <h3>Finaliser la commande</h3>
-    <p class="lead">Renseignez la livraison. Cette boutique est une démonstration : aucune carte n'est demandée ni débitée.</p>
+    <p class="lead">Indiquez vos coordonnées et le créneau de livraison. Vous réglez à la réception — aucune donnée de carte n'est saisie en ligne.</p>
     <div id="checkoutSummary"></div>
     <form class="frm" id="frm" novalidate style="margin-top:20px">
-      <div class="full"><label for="f_email">E-mail</label><input id="f_email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>
-      <div><label for="f_first">Prénom</label><input id="f_first" name="first" autocomplete="given-name" placeholder="Camille"></div>
-      <div><label for="f_last">Nom</label><input id="f_last" name="last" autocomplete="family-name" placeholder="Durand"></div>
-      <div class="full"><label for="f_addr">Adresse</label><input id="f_addr" name="addr" autocomplete="street-address" placeholder="12 rue de la Nuit"></div>
-      <div><label for="f_city">Ville</label><input id="f_city" name="city" autocomplete="address-level2" placeholder="Paris"></div>
-      <div><label for="f_zip">Code postal</label><input id="f_zip" name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="75003"></div>
-      <div class="payline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg> Paiement simulé — commande enregistrée sans transaction.</div>
-      <button class="pay full" type="submit">Payer (démo) · <span id="payTotal">0&nbsp;€</span></button>
+      <div class="full"><label for="f_name">Nom complet</label><input id="f_name" name="name" autocomplete="name" placeholder="Camille Durand"></div>
+      <div><label for="f_phone">Téléphone</label><input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00"></div>
+      <div><label for="f_area">Quartier</label><input id="f_area" name="area" placeholder="Cocody, Riviera 2"></div>
+      <div><label for="f_date">Date de livraison</label><input id="f_date" name="date" type="date"></div>
+      <div><label for="f_time">Heure souhaitée</label><input id="f_time" name="time" type="time"></div>
+      <div class="full">
+        <label>Mode de paiement</label>
+        <div class="pays" id="pays">
+          <button type="button" class="pay-opt sel" data-pay="Paiement à la livraison">À la livraison</button>
+          <button type="button" class="pay-opt" data-pay="Mobile Money">Mobile Money</button>
+          <button type="button" class="pay-opt" data-pay="Carte à la livraison">Carte (sur place)</button>
+        </div>
+      </div>
+      <div class="full" id="momoWrap" style="display:none">
+        <label for="f_momo">Opérateur Mobile Money</label>
+        <select id="f_momo" name="momo"><option>Orange Money</option><option>MTN MoMo</option><option>Moov Money</option><option>Wave</option></select>
+      </div>
+      <div class="payline"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg> Réglez à la réception (espèces, Mobile Money ou carte sur place). Aucune carte n'est saisie en ligne.</div>
+      <button class="pay full" type="submit">Confirmer la commande · <span id="payTotal">0&nbsp;€</span></button>
     </form>
   </div>
 </div>
@@ -534,37 +580,43 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ========== STORE ========== */
-const SIZES=[{ml:30,price:95},{ml:50,price:145},{ml:100,price:210}];
+const HERO={id:'br540',name:'Baccarat Rouge 540',house:'Maison Francis Kurkdjian',
+  sizes:[{ml:35,price:215},{ml:70,price:300},{ml:200,price:465}]};
 const COLL=[
-  {id:'ambre',name:'Ambre Nuit',ds:'Ambre fumé, fève tonka, résines chaudes.',price:145,ml:50},
-  {id:'iris',name:'Iris Noir',ds:'Iris poudré, violette, bois gris.',price:160,ml:50},
-  {id:'oud',name:'Oud Royal',ds:'Oud, safran, rose de Taïf, cuir.',price:195,ml:50}
+  {id:'oudwood',name:'Oud Wood',house:'Tom Ford',ds:'Oud rare, santal, cardamome et vétiver.',price:215,ml:50},
+  {id:'blackopium',name:'Black Opium',house:'Yves Saint Laurent',ds:'Café noir, vanille et fleur d\'oranger.',price:105,ml:50},
+  {id:'sauvage',name:'Sauvage',house:'Dior',ds:'Bergamote, poivre de Sichuan, ambroxan.',price:110,ml:60}
 ];
+const PRODUCTS={};
+PRODUCTS[HERO.id]={name:HERO.name,house:HERO.house,price:HERO.sizes[0].price,ml:HERO.sizes[0].ml};
+COLL.forEach(p=>{PRODUCTS[p.id]={name:p.name,house:p.house,price:p.price,ml:p.ml};});
 const eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
-let sizeSel=1; // default 50ml
+let sizeSel=0; // default 35 ml
 const sizesEl=document.getElementById('sizes'),priceNow=document.getElementById('priceNow');
 function renderSizes(){
   sizesEl.innerHTML='';
-  SIZES.forEach((s,i)=>{
+  HERO.sizes.forEach((s,i)=>{
     const b=document.createElement('button');b.className='size'+(i===sizeSel?' sel':'');
     b.innerHTML=`<div class="ml">${s.ml} ml</div><div class="pr">${eur(s.price)}</div>`;
-    b.onclick=()=>{sizeSel=i;renderSizes();priceNow.innerHTML=eur(SIZES[sizeSel].price);};
+    b.onclick=()=>{sizeSel=i;renderSizes();priceNow.innerHTML=eur(HERO.sizes[sizeSel].price);};
     sizesEl.appendChild(b);
   });
-  priceNow.innerHTML=eur(SIZES[sizeSel].price);
+  priceNow.innerHTML=eur(HERO.sizes[sizeSel].price);
 }
 renderSizes();
 document.getElementById('addMain').onclick=()=>{
-  const s=SIZES[sizeSel];addToCart({key:'noir-absolu-'+s.ml,name:'Noir Absolu',detail:s.ml+' ml · Eau de Parfum',price:s.price});
+  const s=HERO.sizes[sizeSel];
+  addToCart({key:HERO.id+'-'+s.ml,name:HERO.name,detail:s.ml+' ml · '+HERO.house,price:s.price});
   openCart();
 };
 
 const collCards=document.getElementById('collCards');
 COLL.forEach(p=>{
   const c=document.createElement('div');c.className='card';
-  c.innerHTML=`<div class="cap"></div><div class="nm">${p.name}</div><div class="ds">${p.ds}</div>
+  c.innerHTML=`<button class="cardFav" data-fav="${p.id}" aria-label="Mettre en favori" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.4-8.6A5 5 0 0 1 12 6a5 5 0 0 1 9.4 6.4C19 16.6 12 21 12 21z"/></svg></button>
+    <div class="cap"></div><div class="eyebrow2">${p.house}</div><div class="nm">${p.name}</div><div class="ds">${p.ds}</div>
     <div class="ln"><span class="p">${eur(p.price)}</span><button class="mini">Ajouter</button></div>`;
-  c.querySelector('.mini').onclick=()=>{addToCart({key:p.id,name:p.name,detail:p.ml+' ml · Eau de Parfum',price:p.price});openCart();};
+  c.querySelector('.mini').onclick=()=>{addToCart({key:p.id,name:p.name,detail:p.ml+' ml · '+p.house,price:p.price});openCart();};
   collCards.appendChild(c);
 });
 
@@ -612,13 +664,50 @@ function renderCart(){
 }
 renderCart();
 
-/* cart panel open/close */
-const scrim=document.getElementById('scrim'),panel=document.getElementById('panel');
-function openCart(){scrim.classList.add('on');panel.classList.add('on');}
-function closeCart(){scrim.classList.remove('on');panel.classList.remove('on');}
+/* favorites */
+const LF='noir_fav_v1';
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem(LF))||[];}catch(e){favs=[];}
+function saveFav(){try{localStorage.setItem(LF,JSON.stringify(favs));}catch(e){}}
+const favCount=document.getElementById('favCount'),favItemsEl=document.getElementById('favItems'),heroFav=document.getElementById('heroFav'),shopFav=document.getElementById('shopFav');
+function isFav(id){return favs.indexOf(id)>=0;}
+function toggleFav(id){if(isFav(id))favs=favs.filter(x=>x!==id);else favs.push(id);saveFav();renderFav();}
+function renderFav(){
+  const c=favs.length;favCount.textContent=c;favCount.classList.toggle('on',c>0);
+  const hf=isFav(HERO.id);
+  [heroFav,shopFav].forEach(b=>{if(!b)return;b.classList.toggle('on',hf);b.setAttribute('aria-pressed',hf);b.textContent=(hf?'♥ Favori':'♡ Favori');});
+  document.querySelectorAll('.cardFav').forEach(b=>{const on=isFav(b.dataset.fav);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  favItemsEl.innerHTML='';
+  if(!favs.length){favItemsEl.innerHTML='<div class="empty">Aucun favori pour le moment.</div>';}
+  favs.forEach(id=>{
+    const p=PRODUCTS[id];if(!p)return;
+    const d=document.createElement('div');d.className='it';
+    d.innerHTML=`<div class="th"></div><div style="flex:1">
+      <div class="nm">${p.name}</div><div class="dt">${p.house} · dès ${eur(p.price)}</div>
+      <div class="qp"><button class="addfav">Ajouter au panier</button></div>
+      <a class="rm">Retirer</a></div>`;
+    d.querySelector('.addfav').onclick=()=>{addToCart({key:id,name:p.name,detail:p.ml+' ml · '+p.house,price:p.price});closeFav();openCart();};
+    d.querySelector('.rm').onclick=()=>toggleFav(id);
+    favItemsEl.appendChild(d);
+  });
+}
+heroFav.onclick=()=>toggleFav(HERO.id);
+if(shopFav)shopFav.onclick=()=>toggleFav(HERO.id);
+document.querySelectorAll('.cardFav').forEach(b=>b.onclick=()=>toggleFav(b.dataset.fav));
+
+/* panels: cart + favorites */
+const scrim=document.getElementById('scrim'),panel=document.getElementById('panel'),favPanel=document.getElementById('favPanel');
+function syncScrim(){scrim.classList.toggle('on',panel.classList.contains('on')||favPanel.classList.contains('on'));}
+function openCart(){favPanel.classList.remove('on');panel.classList.add('on');syncScrim();}
+function closeCart(){panel.classList.remove('on');syncScrim();}
+function openFav(){panel.classList.remove('on');favPanel.classList.add('on');syncScrim();}
+function closeFav(){favPanel.classList.remove('on');syncScrim();}
 document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('favBtn').onclick=openFav;
 document.getElementById('closeCart').onclick=closeCart;
-scrim.onclick=closeCart;
+document.getElementById('closeFav').onclick=closeFav;
+scrim.onclick=()=>{closeCart();closeFav();};
+renderFav();
 
 /* checkout */
 const checkoutModal=document.getElementById('checkoutModal'),confirmModal=document.getElementById('confirmModal');
@@ -627,6 +716,15 @@ function openModal(m){m.classList.add('on');}
 function closeModal(m){m.classList.remove('on');}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(document.getElementById(b.dataset.close)));
 [checkoutModal,confirmModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m);}));
+
+/* payment method */
+let payMethod='Paiement à la livraison';
+const pays=document.getElementById('pays'),momoWrap=document.getElementById('momoWrap');
+pays.querySelectorAll('.pay-opt').forEach(b=>b.onclick=()=>{
+  pays.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('sel'));
+  b.classList.add('sel');payMethod=b.dataset.pay;
+  momoWrap.style.display=(payMethod==='Mobile Money')?'block':'none';
+});
 
 toCheckout.onclick=()=>{
   if(!cart.length)return;
@@ -644,22 +742,29 @@ const frm=document.getElementById('frm');
 frm.addEventListener('submit',e=>{
   e.preventDefault();
   const data=new FormData(frm);let ok=true;
-  ['email','first','last','addr','city','zip'].forEach(n=>{
+  ['name','phone','area','date','time'].forEach(n=>{
     const inp=frm.elements[n];const v=(data.get(n)||'').trim();
-    const bad=!v || (n==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+    let bad=!v;
+    if(n==='phone'&&v)bad=(v.replace(/[^0-9]/g,'').length<6);
     inp.classList.toggle('err',bad);if(bad)ok=false;
   });
   if(!ok)return;
   // place order
   const no='NOIR-'+String(Math.floor(100000+Math.random()*900000));
+  let pay=payMethod;if(payMethod==='Mobile Money')pay+=' ('+(data.get('momo')||'')+')';
+  let when='';
+  if(data.get('date')){const dt=new Date(data.get('date')+'T00:00');if(!isNaN(dt))when=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
+  if(data.get('time'))when=(when?when+' ':'')+'à '+data.get('time');
   document.getElementById('ordNo').textContent=no;
-  document.getElementById('confMsg').textContent=`Votre commande de ${count()} article(s) est confirmée. Un e-mail arriverait à ${data.get('email')} dans la vraie boutique.`;
+  document.getElementById('confMsg').textContent=`Merci ${data.get('name')} ! Votre commande de ${count()} article(s) est enregistrée. Livraison à ${data.get('area')}${when?', '+when:''}. Paiement : ${pay}. Nous vous rappelons au ${data.get('phone')} pour confirmer.`;
   cart=[];save();renderCart();frm.reset();
+  payMethod='Paiement à la livraison';
+  pays.querySelectorAll('.pay-opt').forEach((x,i)=>x.classList.toggle('sel',i===0));momoWrap.style.display='none';
   closeModal(checkoutModal);openModal(confirmModal);
 });
 
 /* esc closes overlays */
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeModal(checkoutModal);closeModal(confirmModal);}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeFav();closeModal(checkoutModal);closeModal(confirmModal);}});
 </script>
 </body>
 </html>
