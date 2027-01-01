@@ -1,0 +1,7 @@
+node_modules/
+out/
+.env
+.DS_Store
+
+# Session-technical file (not part of the project)
+.claude/scheduled_tasks.lock
