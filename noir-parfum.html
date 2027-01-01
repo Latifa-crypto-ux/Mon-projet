@@ -42,6 +42,10 @@ img{max-width:100%}
 .heroScroll{position:relative;height:440vh}
 .hero{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--cream)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:pointer}
+.heroImg{position:absolute;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);height:min(76vh,640px);width:auto;max-width:46vw;object-fit:cover;border-radius:16px;box-shadow:0 30px 80px rgba(20,16,13,.38);z-index:2;cursor:pointer;opacity:0;transition:opacity 1s ease .15s}
+.heroImg.in{opacity:1}
+.spray{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.cardImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.03em;color:var(--ink);opacity:.72;pointer-events:none;transition:color .4s,opacity .5s}
 .hint .spark{width:16px;height:16px;animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.15);opacity:1}}
@@ -202,6 +206,7 @@ img{max-width:100%}
   .notes .k{margin-bottom:8px}
   .notes ul{align-items:flex-start;gap:4px}
   .hint{display:none}
+  .heroImg{right:auto;left:50%;top:auto;bottom:5vh;transform:translateX(-50%);height:46vh;max-width:74vw}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}.fade{transition:none;opacity:1;transform:none}}
 </style>
@@ -229,24 +234,25 @@ img{max-width:100%}
   <!-- HERO -->
   <section class="heroScroll" id="heroScroll">
     <div class="hero" id="hero">
-      <canvas id="gl"></canvas>
+      <img id="heroImg" class="heroImg" src="assets/immortal-vanilla.jpg" alt="Immortal Vanilla — Zara, eau de parfum 80 ml">
+      <canvas id="spray" class="spray" aria-hidden="true"></canvas>
       <div class="lay">
         <div class="in ov1" id="ov1">
-          <div class="over fade">Maison Francis Kurkdjian</div>
-          <h1 class="fade"><span>Baccarat</span><span>Rouge 540</span></h1>
-          <p class="sub fade">Safran et jasmin sur un cœur de bois d'ambre et de cèdre : le sillage lumineux et addictif de Baccarat Rouge 540. Faites défiler pour le révéler — cliquez le flacon pour le vaporiser.</p>
+          <div class="over fade">Zara · Eau de Parfum</div>
+          <h1 class="fade"><span>Immortal</span><span>Vanilla</span></h1>
+          <p class="sub fade">Noix de coco et caramel gourmands, enlacés d'ambre et de cachemire : une vanille chaude et enveloppante qui laisse une empreinte mystérieuse. Faites défiler pour la révéler — cliquez le flacon pour le vaporiser.</p>
           <div class="ctaRow fade">
-            <a class="pill" href="#shop">Découvrir · dès 140&nbsp;000&nbsp;FCFA</a>
+            <a class="pill" href="#shop">Découvrir · 19&nbsp;900&nbsp;FCFA</a>
             <button class="favghost" id="heroFav" type="button" aria-pressed="false">♡ Favori</button>
           </div>
         </div>
         <div class="in notes" id="notesOv">
           <div class="k">Les notes</div>
           <ul>
-            <li><b>01</b> — Safran</li>
-            <li><b>02</b> — Jasmin</li>
-            <li><b>03</b> — Ambre gris</li>
-            <li><b>04</b> — Cèdre &amp; Sapin</li>
+            <li><b>01</b> — Coco</li>
+            <li><b>02</b> — Caramel</li>
+            <li><b>03</b> — Ambre</li>
+            <li><b>04</b> — Cachemire</li>
           </ul>
         </div>
       </div>
@@ -260,15 +266,15 @@ img{max-width:100%}
   <!-- SHOP -->
   <section class="shop" id="shop">
     <div class="grid">
-      <div class="flaconCard"><canvas id="gl2"></canvas><div class="tagline">Baccarat Rouge 540 · le flacon</div></div>
+      <div class="flaconCard"><img class="cardImg" src="assets/immortal-vanilla.jpg" alt="Immortal Vanilla — Zara"><div class="tagline">Immortal Vanilla · Zara</div></div>
       <div>
-        <div class="eyebrow">Maison Francis Kurkdjian</div>
-        <h2>Baccarat Rouge 540</h2>
-        <p class="desc">L'ambre à l'état de lumière : safran et jasmin éclatent sur un fond de bois d'ambre, de cèdre et de résine de sapin. Un sillage minéral et addictif qui ne quitte plus la peau.</p>
-        <div class="noteRow"><span>Ambré</span><span>Floral</span><span>Boisé</span><span>Safran</span><span>Sillage 12 h</span></div>
+        <div class="eyebrow">Zara</div>
+        <h2>Immortal Vanilla</h2>
+        <p class="desc">Noix de coco et caramel gourmands s'enlacent à l'ambre et au cachemire, pour une empreinte vanillée, chaude et mystérieuse qui s'attarde sur la peau. Eau de Parfum, 80 ml.</p>
+        <div class="noteRow"><span>Gourmand</span><span>Vanille</span><span>Coco</span><span>Ambré</span><span>80 ml</span></div>
         <div class="sizes" id="sizes"></div>
         <div class="buyRow">
-          <div class="price" id="priceNow">140&nbsp;000&nbsp;FCFA</div>
+          <div class="price" id="priceNow">19&nbsp;900&nbsp;FCFA</div>
           <button class="add" id="addMain">Ajouter au panier</button>
           <button class="favghost" id="shopFav" type="button" aria-pressed="false">♡ Favori</button>
         </div>
@@ -292,7 +298,7 @@ img{max-width:100%}
   </section>
   <footer class="foot">
     <span>© Noir &amp; Co — Parfums · Maison de démonstration</span>
-    <span>Abidjan · Livraison offerte dès 80&nbsp;000&nbsp;FCFA</span>
+    <span>Abidjan · Livraison offerte dès 50&nbsp;000&nbsp;FCFA</span>
   </footer>
 </main>
 
@@ -361,190 +367,34 @@ img{max-width:100%}
 
 <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 
-<script type="importmap">
-{"imports":{"three":"./assets/three.module.js"}}
-</script>
-<script type="module">
-import * as THREE from 'three';
-
-/* ---------- shared: build a procedural perfume flacon ---------- */
-function roundedRect(w,h,r){
-  const s=new THREE.Shape(),x=-w/2,y=-h/2;
-  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);
-  s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-  s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);
-  s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
-  return s;
-}
-function envTexture(renderer){
-  // studio-ish equirect gradient baked to an env map
-  const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
-  const grad=g.createLinearGradient(0,0,0,256);
-  grad.addColorStop(0,'#2b2622');grad.addColorStop(.42,'#6b5c4c');grad.addColorStop(.5,'#efe6d8');
-  grad.addColorStop(.58,'#6b5c4c');grad.addColorStop(1,'#120f0c');
-  g.fillStyle=grad;g.fillRect(0,0,512,256);
-  // warm highlight
-  g.fillStyle='rgba(230,190,140,.5)';g.beginPath();g.ellipse(150,120,120,40,0,0,7);g.fill();
-  g.fillStyle='rgba(255,250,240,.6)';g.beginPath();g.ellipse(370,110,70,26,0,0,7);g.fill();
-  const tex=new THREE.CanvasTexture(c);tex.mapping=THREE.EquirectangularReflectionMapping;tex.colorSpace=THREE.SRGBColorSpace;
-  const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(tex).texture;
-  tex.dispose();pmrem.dispose();return env;
-}
-function buildFlacon(){
-  const g=new THREE.Group();
-  const W=1.5,H=2.25,D=0.92,R=0.28;
-  const glassGeo=new THREE.ExtrudeGeometry(roundedRect(W,H,R),{depth:D,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:6,curveSegments:24});
-  glassGeo.center();
-  const glass=new THREE.MeshPhysicalMaterial({color:0x6a1f22,metalness:0,roughness:.05,transmission:1,thickness:1.4,ior:1.47,attenuationColor:0x7c2a24,attenuationDistance:2.2,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.35,specularIntensity:1});
-  const body=new THREE.Mesh(glassGeo,glass);g.add(body);
-  // liquid
-  const lh=H*0.62;
-  const liqGeo=new THREE.ExtrudeGeometry(roundedRect(W-0.22,lh,R-0.08),{depth:D-0.22,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:20});
-  liqGeo.center();
-  const liquid=new THREE.Mesh(liqGeo,new THREE.MeshPhysicalMaterial({color:0x4a120f,metalness:0,roughness:.25,transmission:.85,thickness:2.2,ior:1.42,attenuationColor:0x5a160f,attenuationDistance:.7,envMapIntensity:.6}));
-  liquid.position.y=-(H/2)+(lh/2)+0.12;g.add(liquid);
-  // neck
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.26,.3,.34,32),new THREE.MeshPhysicalMaterial({color:0x6a1f22,roughness:.08,transmission:1,thickness:.6,ior:1.47,envMapIntensity:1.2}));
-  neck.position.y=H/2+.05;g.add(neck);
-  // gold collar
-  const gold=new THREE.MeshStandardMaterial({color:0xC49A6C,metalness:1,roughness:.28,envMapIntensity:1.4});
-  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.2,40),gold);collar.position.y=H/2+.3;g.add(collar);
-  const collar2=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.06,40),gold);collar2.position.y=H/2+.43;g.add(collar2);
-  // cap (dark lacquer, squared with softly rounded edges)
-  const capGeo=new THREE.ExtrudeGeometry(roundedRect(.72,.64,.18),{depth:.54,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:5,curveSegments:14});
-  capGeo.center();
-  const cap=new THREE.Mesh(capGeo,new THREE.MeshPhysicalMaterial({color:0x18120d,metalness:.3,roughness:.24,clearcoat:1,clearcoatRoughness:.09,envMapIntensity:1.15}));
-  cap.position.y=H/2+.72;g.add(cap);
-  // nozzle
-  const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.07,.12,16),gold);
-  nozzle.position.set(0,H/2+.52,D/2+.12);g.add(nozzle);
-  g.userData.nozzle=new THREE.Vector3(0,H/2+.55,D/2+.2); // spray origin (local)
-  return g;
-}
-
-/* ---------- spray particle system ---------- */
-function dropTexture(){
-  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
-  const gr=x.createRadialGradient(32,32,0,32,32,32);
-  gr.addColorStop(0,'rgba(255,248,236,.95)');gr.addColorStop(.4,'rgba(230,200,160,.55)');gr.addColorStop(1,'rgba(230,200,160,0)');
-  x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
-}
-class Spray{
-  constructor(scene){
-    this.N=500;this.alive=0;
-    const geo=new THREE.BufferGeometry();
-    this.pos=new Float32Array(this.N*3);this.vel=new Float32Array(this.N*3);this.life=new Float32Array(this.N);this.max=new Float32Array(this.N);
-    geo.setAttribute('position',new THREE.BufferAttribute(this.pos,3));
-    this.mat=new THREE.PointsMaterial({size:.11,map:dropTexture(),transparent:true,depthWrite:false,blending:THREE.NormalBlending,opacity:.9,sizeAttenuation:true});
-    this.pts=new THREE.Points(geo,this.mat);this.pts.frustumCulled=false;scene.add(this.pts);
-    // mist sprites
-    this.mist=[];const mtex=dropTexture();
-    for(let i=0;i<4;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:mtex,transparent:true,opacity:0,depthWrite:false,color:0xE8CFA8}));s.scale.set(.1,.1,.1);scene.add(s);this.mist.push(s);}
-  }
-  burst(origin,dir){
-    const n=Math.min(this.N,this.alive+170);
-    for(let i=this.alive;i<n;i++){
-      const i3=i*3;
-      this.pos[i3]=origin.x;this.pos[i3+1]=origin.y;this.pos[i3+2]=origin.z;
-      const spread=.9,sp=1.6+Math.random()*2.4;
-      const vx=dir.x*sp+(Math.random()-.5)*spread, vy=dir.y*sp+Math.random()*.9, vz=dir.z*sp+(Math.random()-.5)*spread;
-      this.vel[i3]=vx;this.vel[i3+1]=vy;this.vel[i3+2]=vz;
-      this.max[i]=this.life[i]=.7+Math.random()*.7;
-    }
-    this.alive=n;
-    for(const s of this.mist){s.position.copy(origin).addScaledVector(dir,.25);s.material.opacity=.42;s.scale.setScalar(.25+Math.random()*.3);s.userData.t=0;}
-  }
-  update(dt){
-    const g=3.4;let w=0;
-    for(let i=0;i<this.alive;i++){
-      const i3=i*3;let l=this.life[i]-dt;
-      if(l<=0)continue;
-      this.vel[i3+1]-=g*dt;
-      this.pos[i3]+=this.vel[i3]*dt;this.pos[i3+1]+=this.vel[i3+1]*dt;this.pos[i3+2]+=this.vel[i3+2]*dt;
-      // compact alive to front
-      const w3=w*3;this.pos[w3]=this.pos[i3];this.pos[w3+1]=this.pos[i3+1];this.pos[w3+2]=this.pos[i3+2];
-      this.vel[w3]=this.vel[i3];this.vel[w3+1]=this.vel[i3+1];this.vel[w3+2]=this.vel[i3+2];
-      this.life[w]=l;this.max[w]=this.max[i];w++;
-    }
-    this.alive=w;this.pts.geometry.attributes.position.needsUpdate=true;this.pts.geometry.setDrawRange(0,this.alive);
-    for(const s of this.mist){if(s.material.opacity>0){s.userData.t+=dt;const k=s.userData.t/0.9;s.material.opacity=Math.max(0,.42*(1-k));s.scale.setScalar(.25+k*1.7);s.position.y+=dt*.5;}}
-  }
-}
-
-/* ---------- soft contact shadow ---------- */
-function shadowTex(){
-  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
-  const g=x.createRadialGradient(64,64,0,64,64,64);
-  g.addColorStop(0,'rgba(18,11,7,.55)');g.addColorStop(.5,'rgba(18,11,7,.26)');g.addColorStop(1,'rgba(18,11,7,0)');
-  x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);
-}
-/* ---------- scene factory ---------- */
-function makeScene(canvas,{interactive=false}={}){
-  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
-  renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  const scene=new THREE.Scene();
-  scene.environment=envTexture(renderer);
-  const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,.2,8.4);cam.lookAt(0,.1,0);
-  const key=new THREE.DirectionalLight(0xfff0dd,2.1);key.position.set(4,6,5);scene.add(key);
-  const rim=new THREE.DirectionalLight(0xC49A6C,1.3);rim.position.set(-5,2,-3);scene.add(rim);
-  scene.add(new THREE.AmbientLight(0xffffff,.25));
-  const flacon=buildFlacon();scene.add(flacon);
-  if(interactive){
-    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5,2.7),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));
-    shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.92;scene.add(shadow);
-  }
-  const spray=interactive?new Spray(scene):null;
-  const state={portrait:false};
-  function resize(){
-    const r=canvas.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);
-    const dpr=Math.min(devicePixelRatio||1,2);renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);
-    const portrait=h>=w;state.portrait=portrait;
-    if(interactive){const z=portrait?11.2:8.4,cy=portrait?.6:.2,ly=portrait?.6:.1;cam.position.set(0,cy,z);cam.lookAt(0,ly,0);}
-    cam.aspect=w/h;cam.updateProjectionMatrix();
-  }
-  return {renderer,scene,cam,flacon,spray,resize,state};
-}
-
-/* ---------- HERO scene ---------- */
-const heroCanvas=document.getElementById('gl');
-const H=makeScene(heroCanvas,{interactive:true});
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>
+/* ---------- HERO : apparition de l'image + vaporisation 2D au clic ---------- */
+const heroImg=document.getElementById('heroImg');
+if(heroImg.complete)heroImg.classList.add('in');else heroImg.addEventListener('load',()=>heroImg.classList.add('in'));
 let heroProg=0;
-
-function spray(){
-  const o=H.flacon.userData.nozzle.clone();H.flacon.localToWorld(o);
-  // direction: world up+forward, rotated a touch by current spin
-  const dir=new THREE.Vector3(0,.55,1).applyQuaternion(H.flacon.quaternion).normalize();
-  dir.y+=.5;dir.normalize();
-  H.spray.burst(o,dir);
+const heroEl=document.getElementById('hero'),sprayC=document.getElementById('spray'),sx=sprayC.getContext('2d');
+const DPR=Math.min(devicePixelRatio||1,2);
+function sizeSpray(){const r=heroEl.getBoundingClientRect();sprayC.width=Math.max(1,r.width*DPR);sprayC.height=Math.max(1,r.height*DPR);}
+let P=[],raf=0;
+const mist=document.createElement('canvas');mist.width=mist.height=64;
+(function(){const m=mist.getContext('2d');const g=m.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,250,240,.92)');g.addColorStop(.4,'rgba(232,207,168,.5)');g.addColorStop(1,'rgba(232,207,168,0)');
+  m.fillStyle=g;m.fillRect(0,0,64,64);})();
+function sprayStep(){
+  sx.clearRect(0,0,sprayC.width,sprayC.height);
+  for(const p of P){p.vy+=0.05*DPR;p.x+=p.vx;p.y+=p.vy;p.vx*=0.985;p.life-=0.009;}
+  P=P.filter(p=>p.life>0);
+  for(const p of P){const s=p.r*(1.6-p.life);sx.globalAlpha=Math.max(0,p.life)*0.7;sx.drawImage(mist,p.x-s,p.y-s,s*2,s*2);}
+  sx.globalAlpha=1;raf=P.length?requestAnimationFrame(sprayStep):0;
 }
-heroCanvas.addEventListener('click',spray);
-
-/* ---------- SHOP mini scene ---------- */
-const S=makeScene(document.getElementById('gl2'),{interactive:false});
-
-/* ---------- render loop ---------- */
-let last=performance.now();
-function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  // hero flacon: reveal + scroll spin + idle float
-  const reveal=Math.min(1,heroProg/0.12);
-  H.flacon.scale.setScalar(.82+reveal*.18);
-  H.flacon.position.y=(H.state.portrait?-0.1:0)+(1-reveal)*-1.2 + Math.sin(now/1400)*.05;
-  H.flacon.rotation.y=(RM?0:heroProg*Math.PI*2.1) + (RM?0:Math.sin(now/2600)*.06);
-  H.flacon.rotation.x=Math.sin(now/3000)*.03 - heroProg*.05;
-  if(H.spray)H.spray.update(dt);
-  H.renderer.render(H.scene,H.cam);
-  // shop flacon: gentle idle spin
-  S.flacon.rotation.y=now/3500;S.flacon.position.y=Math.sin(now/1500)*.06;
-  S.renderer.render(S.scene,S.cam);
-  requestAnimationFrame(frame);
+function burst(x,y){
+  const cx=x*DPR,cy=y*DPR;
+  for(let i=0;i<120;i++){const a=-Math.PI/2+(Math.random()-0.5)*1.25,sp=(0.8+Math.random()*4.2)*DPR;
+    P.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:.7+Math.random()*.5,r:(6+Math.random()*10)*DPR});}
+  if(!raf)raf=requestAnimationFrame(sprayStep);
 }
-
-function resizeAll(){H.resize();S.resize();}
-addEventListener('resize',resizeAll);
-resizeAll();requestAnimationFrame(frame);
+heroEl.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=heroEl.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top);});
+addEventListener('resize',sizeSpray);sizeSpray();
 
 /* ---------- hero scroll progress + overlays ---------- */
 const heroScroll=document.getElementById('heroScroll'),hero=document.getElementById('hero'),hdr=document.getElementById('hdr'),dots=document.getElementById('dots');
@@ -580,18 +430,18 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ========== STORE ========== */
-const HERO={id:'br540',name:'Baccarat Rouge 540',house:'Maison Francis Kurkdjian',
-  sizes:[{ml:35,price:140000},{ml:70,price:195000},{ml:200,price:305000}]};
+const HERO={id:'immortalvanilla',name:'Immortal Vanilla',house:'Zara',
+  sizes:[{ml:80,price:19900}]};
 const COLL=[
-  {id:'oudwood',name:'Oud Wood',house:'Tom Ford',ds:'Oud rare, santal, cardamome et vétiver.',price:140000,ml:50},
-  {id:'blackopium',name:'Black Opium',house:'Yves Saint Laurent',ds:'Café noir, vanille et fleur d\'oranger.',price:69000,ml:50},
-  {id:'sauvage',name:'Sauvage',house:'Dior',ds:'Bergamote, poivre de Sichuan, ambroxan.',price:72000,ml:60}
+  {id:'redvanilla',name:'Red Vanilla',house:'Zara',ds:'Vanille rouge, fruits confits et ambre gourmand.',price:18900,ml:80},
+  {id:'gardenia',name:'Gardenia',house:'Zara',ds:'Gardénia crémeux, tubéreuse et notes poudrées.',price:17900,ml:80},
+  {id:'vibrantleather',name:'Vibrant Leather',house:'Zara',ds:'Cuir, agrumes et bois ambrés, frais et boisé.',price:22900,ml:100}
 ];
 const PRODUCTS={};
 PRODUCTS[HERO.id]={name:HERO.name,house:HERO.house,price:HERO.sizes[0].price,ml:HERO.sizes[0].ml};
 COLL.forEach(p=>{PRODUCTS[p.id]={name:p.name,house:p.house,price:p.price,ml:p.ml};});
 const money=n=>n.toLocaleString('fr-FR')+'\u00a0FCFA';
-let sizeSel=0; // default 35 ml
+let sizeSel=0; // 80 ml
 const sizesEl=document.getElementById('sizes'),priceNow=document.getElementById('priceNow');
 function renderSizes(){
   sizesEl.innerHTML='';
@@ -640,7 +490,7 @@ function subtotal(){return cart.reduce((s,c)=>s+c.price*c.qty,0);}
 function count(){return cart.reduce((s,c)=>s+c.qty,0);}
 
 const itemsEl=document.getElementById('items'),subEl=document.getElementById('sub'),totEl=document.getElementById('tot'),shipEl=document.getElementById('ship'),cartCount=document.getElementById('cartCount'),toCheckout=document.getElementById('toCheckout');
-function shipping(){const s=subtotal();return s===0?0:(s>=80000?0:2000);}
+function shipping(){const s=subtotal();return s===0?0:(s>=50000?0:1500);}
 function renderCart(){
   itemsEl.innerHTML='';
   if(!cart.length){itemsEl.innerHTML='<div class="empty">Votre panier est vide.</div>';}
