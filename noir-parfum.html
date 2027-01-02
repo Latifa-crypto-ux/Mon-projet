@@ -46,6 +46,8 @@ img{max-width:100%}
 .capImg,.bodyImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .capImg{z-index:2;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .6s ease}
 .bottleWrap.open .capImg{transform:translateY(-27%) translateX(-9%) rotate(-10deg);opacity:0}
+.nozzle{position:absolute;left:50%;top:15%;width:14%;height:auto;transform:translateX(-50%);z-index:1;opacity:0;transition:opacity .4s ease .15s;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bottleWrap.open .nozzle{opacity:1}
 @keyframes floaty{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 16px))}}
 .spray{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .cardImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:7% 0;filter:drop-shadow(0 22px 34px rgba(0,0,0,.45));animation:floaty2 6.5s ease-in-out infinite}
@@ -242,6 +244,16 @@ img{max-width:100%}
     <div class="hero" id="hero">
       <div id="bottleWrap" class="bottleWrap" role="button" tabindex="0" aria-label="Cliquez : le flacon s'ouvre et vaporise">
         <img id="bodyImg" class="bodyImg" src="assets/iv-body.png" alt="Immortal Vanilla — Zara, eau de parfum 80 ml">
+        <svg class="nozzle" viewBox="0 0 48 72" aria-hidden="true">
+          <defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8a6a2b"/><stop offset=".38" stop-color="#ecd58c"/>
+            <stop offset=".6" stop-color="#c7a048"/><stop offset="1" stop-color="#7c5f27"/>
+          </linearGradient></defs>
+          <rect x="20" y="26" width="8" height="34" fill="url(#ng)"/>
+          <rect x="12.5" y="10" width="23" height="20" rx="4.5" fill="url(#ng)"/>
+          <rect x="12.5" y="10" width="23" height="6.5" rx="3" fill="#f6e9bd" opacity=".75"/>
+          <circle cx="24" cy="15" r="1.7" fill="#5f4a1c"/>
+        </svg>
         <img id="capImg" class="capImg" src="assets/iv-cap.png" alt="">
       </div>
       <canvas id="spray" class="spray" aria-hidden="true"></canvas>
@@ -407,7 +419,7 @@ function openAndSpray(){
   if(opened)return;opened=true;
   bottleWrap.classList.add('open');           // le capuchon se retire entièrement
   const hr=heroEl.getBoundingClientRect(),wr=bottleWrap.getBoundingClientRect();
-  const nx=wr.left-hr.left+wr.width*0.5, ny=wr.top-hr.top+wr.height*0.20; // col du flacon
+  const nx=wr.left-hr.left+wr.width*0.5, ny=wr.top-hr.top+wr.height*0.15; // tête de vaporisation
   setTimeout(()=>{burst(nx,ny);setTimeout(()=>burst(nx,ny),150);},560);   // piche une fois le bouchon retiré
   setTimeout(()=>{bottleWrap.classList.remove('open');opened=false;},2050); // puis il se remet
 }
